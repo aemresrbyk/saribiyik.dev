@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-tr="Ali Emre Sarıbıyık: projeler">Ali Emre Sarıbıyık: projects</title>
+<meta name="description" content="Projects by Ali Emre Sarıbıyık, electrical and electronics engineering student: sensors, power electronics, machine learning and apps. Each one can be tried in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+:root { --bg:#fff; --panel:#f2f3f4; --ink:#15181b; --soft:#5c6468; --line:#dcdfe1; --link:#0b57d0; --r:6px; --head:"Hanken Grotesk"; --body:"Hanken Grotesk"; color-scheme:light; }
+h1 { font-weight:800; letter-spacing:-.035em; } h2 { font-weight:800; letter-spacing:-.02em; }
+.hero { padding:36px 0 44px; }
+.work { display:grid; grid-template-columns:repeat(6, 1fr); gap:16px; }
+.work a { grid-column:span 2; min-height:300px; display:flex; flex-direction:column; justify-content:space-between; gap:22px; padding:22px; border-radius:var(--r); color:var(--fg); background:var(--c); text-decoration:none; overflow:hidden; }
+.work a:nth-child(-n+2) { grid-column:span 3; min-height:360px; }
+.work a:hover h3 { text-decoration:underline; text-underline-offset:4px; }
+.work h3 { font-size:27px; font-weight:800; letter-spacing:-.02em; }
+.work p { margin:0; max-width:40ch; line-height:1.45; }
+.work svg { width:100%; height:130px; } .work a:nth-child(-n+2) svg { height:180px; }
+.more { list-style:none; margin:0; padding:0; }
+.more li { display:grid; grid-template-columns:200px 1fr; gap:4px 24px; padding:16px 0; border-top:1px solid var(--line); }
+.more a { font-weight:600; }
+@media (max-width:820px) { .work a, .work a:nth-child(-n+2) { grid-column:1 / -1; min-height:260px; } .more li { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap"><header class="bar"><a href="https://github.com/aemresrbyk">GitHub</a><div class="lang"></div></header>
+<section class="hero"><h1>Ali Emre Sarıbıyık</h1>
+<p class="lead" style="margin-top:18px" data-tr="Elektrik-elektronik mühendisliği son sınıf öğrencisiyim. Devre ve gömülü yazılımdan, veriyi anlamlandıran modellere ve uygulamalara kadar uçtan uca projeler yapıyorum. Aşağıdakilerin hepsini tarayıcında deneyebilirsin.">I'm a final-year electrical and electronics engineering student. I build things end to end, from circuits and firmware to the models and apps that make sense of the data. You can try each of these in your browser.</p></section>
+<div class="work">
+  <a href="bearing-pulse/" data-page="bearing-pulse/" style="--c:#dfe6e8;--fg:#10242b"><svg viewBox="0 0 500 180" preserveAspectRatio="none" aria-hidden="true"><path id="pulse" fill="none" stroke="#c2410c" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div><h3>Bearing Pulse</h3><p data-tr="Dönen bir makinenin titreşiminden arızalı rulmanı bulur. ESP32, sinyal işleme, çip üzerinde makine öğrenmesi.">Finds a damaged bearing in the vibration of a machine. ESP32, signal processing, machine learning on the chip.</p></div></a>
+  <a href="wildfire/" data-page="wildfire/" style="--c:#241c1a;--fg:#f3e8e2"><svg viewBox="0 0 500 180" aria-hidden="true" id="fire"></svg><div><h3>Wildfire Spread</h3><p data-tr="Uydu verisinden yangının yarın nereye yayılacağını tahmin eder. Türkiye haritası her akşam güncellenir.">Predicts from satellite data where a wildfire will be tomorrow. The map of Türkiye is updated every evening.</p></div></a>
+  <a href="watt-bench/" data-page="watt-bench/" style="--c:#ffd21f;--fg:#191600"><svg viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26h123v34H0z" fill="#191600"/><path d="M126 26h174v34H126z" fill="#d9480f"/><path d="M0 72h123v34H0z" fill="#191600"/><path d="M126 72h28v34h-28z" fill="#d9480f"/></svg><div><h3>Watt Bench</h3><p data-tr="Gerilim regülatörlerinde güç nereye kayboluyor? Otomatik ölçüm düzeneği.">Where does the power go in a voltage regulator? An automated test bench.</p></div></a>
+  <a href="emotion/" data-page="emotion/" style="--c:#5b3df5;--fg:#fff"><svg viewBox="0 0 300 130" aria-hidden="true" fill="#fff"><path d="M100 24h20v20h-20zM180 24h20v20h-20zM80 74h20v20H80zM100 94h100v20H100zM200 74h20v20h-20z"/></svg><div><h3 data-tr="Yüz ifadesi tanıma">Emotion recognition</h3><p data-tr="Tarayıcında çalışan küçük bir sinir ağı. Kendi yüzünle dene.">A small neural network that runs in your browser. Try it on your own face.</p></div></a>
+  <a href="teraryum/" data-page="teraryum/" style="--c:#14281c;--fg:#e6efe2"><svg viewBox="0 0 300 130" aria-hidden="true" id="moss"></svg><div><h3>Teraryum</h3><p data-tr="Yosun, böcek ve avcılar: birkaç kuraldan doğan bir ekosistem.">Moss, bugs and hunters: an ecosystem that grows out of a few rules.</p></div></a>
+</div>
+<section><h2 data-tr="Yayındaki uygulamalar">Released apps</h2><ul class="more">
+  <li><a href="https://usepilothouse.com">Pilothouse</a><span data-tr="Kod yazan yapay zekâ araçlarını tek pencerede toplar, onayları telefondan verirsin.">Puts your coding agents in one window; you approve from your phone.</span></li>
+  <li><a href="https://kitefoldgames.com/selfward-site/">Selfward</a><span data-tr="Alışkanlık edinme uygulaması. Kendini yalnızca eski halinle karşılaştırırsın.">A habit app. You compare yourself only with your past self.</span></li>
+  <li><a href="https://kitefoldgames.com">Kitefold Games</a><span data-tr="iPhone, iPad ve Mac için küçük, sakin bulmaca oyunları.">Small, calm puzzle games for iPhone, iPad and Mac.</span></li></ul></section></div>
+<script src="shared/base.js"></script>
+<script>
+// Small pictures for the cards, drawn with fixed random numbers so they always look the same
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+document.getElementById("pulse").setAttribute("d", Array.from({ length:900 }, (_, i) => { const x = i / 1.8, t = i % 128; return (i ? "L" : "M") + x.toFixed(1) + " " + (90 + (rnd() - .5) * 9 + 78 * Math.exp(-t / 20) * Math.sin(t * .75)).toFixed(1); }).join(""));
+let f = ""; for (let r = 0; r < 12; r++) for (let c = 0; c < 33; c++) { const d = Math.hypot((c - 15) / 1.7, r - 6 + Math.sin(c / 3)) + rnd() * 2.2; if (d < 7) f += `<rect x="${c * 15}" y="${r * 15}" width="14" height="14" fill="${d < 3.4 ? "#ffb27a" : d < 5.4 ? "#e8602c" : "#7a3320"}"/>`; }
+document.getElementById("fire").innerHTML = f;
+let m = ""; for (let i = 0; i < 260; i++) { const k = rnd(); m += `<circle cx="${(rnd() * 300).toFixed(0)}" cy="${(rnd() * 130).toFixed(0)}" r="${k < .82 ? 5 : 3.4}" fill="${k < .82 ? ["#2f6b3c", "#48803f", "#6fa04a"][i % 3] : k < .95 ? "#f2bd4b" : "#ff6a5c"}"/>`; }
+document.getElementById("moss").innerHTML = m;
+</script>
+</body>
+</html>

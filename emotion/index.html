@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-tr="Dört yüz: tarayıcıda duygu tanıma">Four faces: emotion recognition in the browser</title>
+<meta name="description" content="A small neural network that labels a face as happy, sad, angry or neutral. It runs in your browser; pictures never leave your device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235b3df5'/%3E%3Cpath fill='%23fff' d='M8 10h4v4H8zM20 10h4v4h-4zM8 20h4v4H8zM12 22h8v4h-8zM20 20h4v4h-4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root { --bg:#ece9fb; --panel:#fff; --ink:#1b1440; --soft:#5a5480; --line:#cfc9ec; --link:#4a2fd6; --r:14px; --head:"Bricolage Grotesque"; --body:"Bricolage Grotesque"; color-scheme:light; }
+h1, h2 { font-weight:800; letter-spacing:-.02em; } h1 { max-width:14ch; }
+.hero { display:grid; grid-template-columns:1fr minmax(0, 460px); gap:44px; align-items:start; }
+section.hero { padding-top:28px; }
+.stage { position:relative; aspect-ratio:1; border-radius:10px; overflow:hidden; background:#d8d2f5; }
+.stage canvas { width:100%; height:100%; display:block; }
+.tabs { margin-bottom:14px; }
+.face { display:grid; gap:12px; margin-top:16px; }
+.bars { display:grid; grid-template-columns:auto 1fr 4.2em; gap:8px 12px; align-items:center; margin-top:18px; font-size:15.5px; }
+.bars div { height:18px; border-radius:0 5px 5px 0; background:linear-gradient(var(--c), var(--c)) 0 0 / var(--w, 0%) 100% no-repeat, #efedfa; }
+.bars output { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+.steps { display:grid; grid-template-columns:repeat(4, 1fr); gap:22px; }
+.steps canvas { width:100%; aspect-ratio:1; image-rendering:pixelated; border-radius:8px; background:#d8d2f5; margin-bottom:10px; display:block; }
+.steps p { font-size:15.5px; margin:0; }
+.check { display:flex; gap:10px; align-items:center; margin-top:16px; font-size:15.5px; }
+.check input { width:20px; height:20px; accent-color:var(--link); }
+@media (max-width:860px) { .hero { grid-template-columns:minmax(0, 1fr); } .steps { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap"><header class="bar"><a href="../" data-page="../">Ali Emre Sarıbıyık</a><div class="lang"></div></header></div>
+<main>
+<section class="wrap hero"><div><h1 data-tr="Dört duygu, 48 piksel.">Four emotions, 48 pixels.</h1>
+  <p class="lead" style="margin-top:20px" data-tr="Küçük bir sinir ağı yüze bakıp mutlu, üzgün, kızgın veya nötr diyor. Yaklaşık 55 bin parametresi var, bu yüzden doğrudan tarayıcında çalışıyor. Yüzü değiştir veya kendi yüzünü dene.">A small neural network looks at a face and says happy, sad, angry or neutral. It has about 55,000 parameters, so it runs right here in your browser. Change the face, or try your own.</p>
+  <p data-tr="Kamera görüntüsü ve fotoğraflar cihazından çıkmaz; hiçbir yere gönderilmez ve kaydedilmez.">Camera pictures and photos stay on your device. Nothing is sent or stored.</p></div>
+  <div class="panel" id="try"><div class="pick tabs" id="mode"><button data-v="draw" data-tr="Çizim">Drawing</button><button data-v="camera" data-tr="Kamera">Camera</button><button data-v="photo" data-tr="Fotoğraf">Photo</button></div>
+    <div class="stage"><canvas id="view" width="480" height="480" role="img" aria-label="The face the network looks at" data-aria-tr="Ağın baktığı yüz"></canvas></div>
+    <p class="note" id="hint" style="margin:12px 0 0"></p>
+    <div class="face" id="draw"><label class="slide"><span data-tr="Ağız">Mouth</span><input type="range" id="mouth" min="-100" max="100" value="100"></label><label class="slide"><span data-tr="Kaşlar">Eyebrows</span><input type="range" id="brow" min="-100" max="100" value="0"></label></div>
+    <div class="face" id="fit" hidden><label class="slide"><span data-tr="Yakınlaştır">Zoom</span><input type="range" id="zoom" min="100" max="400" value="100"></label></div>
+    <div class="bars" id="bars" aria-live="off"></div>
+    <label class="check"><input type="checkbox" id="prep" checked><span data-tr="Görüntü işlemeyi kullan">Use the image processing</span></label>
+    <input type="file" id="file" accept="image/*" hidden></div></section>
+<section class="wrap"><h2 data-tr="Ağ ne görüyor?">What the network sees</h2><p data-tr="Yukarıdaki görüntü her değiştiğinde bu dört adım yeniden çalışır.">These four steps run again every time the picture above changes.</p>
+  <div class="steps"><div><canvas id="s0" width="48" height="48"></canvas><h3 data-tr="Küçült">Shrink</h3><p data-tr="Yüz 48 × 48 gri piksele iner.">The face becomes 48 × 48 grey pixels.</p></div>
+  <div><canvas id="s1" width="48" height="48"></canvas><h3 data-tr="Kontrastı aç">Stretch the contrast</h3><p data-tr="Histogram eşitleme, karanlık veya düzensiz ışığı dengeler.">Histogram equalization evens out dark or uneven light.</p></div>
+  <div><canvas id="s2" width="48" height="48"></canvas><h3 data-tr="Yumuşat">Blur a little</h3><p data-tr="3 × 3 Gauss filtresi kamera gürültüsünü azaltır.">A 3 × 3 Gaussian filter takes out camera noise.</p></div>
+  <div><canvas id="s3" width="48" height="48"></canvas><h3 data-tr="Nereye baktı?">Where did it look?</h3><p data-tr="Parlak yerler kapatılınca cevap en çok değişiyor.">Covering the bright areas changes the answer most.</p></div></div></section>
+<section class="wrap"><h2 data-tr="Nasıl yapıldı?">How it was made</h2><div class="cols">
+  <div><h3>Mini-Xception</h3><p data-tr="Ayrılabilir evrişimler ve kısa yollar kullanan bir CNN. Dosyası 1 MB'tan küçük.">A CNN with separable convolutions and shortcuts. The file is under 1 MB.</p></div>
+  <div><h3 data-tr="Eğitim verisi">Training data</h3><p data-tr="FER tarzı 48 × 48 gri yüz fotoğrafları, dört sınıf. Küçük döndürme, kaydırma ve aynalama ile çoğaltıldı.">FER-style 48 × 48 grey photos of faces in four classes, varied with small rotations, shifts and flips.</p></div>
+  <div><h3 data-tr="Bu sayfa">This page</h3><p data-tr="Eğitilmiş ağırlıklar düz JavaScript ile çalışıyor. Python sürümüyle karşılaştırıldı: olasılıklar milyonda birden az farklı.">The trained weights run in plain JavaScript. Compared with the Python version, the probabilities differ by less than one in a million.</p></div>
+  <div><h3 data-tr="Asıl program">The original program</h3><p data-tr="Bilgisayarda yüzü OpenCV kendisi bulur. Burada yüzü çerçeveye sen yerleştiriyorsun.">On a computer, OpenCV finds the face by itself. Here you place it in the frame.</p></div></div></section>
+<section class="wrap"><h2 data-tr="Sınırları">Its limits</h2><p data-tr="Model bir yüz ifadesini tahmin eder, insanın ne hissettiğini bilemez. Yan duran, gölgeli veya kapalı yüzlerde daha çok yanılır. Çizim onun için yabancı bir görüntüdür, çünkü yalnızca fotoğraf gördü. İnsanlar hakkında karar vermek için kullanılmamalı.">The model guesses an expression. It cannot know what a person feels. It is wrong more often on turned, shaded or covered faces, and a drawing is foreign to it, because it was trained on photos only. It must not be used to make decisions about people.</p></section>
+</main>
+<footer><div class="wrap row"><a href="https://github.com/aemresrbyk/image-process-cnn" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-page="../" data-tr="Diğer projeler">Other projects</a></div></footer>
+<script src="../shared/base.js"></script>
+<script src="model.js"></script>
+<script>
+const $ = id => document.getElementById(id), view = $("view"), g = view.getContext("2d", { willReadFrequently:true });
+const COLOR = { happy:"#e0a100", sad:"#2a6fdb", angry:"#d43d2f", neutral:"#7b7794" };
+const NAME = k => ({ happy:L("Happy", "Mutlu"), sad:L("Sad", "Üzgün"), angry:L("Angry", "Kızgın"), neutral:L("Neutral", "Nötr") })[k];
+const small = document.createElement("canvas"); small.width = small.height = 48;
+const sg = small.getContext("2d", { willReadFrequently:true });
+let mode = "draw", run, video, photo, move = [0, 0], message = "", last = 0;
+
+function drawFace() {
+  const m = $("mouth").value / 100, b = $("brow").value / 100, line = (w, f) => { g.lineWidth = w; g.beginPath(); f(); g.stroke(); };
+  g.fillStyle = "#6d6787"; g.fillRect(0, 0, 480, 480);
+  const skin = g.createRadialGradient(210, 190, 40, 240, 250, 260); skin.addColorStop(0, "#f3e3d6"); skin.addColorStop(1, "#b99784");
+  g.fillStyle = skin; g.beginPath(); g.ellipse(240, 250, 185, 228, 0, 0, 7); g.fill();
+  g.fillStyle = "#3a2b2b"; g.beginPath(); g.ellipse(240, 70, 200, 78, 0, Math.PI, 0); g.lineTo(415, 130); g.quadraticCurveTo(240, 70, 65, 130); g.fill();
+  g.strokeStyle = "#3a2b2b"; g.lineCap = "round";
+  for (const s of [-1, 1]) {
+    const x = 240 + s * 78;
+    line(15, () => { g.moveTo(x - s * (38 + Math.max(0, -b) * 14), 176 - b * 34); g.quadraticCurveTo(x, 160 - b * 6, x + s * 42, 172 + b * 22); });
+    g.fillStyle = "#fbf7f2"; g.beginPath(); g.ellipse(x, 215, 32, 17 - Math.max(0, m) * 5 - Math.max(0, -b) * 6, 0, 0, 7); g.fill();
+    g.fillStyle = "#33251f"; g.beginPath(); g.arc(x, 215, 12, 0, 7); g.fill();
+    if (m > 0.2) { g.strokeStyle = "#a98672"; line(6, () => { g.moveTo(240 + s * 58, 290); g.quadraticCurveTo(240 + s * 108, 310, 240 + s * 106, 350); }); g.strokeStyle = "#3a2b2b"; }
+  }
+  if (b < -0.3) { g.strokeStyle = "#8f6a58"; for (const s of [-1, 1]) line(7, () => { g.moveTo(240 + s * 13, 196); g.lineTo(240 + s * 9, 158); }); }
+  if (m < -0.3) { g.strokeStyle = "#a98672"; for (const s of [-1, 1]) line(7, () => { g.moveTo(240 + s * 50, 300); g.quadraticCurveTo(240 + s * 100, 335, 240 + s * 112, 400); }); }
+  g.strokeStyle = "#a47f6c"; line(8, () => { g.moveTo(244, 225); g.quadraticCurveTo(222, 285, 224, 295); g.quadraticCurveTo(240, 308, 258, 295); });
+  const y = 372, w = 72 + Math.max(0, m) * 22, k = m * 46;
+  g.fillStyle = m > 0.35 ? "#fff" : "#8c4038"; g.strokeStyle = "#7c352f"; g.lineWidth = 9; g.beginPath(); g.moveTo(240 - w, y - k * .5); g.quadraticCurveTo(240, y + k * 1.5, 240 + w, y - k * .5);
+  if (m > 0.35) { g.quadraticCurveTo(240, y + k * .1, 240 - w, y - k * .5); g.fill(); } g.stroke();
+}
+function drawImage(src, w, h, mirror) {
+  const z = $("zoom").value / 100, s = Math.min(w, h) / z, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const x = clamp(w / 2 - s / 2 + move[0] * w, 0, w - s), y = clamp(h / 2 - s / 2 + move[1] * h, 0, h - s);
+  g.save(); if (mirror) { g.translate(480, 0); g.scale(-1, 1); } g.drawImage(src, x, y, s, s, 0, 0, 480, 480); g.restore();
+}
+function show(id, px) { const c = $(id).getContext("2d"), d = c.createImageData(48, 48); px.forEach((v, i) => d.data.set([v, v, v, 255], i * 4)); c.putImageData(d, 0, 0); }
+
+function look(map) {
+  sg.imageSmoothingQuality = "high"; sg.drawImage(view, 0, 0, 48, 48);
+  const d = sg.getImageData(0, 0, 48, 48).data, grey = Uint8Array.from({ length:2304 }, (_, i) => Math.round(d[i * 4] * .299 + d[i * 4 + 1] * .587 + d[i * 4 + 2] * .114));
+  const eq = equalize(grey), bl = blur(eq), input = Float32Array.from($("prep").checked ? bl : grey, v => v / 255);
+  show("s0", grey); show("s1", eq); show("s2", bl);
+  if (!run) return;
+  const p = run(input), best = p.indexOf(Math.max(...p));
+  $("bars").innerHTML = EMOTIONS.map((k, i) => `<span>${i === best ? "<b>" + NAME(k) + "</b>" : NAME(k)}</span><div style="--c:${COLOR[k]};--w:${p[i] * 100}%"></div><output>${pct(p[i])}</output>`).join("");
+  if (map) {          // cover an 8 x 8 patch at a time and see how far the winning answer falls
+    const c = $("s3").getContext("2d"), out = new Float32Array(2304), n = new Float32Array(2304);
+    for (let r = 0; r <= 40; r += 4) for (let q = 0; q <= 40; q += 4) {
+      const t = input.slice(); for (let i = 0; i < 64; i++) t[(r + (i >> 3)) * 48 + q + (i & 7)] = .5;
+      const fall = Math.max(0, p[best] - run(t)[best]); for (let i = 0; i < 64; i++) { const a = (r + (i >> 3)) * 48 + q + (i & 7); out[a] += fall; n[a]++; }
+    }
+    const v = out.map((x, i) => x / n[i]), top = Math.max(.02, ...v), d2 = c.createImageData(48, 48);
+    v.forEach((x, i) => { const k = x / top, b = grey[i] * .45; d2.data.set([b + (255 - b) * k, b + (214 - b) * k, b * (1 - k) + 60 * k, 255], i * 4); }); c.putImageData(d2, 0, 0);
+  }
+}
+let later;
+function still() { if (mode === "draw") drawFace(); else if (mode === "photo" && photo) drawImage(photo, photo.width, photo.height); else return; look(false); clearTimeout(later); later = setTimeout(() => look(true), 180); }
+function loop(t) { if (mode !== "camera" || !video) return; requestAnimationFrame(loop); if (t - last < 90 || !video.videoWidth) return; const map = Math.floor(t / 1000) !== Math.floor(last / 1000); last = t; drawImage(video, video.videoWidth, video.videoHeight, true); look(map); }
+
+function stop() { video?.srcObject?.getTracks().forEach(k => k.stop()); video = null; }
+async function choose(next) {
+  if (next === "photo" && mode === "photo") return $("file").click();
+  stop(); mode = next; message = ""; move = [0, 0]; $("zoom").value = 100;
+  if (mode !== "draw") { g.fillStyle = "#d8d2f5"; g.fillRect(0, 0, 480, 480); $("bars").innerHTML = ""; }
+  if (mode === "photo") { photo = null; $("file").click(); }
+  if (mode === "camera") try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"user" } });
+    if (mode !== "camera") return stream.getTracks().forEach(k => k.stop());
+    video = Object.assign(document.createElement("video"), { srcObject:stream, muted:true, playsInline:true }); await video.play(); requestAnimationFrame(loop);
+  } catch { message = "denied"; }
+  text(); still();
+}
+function text() {
+  for (const b of $("mode").children) b.setAttribute("aria-pressed", b.dataset.v === mode);
+  $("draw").hidden = mode !== "draw"; $("fit").hidden = mode === "draw";
+  $("hint").textContent = message === "denied" ? L("The camera could not be opened. Check its permission in the browser, or use a photo.", "Kamera açılamadı. Tarayıcıdaki kamera iznini kontrol et veya fotoğraf kullan.")
+    : mode === "draw" ? L("In a drawing it recognizes a grin, but calls almost everything else neutral, even an angry face: it was trained on photos only.", "Çizimde gülümsemeyi tanıyor, ama kızgın yüz dahil neredeyse her şeye nötr diyor: yalnızca fotoğraflarla eğitildi.")
+    : mode === "camera" ? L("Fill the frame with your face: from chin to forehead.", "Yüzünle çerçeveyi doldur: çeneden alına kadar.")
+    : L("Drag and zoom until one face fills the frame. Press Photo again for another picture.", "Tek bir yüz çerçeveyi doldurana kadar sürükle ve yakınlaştır. Başka bir resim için yine Fotoğraf'a bas.");
+}
+$("mode").onclick = e => e.target.dataset.v && choose(e.target.dataset.v);
+$("file").onchange = async e => { const f = e.target.files[0]; if (f) { photo = await createImageBitmap(f); still(); } e.target.value = ""; };
+for (const id of ["mouth", "brow", "zoom", "prep"]) $(id).oninput = still;
+let grab;
+view.onpointerdown = e => { if (mode === "draw") return; grab = [e.clientX, e.clientY, ...move]; view.setPointerCapture(e.pointerId); };
+view.onpointermove = e => { if (!grab) return; const k = 1 / view.clientWidth / ($("zoom").value / 100), s = mode === "camera" ? 1 : -1; move = [grab[2] + s * (e.clientX - grab[0]) * k, grab[3] - (e.clientY - grab[1]) * k].map(v => Math.max(-.5, Math.min(.5, v))); still(); };
+view.onpointerup = view.onpointercancel = () => grab = null;
+addEventListener("pagehide", stop);
+document.addEventListener("lang", () => { text(); still(); });
+fetch("model.bin").then(r => r.arrayBuffer()).then(b => { run = loadModel(b); still(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-tr="Watt Bench: watt nereye gidiyor?">Watt Bench: where do the watts go?</title>
+<meta name="description" content="A linear and a switching regulator turn 12 V into 5 V. An interactive loss model shows how much of the power never arrives.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd21f'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7z' fill='%23191600'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700..800&family=Archivo:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root { --bg:#ffd21f; --panel:#fff; --ink:#191600; --soft:#5a5439; --line:#ddd8c4; --link:#7a3300; --r:0px; --head:"Archivo"; --body:"Archivo"; color-scheme:light; }
+h1, h2 { font-stretch:112%; font-weight:800; letter-spacing:-.02em; }
+h1 { max-width:17ch; }
+section.hero { padding-top:28px; }
+.paper { background:#fff; --bg:#fff; }
+.flow { display:grid; gap:22px; margin-top:26px; }
+.flow .bar { display:flex; gap:2px; height:64px; background:#fff; }
+.flow .bar span { min-width:0; transition:flex-grow .15s; overflow:hidden; white-space:nowrap; padding:8px 0 0 10px; font-weight:600; font-size:15px; }
+.flow .head { display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:6px; }
+.big { font:800 26px/1 var(--head); font-variant-numeric:tabular-nums; }
+.bench { display:grid; grid-template-columns:1fr 1fr; gap:22px 36px; }
+.key { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14.5px; padding:0; margin:14px 0 0; list-style:none; }
+.key i { display:inline-block; width:12px; height:12px; margin-right:7px; }
+.state { display:grid; grid-template-columns:auto 1fr; gap:10px 18px; margin:0; }
+.state dt { font-weight:700; } .state dd { margin:0; }
+@media (max-width:760px) { .bench { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap"><header class="bar"><a href="../" data-page="../">Ali Emre Sarıbıyık</a><div class="lang"></div></header></div>
+<main>
+<section class="wrap hero"><h1 data-tr="12 volttan 5 volta. Kalanı ısı.">12 volts in, 5 volts out. The rest is heat.</h1>
+  <p class="lead" style="margin-top:20px" data-tr="Aynı işi yapan iki devre: LM317 fazla gerilimi yakar, MC34063 ise anahtarlayarak azaltır. Watt Bench, aradaki farkı ölçecek otomatik bir test düzeneği. Aşağıda, ölçümden önce hesaplarımın ne beklediğini deneyebilirsin.">Two circuits with the same job: the LM317 burns the extra voltage away, the MC34063 switches it down. Watt Bench is an automated bench to measure the difference. Below you can try what my calculations expect before the measurement.</p>
+  <div class="panel" id="try" style="margin-top:34px">
+    <div class="bench">
+      <label class="slide"><span data-tr="Yükün çektiği akım">Current drawn by the load</span><output id="oI"></output><input type="range" id="i" min="1" max="450" value="200"></label>
+      <label class="slide"><span data-tr="Giriş gerilimi">Input voltage</span><output id="oV"></output><input type="range" id="v" min="10" max="15" step="0.5" value="12"></label>
+    </div>
+    <div class="flow" id="flow"></div>
+    <ul class="key" id="key"></ul>
+    <p style="margin:20px 0 0" id="say" aria-live="polite"></p>
+    <p class="note" style="margin:10px 0 0" data-tr="Bu bir hesaptır, ölçüm değildir: projedeki kayıp modeli (src/models.py), veri sayfalarındaki tipik değerlerle.">This is a calculation, not a measurement: the loss model of the project (src/models.py) with typical datasheet values.</p>
+  </div></section>
+<section class="paper"><div class="wrap"><h2 data-tr="Verim akımla nasıl değişiyor?">How efficiency changes with the load</h2>
+  <p data-tr="LM317 hiçbir akımda kesikli çizgiyi geçemez: çıkış geriliminin girişe oranı onun tavanıdır. Anahtarlamalı devre ise küçük yükte zayıflar, çünkü çipin kendi tüketimi çıkışa göre büyük kalır. Akımı değiştirmek için grafiğe tıkla.">The LM317 can never pass the dashed line: output voltage over input voltage is its ceiling. The switching circuit gets weak at small loads, where the chip's own supply current is large next to the output. Click the chart to change the current.</p>
+  <div id="chart"></div></div></section>
+<section class="paper" style="padding-top:0"><div class="wrap"><h2 data-tr="Düzenek nasıl ölçecek?">How the bench will measure it</h2><div class="cols">
+  <div><h3 data-tr="Yükü ayarla">Set the load</h3><p data-tr="ESP32, kendi yaptığım elektronik yükü 0,19 mA adımlarla sürer.">An ESP32 drives a home-made electronic load in steps of 0.19 mA.</p></div>
+  <div><h3 data-tr="İki uçta ölç">Measure both ends</h3><p data-tr="İki INA226, giren ve çıkan gücü aynı anda okur.">Two INA226 monitors read the power going in and coming out.</p></div>
+  <div><h3 data-tr="Bekle, ortala, kontrol et">Wait, average, check</h3><p data-tr="Her adımda 1 saniye beklenir, 8 ölçümün ortalaması alınır ve güvenlik sınırları denetlenir.">Each step waits one second, averages 8 readings and checks the safety limits.</p></div>
+  <div><h3 data-tr="Modelle karşılaştır">Compare with the model</h3><p data-tr="Bilgisayar eğrileri çizer. Asıl ilginç olan, ölçümle hesabın ayrıldığı yerler.">The laptop plots the curves. The interesting part is where measurement and model disagree.</p></div>
+</div></div></section>
+<section class="paper" style="padding-top:0"><div class="wrap"><h2 data-tr="Şu anki durum">Where it stands</h2>
+<dl class="state"><dt data-tr="Hazır">Done</dt><dd data-tr="Tasarım ve şemalar, ESP32 yazılımı (derleniyor, hesapları Python sürümüyle aynı), simülatör ve analiz.">Design and schematics, ESP32 firmware (it compiles, and its maths matches the Python version), simulator and analysis.</dd>
+<dt data-tr="Sırada">Next</dt><dd data-tr="Devreleri kurmak ve ilk gerçek ölçüm. Bu sayfada henüz ölçülmüş bir sayı yok.">Building the circuits and taking the first real measurement. There is no measured number on this page yet.</dd></dl></div></section>
+</main>
+<footer><div class="wrap row"><a href="https://github.com/aemresrbyk/watt-bench" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-page="../" data-tr="Diğer projeler">Other projects</a></div></footer>
+<script src="../shared/base.js"></script>
+<script src="../shared/chart.js"></script>
+<script>
+// The loss model of src/models.py and the constants of src/design.py, for an output of 5 V
+const VOUT = 5, VREF = 1.25, VSAT = 1.0, VF = 0.4, IQ = 0.004, IADJ = 50e-6, $ = id => document.getElementById(id);
+function linear(vin, i) {
+  const r2 = (VOUT - VREF) / (VREF / 330 + IADJ), own = VOUT / (330 + r2) + IADJ;
+  return { out: VOUT * i, drop: (vin - VOUT) * i, chip: vin * own };
+}
+function buck(vin, i) {
+  const d = (VOUT + VF) / (vin - VSAT + VF);
+  return { out: VOUT * i, switch: i * VSAT * d + 0.5 * vin * i * 0.5e-6 * 50e3, diode: i * VF * (1 - d), copper: i * i * (0.15 + 0.33 * d), chip: vin * IQ };
+}
+const total = p => Object.values(p).reduce((a, b) => a + b), eff = p => p.out / total(p);
+const COLOR = { out:"#191600", drop:"#d9480f", switch:"#d9480f", diode:"#f08c4a", copper:"#b9a77c", chip:"#8a8468" };
+const NAME = k => ({ out:L("Reaches the load", "Yüke ulaşan"), drop:L("Burned in the regulator", "Regülatörde yanan"), switch:L("Switch", "Anahtar"), diode:L("Diode", "Diyot"), copper:L("Copper and sense resistor", "Bakır ve akım direnci"), chip:L("The chip's own use", "Çipin kendi tüketimi") })[k];
+const watt = p => p < 1 ? num(p * 1000) + " mW" : num(p, 2) + " W";
+function update() {
+  const i = +$("i").value / 1000, v = +$("v").value, a = linear(v, i), b = buck(v, i), max = Math.max(total(a), total(b));
+  $("oI").value = num(i * 1000) + " mA"; $("oV").value = num(v, 1) + " V";
+  $("flow").innerHTML = [["LM317", L("linear", "doğrusal"), a], ["MC34063", L("switching", "anahtarlamalı"), b]].map(([n, kind, p]) =>
+    `<div><div class="head"><span><b>${n}</b> ${kind}, ${L("takes", "çektiği")} ${watt(total(p))}</span><span class="big">${pct(eff(p), 1)}</span></div><div class="bar">` +
+    Object.entries(p).map(([k, w]) => `<span title="${NAME(k)}: ${watt(w)}" style="flex:${w / max} 0 0;background:${COLOR[k]};color:${["out", "drop", "switch"].includes(k) ? "#fff" : "#191600"}">${w / max > 0.13 ? watt(w) : ""}</span>`).join("") +
+    `<span style="flex:${1 - total(p) / max} 0 0;padding:0"></span></div></div>`).join("");
+  $("key").innerHTML = ["out", "drop", "switch", "diode", "copper", "chip"].map(k => k === "drop" ? "" : `<li><i style="background:${COLOR[k]}"></i>${k === "switch" ? L("Burned in the LM317 / in the switch", "LM317'de / anahtarda yanan") : NAME(k)}</li>`).join("");
+  const la = total(a) - a.out, lb = total(b) - b.out;
+  $("say").innerHTML = L(`To deliver ${watt(a.out)}, the LM317 turns <b>${watt(la)}</b> into heat and the MC34063 <b>${watt(lb)}</b>. Without a heatsink the LM317 would run about ${num(la * 50)} °C hotter than the room.`,
+    `Yüke ${watt(a.out)} vermek için LM317 <b>${watt(la)}</b>, MC34063 ise <b>${watt(lb)}</b> ısı üretiyor. Soğutucusuz bir LM317 odadan yaklaşık ${num(la * 50)} °C daha sıcak çalışırdı.`);
+  const pts = f => Array.from({ length:200 }, (_, k) => { const m = 1 + k * 449 / 199; return [m, eff(f(v, m / 1000))]; });
+  lineChart($("chart"), { title:L("Efficiency against load current", "Yük akımına göre verim"), height:340, x:[0, 450], y:[0, 1], yticks:[0, .25, .5, .75, 1], xticks:[0, 100, 200, 300, 400], xfmt:x => num(x), yfmt:x => pct(x), left:52, xlabel:L("load current, mA", "yük akımı, mA"),
+    lines:[{ color:"#5a5439", dash:"5 5", width:1.5, pts:[[0, VOUT / v], [450, VOUT / v]] },
+      { color:"#2563eb", pts:pts(buck), label:"MC34063", at:[330, eff(buck(v, .33)) + .05] }, { color:"#c2410c", pts:pts(linear), label:"LM317", at:[330, VOUT / v - .08] }],
+    marks:[{ x:i * 1000, color:"#191600" }], dots:[{ x:i * 1000, y:eff(b), color:"#2563eb" }, { x:i * 1000, y:eff(a), color:"#c2410c" }],
+    read:m => { m = Math.max(1, m); return [num(m) + " mA", "MC34063  " + pct(eff(buck(v, m / 1000)), 1), "LM317  " + pct(eff(linear(v, m / 1000)), 1)]; },
+    click:m => { $("i").value = Math.max(1, Math.round(m)); update(); } });
+}
+$("i").oninput = $("v").oninput = update; redraw(update);
+</script>
+</body>
+</html>

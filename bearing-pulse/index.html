@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-tr="Bearing Pulse: arızalı rulmanı titreşimden bulmak">Bearing Pulse: hearing a damaged bearing</title>
+<meta name="description" content="Find a damaged bearing in its vibration. An interactive explanation of envelope analysis, and what happened when a perfect model met new damage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310242b'/%3E%3Cpath d='M4 17h6l2-9 4 17 3-12 2 4h7' fill='none' stroke='%23ff7a3d' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root { --bg:#dfe6e8; --panel:#fff; --ink:#10242b; --soft:#4d626a; --line:#c3ced2; --link:#b23a08; --r:3px; --head:"Barlow Condensed"; --body:"Barlow"; color-scheme:light; }
+h1 { font-weight:700; max-width:14ch; }
+h2 { font-weight:700; }
+.hero { display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center; }
+section.hero { padding-top:28px; }
+.hero svg { width:100%; max-width:400px; justify-self:center; }
+.turn { transform-origin:200px 200px; animation:turn 9s linear infinite; }
+.cage { transform-origin:200px 200px; animation:turn 22s linear infinite; }
+@keyframes turn { to { transform:rotate(360deg); } }
+.bench { display:grid; grid-template-columns:290px minmax(0, 1fr); gap:26px 32px; }
+.controls { display:grid; gap:20px; align-content:start; }
+.verdict { border-top:4px solid var(--ink); padding-top:14px; margin-top:4px; }
+.verdict strong { font:700 30px/1.1 var(--head); display:block; margin-bottom:4px; }
+.score { display:grid; grid-template-columns:minmax(150px, 1.1fr) 3fr; gap:8px 18px; align-items:center; font-size:15.5px; }
+.score div:nth-child(even) { background:linear-gradient(var(--c), var(--c)) 0 0 / var(--w) 100% no-repeat, #edf1f2; border-radius:0 4px 4px 0; padding:9px 12px; font-weight:600; color:#fff; font-variant-numeric:tabular-nums; }
+.dark { background:var(--ink); color:#e8eef0; --soft:#a9bbc1; --line:#2d454e; --panel:#1a323a; --link:#ff9a66; }
+@media (max-width:860px) { .hero, .bench { grid-template-columns:minmax(0, 1fr); } .hero svg { max-width:260px; } }
+@media (prefers-reduced-motion:reduce) { .turn, .cage { animation:none; } }
+</style>
+</head>
+<body>
+<div class="wrap"><header class="bar"><a href="../" data-page="../">Ali Emre Sarıbıyık</a><div class="lang"></div></header></div>
+<main>
+<section class="wrap hero">
+  <div><h1 data-tr="Arızalı rulman tıklar.">A damaged bearing clicks.</h1>
+  <p class="lead" style="margin-top:20px" data-tr="Bearing Pulse, dönen makinelerdeki bu tıklamayı titreşimden bulur: ESP32 kartı ölçer ve çip üzerinde sınıflandırır, bilgisayar sonucu kaydeder ve alarm verir.">Bearing Pulse finds that click in the vibration of a rotating machine: an ESP32 board measures and classifies it on the chip, a laptop stores the result and raises the alarm.</p>
+  <a class="btn main" href="#try" data-tr="Rulmanı boz">Break a bearing</a></div>
+  <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="184" fill="none" stroke="#10242b" stroke-width="24"/>
+  <path d="M192 28h16l-4 12h-8z" fill="#ff5a1f"/><g class="cage" id="balls"></g><g class="turn"><circle cx="200" cy="200" r="92" fill="none" stroke="#10242b" stroke-width="24"/><path d="M200 126v24" stroke="#dfe6e8" stroke-width="6"/></g></svg>
+</section>
+<section class="wrap" id="try">
+  <h2 data-tr="Rulmanı boz, sonra arızayı bul">Break it, then find the damage</h2>
+  <p data-tr="Aşağıdaki titreşim bu sayfada üretilir, gerçek bir ölçüm değildir. Arızayı arayan kural ise projedekiyle aynıdır: rulmanın geometrisinden tıklama sıklığını hesaplar ve orada bir tepe arar.">The vibration below is made up by this page, it is not a measurement. The rule that looks for the damage is the one from the project: it computes the click rate from the geometry of the bearing and looks for a peak there.</p>
+  <div class="panel bench">
+    <div class="controls">
+      <div><h3 data-tr="Hasar nerede?">Where is the damage?</h3><div class="pick" id="fault">
+        <button data-v="healthy" data-tr="Yok">None</button><button data-v="outer" data-tr="Dış bilezik">Outer race</button><button data-v="inner" data-tr="İç bilezik">Inner race</button><button data-v="ball" data-tr="Bilya">Ball</button></div></div>
+      <label class="slide"><span data-tr="Hasarın büyüklüğü">Size of the damage</span><output id="oSize"></output><input type="range" id="size" min="0" max="100" value="45"></label>
+      <label class="slide"><span data-tr="Gürültü">Noise</span><output id="oNoise"></output><input type="range" id="noise" min="5" max="100" value="35"></label>
+      <label class="slide"><span data-tr="Mil hızı">Shaft speed</span><output id="oRpm"></output><input type="range" id="rpm" min="900" max="3000" step="10" value="1800"></label>
+      <button class="btn" id="play" data-tr="Titreşimi dinle">Listen to it</button>
+      <div class="verdict" aria-live="polite"><strong id="answer"></strong><span id="why"></span></div>
+    </div>
+    <div><h3 data-tr="Titreşim, ilk 100 milisaniye">Vibration, first 100 milliseconds</h3><div id="wave"></div>
+      <h3 style="margin-top:18px" data-tr="Zarf spektrumu: tıklamalar ne sıklıkta tekrarlıyor?">Envelope spectrum: how often do the clicks repeat?</h3><div id="spec"></div>
+      <p class="note" style="margin:8px 0 0" data-tr="Kesik çizgiler, hasarlı parçanın geometriye göre tıklaması gereken yerler. Kural, tepe gürültünün en az 150 katı olmadıkça parça adı söylemez.">Dashed lines: where each damaged part should click, from geometry alone. The rule names a part only if the peak is at least 150 times the noise.</p></div>
+  </div>
+</section>
+<section class="dark"><div class="wrap">
+  <h2 data-tr="%100 başarılı modelin dağıldığı an">The perfect score that fell apart</h2>
+  <p data-tr="Bir Random Forest, CWRU veri setindeki sağlam ve arızalı rulmanları kusursuz ayırdı. Sonra eğitimde görmediği büyüklükte bir hasarla karşılaştı. Rulmanı değil, tek bir hasarın görüntüsünü ezberlemişti.">A Random Forest separated healthy and damaged bearings of the CWRU dataset perfectly. Then it met damage of a size it had not been trained on. It had learned what one particular defect looks like, not what a bad bearing is.</p>
+  <div class="score" role="table" style="margin:26px 0">
+    <div data-tr="17 özellik, aynı hasar büyüklüğü">17 features, same damage size</div><div style="--w:100%;--c:#4d7f93" data-tr="%100">100%</div>
+    <div data-tr="17 özellik, üç kat büyük hasar">17 features, damage three times larger</div><div style="--w:59.3%;--c:#d9480f" data-tr="%59,3">59.3%</div>
+    <div data-tr="Fizikten gelen 3 özellik, üç kat büyük hasar">3 features from physics, damage three times larger</div><div style="--w:97.7%;--c:#4d7f93" data-tr="%97,7">97.7%</div>
+  </div>
+  <p class="note" data-tr="Dürüst not: bu 3 özellik, test edilen hasar büyüklüğünü de içeren bir karşılaştırmayla seçildi. Bir hasar boyutu dışarıda bırakılıp üç durumun ortalaması alındığında sonuç 57,5'e karşı 75,5 oluyor.">To be fair: the 3 features were picked by a comparison that included the tested damage size. Holding out one size at a time, the mean is 57.5 against 75.5%.</p>
+</div></section>
+<section class="wrap">
+  <h2 data-tr="Hiç görmediği makinelerde">On machines it had never seen</h2>
+  <p data-tr="Kuralın sınırı CWRU verisinde ayarlandı, sonra değiştirilmeden iki başka düzenekte denendi. Hiçbir zaman yanlış parçayı söylemedi, ama ikinci düzenekte hasarın çoğunu kaçırdı.">The limit of the rule was set on CWRU, then tried unchanged on two other test rigs. It never named the wrong part, but on the second rig it missed most of the damage.</p>
+  <div class="scroll"><table><thead><tr><th data-tr="Kayıtlar (1 saniyelik)">Recordings (1 s each)</th><th data-tr="Sayı">Count</th><th data-tr="Doğru">Right</th><th data-tr="Yanlış parça">Wrong part</th><th data-tr="Belirsiz">Unclear</th><th data-tr="Kaçırdı">Missed</th></tr></thead><tbody>
+  <tr><td data-tr="MFPT, hepsi">MFPT, all</td><td>78</td><td>77</td><td>0</td><td>1</td><td>0</td></tr>
+  <tr><td data-tr="SpectraQuest, sağlam">SpectraQuest, healthy</td><td>136</td><td>78</td><td>0</td><td>58</td><td>–</td></tr>
+  <tr><td data-tr="SpectraQuest, iç bilezik">SpectraQuest, inner race</td><td>108</td><td>62</td><td>0</td><td>16</td><td>30</td></tr>
+  <tr><td data-tr="SpectraQuest, dış bilezik">SpectraQuest, outer race</td><td>91</td><td>0</td><td>0</td><td>47</td><td>44</td></tr>
+  <tr><td data-tr="SpectraQuest, bilya">SpectraQuest, ball</td><td>134</td><td>0</td><td>0</td><td>0</td><td>134</td></tr></tbody></table></div>
+</section>
+<section class="wrap"><h2 data-tr="Sensörden alarma">From sensor to alarm</h2><div class="cols">
+  <div><h3 data-tr="Ölç">Measure</h3><p data-tr="ESP32, ADXL345 ivmeölçeri saniyede 3200 kez okur.">An ESP32 reads an ADXL345 accelerometer 3200 times a second.</p></div>
+  <div><h3 data-tr="Çipte karar ver">Decide on the chip</h3><p data-tr="C'ye çevrilmiş 10 ağaçlık bir model çalışır. 481 örneğin hepsinde Python sürümüyle aynı cevabı verdi.">A model of 10 trees runs in plain C. It gave the same answer as the Python version on all 481 windows.</p></div>
+  <div><h3 data-tr="Güvenle gönder">Send it safely</h3><p data-tr="Sonuçlar şifreli MQTT ile gider. Emülatörde 5 dakikalık kesintide hiçbir sonuç kaybolmadı.">Results travel over encrypted MQTT. In the emulator, a 5-minute outage lost none of them.</p></div>
+  <div><h3 data-tr="Göster ve uyar">Show and warn</h3><p data-tr="InfluxDB saklar, Grafana çizer ve alarm verir.">InfluxDB stores them, Grafana plots them and raises the alarm.</p></div>
+</div></section>
+<section class="wrap"><h2 data-tr="Şu anki durum ve sınırlar">Where it stands, and its limits</h2>
+  <p data-tr="Sistem, herkese açık kayıtları oynatan sanal bir sensörle ve ESP32 emülatöründe uçtan uca çalışıyor. Henüz gerçek bir kartta çalıştırılmadı.">The whole chain runs with a simulated sensor that replays public recordings, and in an ESP32 emulator. It has not run on a real board yet.</p>
+  <p data-tr="CWRU'daki hasarlar makineyle açılmış; gerçek aşınma daha yavaş ve düzensizdir. Kural bilya arızalarını neredeyse hiç bulamıyor. Sonuç insana bir ipucudur; bir makineyi durdurmak veya korumak için kullanılmamalı.">The CWRU defects were machined; real wear is slower and messier. The rule finds almost no ball faults. The result is a hint for a person and must not stop or protect a machine.</p></section>
+</main>
+<footer><div class="wrap row"><a href="https://github.com/aemresrbyk/bearing-pulse" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-page="../" data-tr="Diğer projeler">Other projects</a></div></footer>
+<script src="../shared/base.js"></script>
+<script src="../shared/chart.js"></script>
+<script src="signal.js"></script>
+<script>
+const $ = id => document.getElementById(id), COLOR = { outer:"#c2410c", inner:"#1d4ed8", ball:"#15803d" };
+$("balls").innerHTML = Array.from({ length:9 }, (_, i) => `<circle cx="200" cy="62" r="28" fill="#8fa3ab" stroke="#10242b" stroke-width="4" transform="rotate(${i * 40} 200 200)"/>`).join("");
+let fault = "outer", x;
+const part = n => ({ outer:L("outer race", "dış bilezik"), inner:L("inner race", "iç bilezik"), ball:L("ball", "bilya") })[n];
+function update() {
+  const size = +$("size").value / 100, noise = +$("noise").value / 100, rpm = +$("rpm").value;
+  $("size").disabled = fault === "healthy";
+  $("oSize").value = fault === "healthy" ? "–" : num(size * 100); $("oNoise").value = num(noise * 100); $("oRpm").value = num(rpm) + L(" rpm", " d/dk");
+  for (const b of $("fault").children) b.setAttribute("aria-pressed", b.dataset.v === fault);
+  x = makeSignal({ fault, size:size * 1.6, noise:noise * 0.45, rpm });
+  const { P, evidence, verdict } = diagnose(x, rpm), top = evidence[0], times = num(top.ratio);
+  $("answer").textContent = verdict === "none" ? L("No sign of damage", "Hasar izi yok") : verdict === "unclear" ? L("Something repeats, part unclear", "Tekrarlayan bir şey var, parça belirsiz") : L("Damage: ", "Hasar: ") + part(verdict);
+  $("why").textContent = verdict === "none"
+    ? L(`The strongest candidate is only ${times} times the noise. That does not prove the bearing is healthy.`, `En güçlü aday gürültünün yalnızca ${times} katı. Bu, rulmanın sağlam olduğunu kanıtlamaz.`)
+    : L(`Peak at ${num(top.found)} Hz, ${times} times the noise. Geometry predicts ${num(top.expected, 1)} Hz for the ${part(top.name)}.`, `${num(top.found)} Hz'de tepe, gürültünün ${times} katı. Geometriye göre beklenen: ${part(top.name)} için ${num(top.expected, 1)} Hz.`);
+  const peak = Math.max(1, ...x.subarray(0, 1638).map(Math.abs));
+  lineChart($("wave"), { title:L("Vibration", "Titreşim"), height:170, x:[0, 100], y:[-peak, peak], xticks:[0, 25, 50, 75, 100], xfmt:v => num(v), yfmt:v => v, xlabel:"ms", left:12,
+    lines:[{ color:"#10242b", width:1, pts:Array.from({ length:1638 }, (_, i) => [i / FS * 1000, x[i]]) }] });
+  const end = Math.ceil(evidence.reduce((m, e) => Math.max(m, e.expected), 0) * 2.2 / 100) * 100, ref = Math.sqrt(P.subarray(3, end).reduce((a, b) => Math.max(a, b)));
+  const amp = f => Math.sqrt(P[Math.round(f)]) / ref, drops = { outer:0, ball:18, inner:36 };
+  lineChart($("spec"), { title:L("Envelope spectrum", "Zarf spektrumu"), height:270, x:[3, end], y:[0, 1.05], xticks:Array.from({ length:5 }, (_, i) => Math.round(end * (i + 0.5) / 5 / 10) * 10), xfmt:v => num(v), yfmt:v => v, xlabel:L("clicks per second (Hz)", "saniyedeki tıklama (Hz)"), left:12,
+    marks:evidence.map(e => ({ x:e.expected, color:COLOR[e.name], dash:"5 4", label:part(e.name), drop:drops[e.name] })),
+    lines:[{ color:"#10242b", width:1.4, pts:Array.from({ length:end - 3 }, (_, i) => [i + 3, amp(i + 3)]) }],
+    read:f => [num(f) + " Hz", L("height ", "yükseklik ") + pct(amp(Math.max(3, f)))] });
+}
+$("fault").onclick = e => { if (e.target.dataset.v) { fault = e.target.dataset.v; update(); } };
+for (const id of ["size", "noise", "rpm"]) $(id).oninput = update;
+let audio;
+$("play").onclick = () => {
+  audio ??= new AudioContext();
+  const b = audio.createBuffer(1, N, FS), g = audio.createGain(), s = audio.createBufferSource(), top = x.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
+  b.getChannelData(0).set(x.map(v => v / top * 0.5)); s.buffer = b; s.loop = true; s.connect(g).connect(audio.destination);
+  g.gain.setValueAtTime(1, audio.currentTime + 1.8); g.gain.linearRampToValueAtTime(0, audio.currentTime + 2); s.start(); s.stop(audio.currentTime + 2);
+};
+redraw(update);
+</script>
+</body>
+</html>
