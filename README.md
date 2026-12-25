@@ -5,6 +5,7 @@ The website of my projects, live at [saribiyik.dev](https://saribiyik.dev). Each
 | Folder | Page |
 |---|---|
 | `index.html` | Home |
+| `cv/` | CV, also as PDF (`python3 build.py --pdf` prints it again) |
 | `bearing-pulse/` | Synthetic bearing signal and the diagnosis rule of [bearing-pulse](https://github.com/aemresrbyk/bearing-pulse) |
 | `watt-bench/` | Loss model of [watt-bench](https://github.com/aemresrbyk/watt-bench) |
 | `emotion/` | The trained network of [image-process-cnn](https://github.com/aemresrbyk/image-process-cnn) in plain JavaScript |

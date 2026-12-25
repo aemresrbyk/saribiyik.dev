@@ -1,19 +1,23 @@
 """Makes the Turkish pages (tr/), the search engine tags, sitemap.xml and robots.txt from the English pages.
 
 Edit the pages outside tr/, then run: python3 build.py
+After a change to cv/ run: python3 build.py --pdf (prints both CVs to PDF, needs Google Chrome)
 """
 import json
 import re
+import subprocess
+import sys
+import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 
 SITE = "https://saribiyik.dev/"
 ROOT = Path(__file__).parent
-PAGES = ["", "bearing-pulse/", "wildfire/", "watt-bench/", "emotion/", "teraryum/"]
+PAGES = ["", "cv/", "bearing-pulse/", "wildfire/", "watt-bench/", "emotion/", "teraryum/"]
 PERSON = {
     "@context": "https://schema.org", "@type": "Person",
     "name": "Ali Emre Saribiyik", "alternateName": ["Ali Emre Sarıbıyık", "Emre Saribiyik", "Emre Sarıbıyık"],
-    "url": SITE, "sameAs": ["https://github.com/aemresrbyk"],
+    "url": SITE, "sameAs": ["https://github.com/aemresrbyk", "https://www.linkedin.com/in/aliemresaribiyik"],
 }
 # Turkish visitors get the Turkish page, unless they chose English before
 REDIRECT = ('<script>try { const l = localStorage.getItem("lang"); if (l === "tr" || !l && navigator.language.startsWith("tr")) '
@@ -115,3 +119,13 @@ urls = "".join(
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                   f'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}</urlset>\n')
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
+
+if "--pdf" in sys.argv:
+    chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    for folder in (ROOT / "cv", ROOT / "tr" / "cv"):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+            # English as browser language, so the English page does not go to the Turkish one
+            subprocess.run([chrome, "--headless=new", f"--user-data-dir={profile}", "--lang=en-US", "--accept-lang=en-US",
+                            "--no-pdf-header-footer", "--virtual-time-budget=8000",
+                            f"--print-to-pdf={folder / 'Ali-Emre-Saribiyik-CV.pdf'}", (folder / "index.html").as_uri()],
+                           check=True, timeout=60, stderr=subprocess.DEVNULL)
