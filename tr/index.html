@@ -28,22 +28,30 @@
 <!-- end -->
 </head>
 <body class="home">
-<div class="wrap"><header class="bar"><nav class="row" style="gap:20px"><a href="cv/">Özgeçmiş</a><a href="mailto:aemresrbyk@gmail.com">aemresrbyk@gmail.com</a><a href="https://github.com/aemresrbyk">GitHub</a><a href="https://www.linkedin.com/in/aliemresaribiyik">LinkedIn</a></nav><div class="lang"><a href="./" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current="true">TR</a><a href="../" lang="en" hreflang="en" aria-label="English">EN</a></div></header></div>
-<canvas id="relief" aria-hidden="true"></canvas>
-<div class="wrap"><main><div class="intro"><h1>Ali Emre Saribiyik</h1>
-<p>Elektrik-elektronik mühendisliği son sınıf öğrencisiyim. Devre ve gömülü yazılımdan, veriyi anlamlandıran modellere ve uygulamalara kadar uçtan uca projeler yapıyorum.</p></div>
-<section><h2>Projeler, tarayıcıda denenebilir</h2><ul class="list">
-  <li><a href="bearing-pulse/" data-shape="bearing-pulse"><h3>Bearing Pulse</h3><p>Dönen bir makinenin titreşiminden arızalı rulmanı bulur. ESP32, sinyal işleme, çip üzerinde makine öğrenmesi.</p></a></li>
-  <li><a href="wildfire/" data-shape="wildfire"><h3>Wildfire Spread</h3><p>Uydu verisinden yangının yarın nereye yayılacağını tahmin eder. Türkiye haritası her akşam güncellenir.</p></a></li>
-  <li><a href="watt-bench/" data-shape="watt-bench"><h3>Watt Bench</h3><p>Gerilim regülatörlerinde güç nereye kayboluyor? Otomatik ölçüm düzeneği.</p></a></li>
-  <li><a href="emotion/" data-shape="emotion"><h3>Yüz ifadesi tanıma</h3><p>Tarayıcında çalışan küçük bir sinir ağı. Kendi yüzünle dene.</p></a></li>
-  <li><a href="teraryum/" data-shape="teraryum"><h3>Teraryum</h3><p>Yosun, böcek ve avcılar: birkaç kuraldan doğan bir ekosistem.</p></a></li>
+<div class="wrap"><header class="bar"><a class="me" href="./">Ali Emre Saribiyik</a><nav><a href="#work">Projeler</a><a href="cv/">Özgeçmiş</a><a href="mailto:aemresrbyk@gmail.com">aemresrbyk@gmail.com</a><a href="https://github.com/aemresrbyk">GitHub</a><a href="https://www.linkedin.com/in/aliemresaribiyik">LinkedIn</a></nav><div class="lang"><a href="./" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current="true">TR</a><a href="../" lang="en" hreflang="en" aria-label="English">EN</a></div></header>
+<main><div class="intro"><h1>Ali Emre Saribiyik</h1>
+<p class="lead">Elektrik-elektronik mühendisliği öğrencisi, İzmir. Sensör sistemleri ve onları anlamlandıran yazılımlar geliştiriyorum.</p></div>
+<section id="work"><h2>Seçtiğim projeler</h2><ul class="cards">
+<li class=wide><a href="bearing-pulse/"><div class="shot"><img src="../images/bearing-pulse.jpg" width="1600" height="1048" alt="Titreşimi, tahmin edilen arızayı ve güven değerini gösteren canlı panel"></div><div class="words"><h3>Bearing Pulse</h3><p>Arızalı rulmanı, makine durmadan titreşiminden bulur. Sensör ve devre kartından çipteki modele, izleme paneline ve alarma kadar bütün zinciri ben tasarladım.</p><p class=tags>ESP32, C, Python, MQTT, KiCad. Simülasyonda çalışıyor, sırada donanım testi var.</p></div></a></li>
+<li><a href="https://haber.yasar.edu.tr/yapay-zeka-ile-duygu-haritasi/"><div class="shot figures"><p><b>%83</b> doğrulukla duygu ayırt etme</p><p><b>30</b> kişi, kendi cihazımızla ölçüldü</p></div><div class="words"><h3>Vücut sinyallerinden duygu tanıma</h3><p>Üç kişilik bitirme projemiz. Düşük maliyetli bir kalp ve deri sinyali ölçüm cihazı kurduk, veriyi kendimiz topladık ve modeli bununla eğittik.</p><p class=tags>ESP32, EKG, GSR, Random Forest. Üniversitenin haberini oku.</p></div></a></li>
+<li><a href="wildfire/"><div class="shot"><img loading="lazy" src="../images/wildfire.jpg" width="1600" height="1000" alt="2021 Manavgat yangınının haritası: mavi kareler tahmin edildi ve yandı, kırmızılar uyarısız yandı"></div><div class="words"><h3>Wildfire Spread</h3><p>Bir yangının yarın nerede yanacağını uydu verisinden tahmin eder. ABD yangınlarıyla eğittim, Türkiye'deki 76 yangında sınadım.</p><p class=tags>Python, U-Net, Earth Engine. Mavi: tahmin edildi ve yandı.</p></div></a></li>
+<li><a href="watt-bench/"><div class="shot paper"><img loading="lazy" src="../images/watt-bench.jpg" width="1883" height="974" alt="Anahtarlamalı regülatörün şeması"></div><div class="words"><h3>Watt Bench</h3><p>Bir gerilim regülatörünün ne kadar gücü nerede harcadığını ölçen test düzeneği. İki regülatör ve bir elektronik yük, veri sayfalarından hesaplandı.</p><p class=tags>Güç elektroniği, ESP32, C, Python. Tasarlandı, henüz kurulmadı.</p></div></a></li>
+<li><a href="https://usepilothouse.com"><div class="shot"><img loading="lazy" src="../images/pilothouse.jpg" width="1280" height="884" alt="Yan yana dört kodlama ajanıyla Pilothouse"></div><div class="words"><h3>Pilothouse</h3><p>Birden fazla yapay zekâ kodlama ajanını tek pencerede çalıştıran masaüstü uygulaması. Yaptıklarını telefondan onaylarsın. Açık kaynak.</p><p class=tags>React, TypeScript. macOS, Windows ve Linux için.</p></div></a></li>
 </ul></section>
-<section><h2>Yayındaki uygulamalar</h2><ul class="list">
-  <li><a href="https://usepilothouse.com" data-shape="pilothouse"><h3>Pilothouse</h3><p>Kod yazan yapay zekâ araçlarını tek pencerede toplar, onayları telefondan verirsin.</p></a></li>
-  <li><a href="https://kitefoldgames.com/selfward-site/" data-shape="selfward"><h3>Selfward</h3><p>Alışkanlık edinme uygulaması. Kendini yalnızca eski halinle karşılaştırırsın.</p></a></li>
-  <li><a href="https://kitefoldgames.com" data-shape="kitefold"><h3>Kitefold Games</h3><p>iPhone, iPad ve Mac için küçük, sakin bulmaca oyunları.</p></a></li></ul></section></main></div>
+<section class="split"><h2>Diğer işlerim</h2><ul class="list">
+<li><a href="https://kitefoldgames.com"><h3>Kitefold Games</h3><p>Oyun stüdyom: iPhone, iPad ve Mac için küçük, sakin bulmaca oyunları.</p></a></li>
+<li><a href="https://kitefoldgames.com/selfward-site/"><h3>Selfward</h3><p>Seni yalnızca eski halinle karşılaştıran bir alışkanlık uygulaması.</p></a></li>
+<li><a href="emotion/"><h3>Yüz ifadesi tanıma</h3><p>İfadeyi tarayıcında tanıyan küçük bir sinir ağı.</p></a></li>
+<li><a href="teraryum/"><h3>Teraryum</h3><p>Yosun, böcek ve avcılar: birkaç kuraldan doğan bir ekosistem.</p></a></li>
+</ul></section>
+<section class="split" id="experience"><h2>Deneyim ve eğitim</h2><div>
+<div class="item"><span>2026 – bugün</span><div><h3>Kurucu, Kitefold Games</h3><p>Mobil oyunlar tasarlıyor, geliştiriyor ve yayınlıyorum.</p></div></div>
+<div class="item"><span>2025</span><div><h3>Stajyer, transformatör test laboratuvarı, Eltaş Transformatör</h3><p>Güç transformatörlerinde rutin ve tip testleri: sargı direnci, çevirme oranı ve FRA; test raporlarına destek.</p></div></div>
+<div class="item"><span>2021 – bugün</span><div><h3>Elektrik-Elektronik Mühendisliği, Yaşar Üniversitesi</h3><p>Tek ders sınavım kaldı, Ocak 2027'de mezun oluyorum.</p></div></div>
+</div></section>
+<section class="split" id="contact"><h2>İletişim</h2><div><p class="big"><a href="mailto:aemresrbyk@gmail.com">aemresrbyk@gmail.com</a></p><p>İş, proje veya bir soru için yazabilirsin.</p></div></section>
+</main></div>
+<footer><div class="wrap row"><span>Ali Emre Saribiyik</span><span>Wildfire Spread haritası: © OpenStreetMap katkıcıları</span></div></footer>
 <script src="../shared/base.js"></script>
-<script src="../shared/relief.js"></script>
 </body>
 </html>
