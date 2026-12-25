@@ -22,7 +22,8 @@ PERSON = {
     "url": SITE, "jobTitle": "Electrical and Electronics Engineering Student",
     "homeLocation": {"@type": "City", "name": "İzmir"},
     "affiliation": {"@type": "CollegeOrUniversity", "name": "Yaşar University", "url": "https://www.yasar.edu.tr"},
-    "sameAs": ["https://github.com/aemresrbyk", "https://www.linkedin.com/in/aliemresaribiyik"],
+    "sameAs": ["https://github.com/aemresrbyk", "https://www.linkedin.com/in/aliemresaribiyik",
+               "https://www.youtube.com/@aemresrbyk", "https://apps.apple.com/us/developer/ali-emre-saribiyik/id6819167278"],
 }
 
 
