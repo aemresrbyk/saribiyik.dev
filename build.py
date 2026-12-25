@@ -3,6 +3,7 @@
 Edit the pages outside tr/, then run: python3 build.py
 After a change to cv/ run: python3 build.py --pdf (prints both CVs to PDF, needs Google Chrome)
 """
+import hashlib
 import json
 import re
 import subprocess
@@ -80,6 +81,14 @@ def translate(text):
     return text.replace('<html lang="en">', '<html lang="tr">', 1)
 
 
+def version(text, page):
+    """Marks every style, script and image with its content, so browsers never mix an old file with a new page."""
+    def fix(m):
+        file = ROOT / page / m[2]
+        return f'{m[1]}"{m[2]}?v={hashlib.md5(file.read_bytes()).hexdigest()[:8]}"' if file.is_file() else m[0]
+    return re.sub(r'(<(?:script|link|img)\b[^>]*?\b(?:src|href)=)"([^":?]+\.(?:css|js|png|jpg|svg))(?:\?v=\w+)?"', fix, text)
+
+
 def finish(text, page, lang):
     """Language switch and tags for search engines and link previews."""
     up = "../" * page.count("/")
@@ -128,7 +137,7 @@ def move(text, page):
 
 for page in PAGES:
     source = ROOT / page / "index.html"
-    text = source.read_text()
+    text = version(source.read_text(), page)
     source.write_text(finish(text, page, "en"))
     target = ROOT / "tr" / page / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)

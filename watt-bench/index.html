@@ -8,9 +8,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315181b'/%3E%3Cpath d='M8 24l8-17 8 17M11.5 18h9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
-<link rel="stylesheet" href="../shared/base.css">
-<link rel="stylesheet" href="../shared/plain.css">
-<link rel="stylesheet" href="../shared/case.css">
+<link rel="stylesheet" href="../shared/base.css?v=71e13208">
+<link rel="stylesheet" href="../shared/plain.css?v=0d78358a">
+<link rel="stylesheet" href="../shared/case.css?v=155a2c5c">
 <style>
 .flow { display:grid; gap:18px; margin-top:22px; }
 .flow .bar { display:flex; gap:2px; height:44px; }
@@ -64,8 +64,8 @@
 <li><div><h3 data-tr="İki tarafı da ölç">Measure both sides</h3><p data-tr="İki INA226 çipi, regülatörün önünde ve arkasında gerilim ile akımı okur. Verim, çıkan gücün giren güce oranıdır.">Two INA226 chips read voltage and current before and after the regulator. Efficiency is power out divided by power in.</p></div></li>
 <li><div><h3 data-tr="Bekle, ortala, denetle">Wait, average, check</h3><p data-tr="Her adım bir saniye sürer ve 8 okumanın ortalaması alınır. Akım, ısı veya çıkış gerilimi güvenli aralıktan çıkarsa tarama durur.">Each step takes a second and averages 8 readings. The sweep stops if current, heat or output voltage leaves the safe range.</p></div></li>
 <li><div><h3 data-tr="Modelle karşılaştır">Compare with the model</h3><p data-tr="Python ölçülen eğriyi beklenenin üzerine çizer. Her farkın bir açıklaması olmalı.">Python plots the measured curve over the predicted one. Every gap needs an explanation.</p></div></li></ol>
-<figure><img src="electronic-load.png" width="1579" height="986" loading="lazy" alt="Schematic of the electronic load with an LM358 op-amp, an IRLZ44N MOSFET and a 1 ohm sense resistor" data-alt-tr="LM358 op-amp, IRLZ44N MOSFET ve 1 ohm dirençli elektronik yükün şeması"><figcaption data-tr="Elektronik yük. Op-amp, 1 Ω direncin üzerindeki gerilim ayarlanan değere eşitlenene kadar MOSFET&#x27;i açar; böylece volt ampere dönüşür.">The electronic load. The op-amp opens the MOSFET until the voltage across the 1 Ω resistor equals the set value, so volts become amperes.</figcaption></figure>
-<figure><img src="buck-converter.png" width="1883" height="974" loading="lazy" alt="Schematic of the MC34063 buck converter" data-alt-tr="MC34063 düşürücü çeviricinin şeması"><figcaption data-tr="MC34063 veri sayfasından 5 V ve en çok 0,45 A için hesapladığım anahtarlamalı regülatör.">The switching regulator, calculated from the MC34063 datasheet for 5 V and up to 0.45 A.</figcaption></figure>
+<figure><img src="electronic-load.png?v=8cd313c8" width="1579" height="986" loading="lazy" alt="Schematic of the electronic load with an LM358 op-amp, an IRLZ44N MOSFET and a 1 ohm sense resistor" data-alt-tr="LM358 op-amp, IRLZ44N MOSFET ve 1 ohm dirençli elektronik yükün şeması"><figcaption data-tr="Elektronik yük. Op-amp, 1 Ω direncin üzerindeki gerilim ayarlanan değere eşitlenene kadar MOSFET&#x27;i açar; böylece volt ampere dönüşür.">The electronic load. The op-amp opens the MOSFET until the voltage across the 1 Ω resistor equals the set value, so volts become amperes.</figcaption></figure>
+<figure><img src="buck-converter.png?v=4e214eed" width="1883" height="974" loading="lazy" alt="Schematic of the MC34063 buck converter" data-alt-tr="MC34063 düşürücü çeviricinin şeması"><figcaption data-tr="MC34063 veri sayfasından 5 V ve en çok 0,45 A için hesapladığım anahtarlamalı regülatör.">The switching regulator, calculated from the MC34063 datasheet for 5 V and up to 0.45 A.</figcaption></figure>
 </div></section>
 <section><h2 data-tr="Neden böyle yaptım">Why it is built this way</h2><div class="body">
 <dl class="why"><dt data-tr="İki eski, basit çip">Two old, simple chips</dt><dd data-tr="Modern çeviriciler daha iyidir, ama bunlarda her kayıp ayrı ayrı görülüp hesaplanabilir.">Modern converters do better, but in these each loss can be seen and calculated separately.</dd>
@@ -97,8 +97,8 @@
 </div></section>
 </main></div>
 <footer><div class="wrap row"><a href="https://github.com/aemresrbyk/watt-bench" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-tr="Diğer projeler">Other projects</a></div></footer>
-<script src="../shared/base.js"></script>
-<script src="../shared/chart.js"></script>
+<script src="../shared/base.js?v=9add755f"></script>
+<script src="../shared/chart.js?v=e3cb0f13"></script>
 <script>
 // The loss model of src/models.py and the constants of src/design.py, for an output of 5 V
 const VOUT = 5, VREF = 1.25, VSAT = 1.0, VF = 0.4, IQ = 0.004, IADJ = 50e-6, $ = id => document.getElementById(id);

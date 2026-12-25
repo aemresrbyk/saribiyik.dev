@@ -8,9 +8,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315181b'/%3E%3Cpath d='M8 24l8-17 8 17M11.5 18h9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../shared/base.css">
-<link rel="stylesheet" href="../../shared/plain.css">
-<link rel="stylesheet" href="../../shared/case.css">
+<link rel="stylesheet" href="../../shared/base.css?v=71e13208">
+<link rel="stylesheet" href="../../shared/plain.css?v=0d78358a">
+<link rel="stylesheet" href="../../shared/case.css?v=155a2c5c">
 <style>
 .map iframe { display:block; width:100%; height:min(620px, 78vh); border:1px solid var(--line); border-radius:var(--r); }
 </style>
@@ -51,7 +51,7 @@
 <li><div><h3>Yarının haritasını çiz</h3><p>Küçük bir U-Net, yani bir görüntüyü başka bir görüntüye çeviren ağ, her kareye yarın yanma puanı verir.</p></div></li>
 <li><div><h3>Üç modelin ortalamasını al</h3><p>Üç kez eğitilen aynı ağ farklı hatalar yapar. Ortalamaları daha kararlıdır.</p></div></li>
 <li><div><h3>Gerçekle karşılaştır</h3><p>GitHub her akşam yeni yangın arar, tahmini kaydeder ve sonra puanlar. Şimdiye kadar yalnızca hayali bir yangınla çalıştı.</p></div></li></ol>
-<figure><img src="../../wildfire/turkiye.png" width="1320" height="985" loading="lazy" alt="Türkiye&#x27;den üç büyük yangın: bugünkü yangın, iki modelin puanı ve gerçekte yanan yer"><figcaption>Türkiye'nin en büyük yangınlarından üçü, hepsi 2021 yazından. Model bugünkü yangını dışa doğru büyütüyor, uzak sıçramaları kaçırıyor (ilk sıra). Mavi, su.</figcaption></figure>
+<figure><img src="../../wildfire/turkiye.png?v=bf69f1b6" width="1320" height="985" loading="lazy" alt="Türkiye&#x27;den üç büyük yangın: bugünkü yangın, iki modelin puanı ve gerçekte yanan yer"><figcaption>Türkiye'nin en büyük yangınlarından üçü, hepsi 2021 yazından. Model bugünkü yangını dışa doğru büyütüyor, uzak sıçramaları kaçırıyor (ilk sıra). Mavi, su.</figcaption></figure>
 </div></section>
 <section><h2>Neden böyle yaptım</h2><div class="body">
 <dl class="why"><dt>“Bugünkü gibi” ile karşılaştır</dt><dd>Yarının yangını çoğu zaman bugünkünün yakınındadır. Bir model ancak bu basit tahmini geçerse işe yarar.</dd>
@@ -100,7 +100,7 @@
 </div></section>
 </main></div>
 <footer><div class="wrap row"><a href="https://github.com/aemresrbyk/wildfire-spread">GitHub'da kaynak kod</a><a href="../">Diğer projeler</a></div></footer>
-<script src="../../shared/base.js"></script>
+<script src="../../shared/base.js?v=9add755f"></script>
 <script>
 document.addEventListener("lang", () => { const u = "https://kitefoldgames.com/wildfire-spread/?lang=" + LANG.now; document.getElementById("map").src = u; document.getElementById("open").href = u; document.getElementById("map").title = L("Map of past fires", "Geçmiş yangınların haritası"); });
 </script>

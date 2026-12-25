@@ -8,9 +8,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315181b'/%3E%3Cpath d='M8 24l8-17 8 17M11.5 18h9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
-<link rel="stylesheet" href="../shared/base.css">
-<link rel="stylesheet" href="../shared/plain.css">
-<link rel="stylesheet" href="../shared/case.css">
+<link rel="stylesheet" href="../shared/base.css?v=71e13208">
+<link rel="stylesheet" href="../shared/plain.css?v=0d78358a">
+<link rel="stylesheet" href="../shared/case.css?v=155a2c5c">
 <style>
 .bench { display:grid; grid-template-columns:250px minmax(0, 1fr); gap:26px 32px; }
 .controls { display:grid; gap:20px; align-content:start; }
@@ -73,7 +73,7 @@
 <li><div><h3 data-tr="Gönder">Send</h3><p data-tr="Sonuç şifreli MQTT ile gider. Ağ koparsa 5,5 dakikaya kadar sonuç çipte bekler.">The result travels over encrypted MQTT. If the network is down, up to 5.5 minutes of results wait on the chip.</p></div></li>
 <li><div><h3 data-tr="Uyar">Warn</h3><p data-tr="InfluxDB sonuçları saklar, Grafana çizer. Son bir dakikanın yarısından fazlası 30 saniye boyunca “arıza” derse alarm çalar.">InfluxDB stores the results and Grafana plots them. An alarm fires when more than half of the last minute says “fault” for 30 seconds.</p></div></li></ol>
 <p data-tr="Ayrı bir araç, tek bir kaydı bilgisayarda inceler. Bilyalar hasarlı noktadan her geçtiğinde rulman 2–5 kHz&#x27;de çınlar. Araç yalnızca bu çınlamayı alır, dış hattını (zarfını) çıkarır ve ne sıklıkta tekrarladığını ölçer.">A separate tool checks a single recording on a laptop. A damaged spot makes the bearing ring at 2 to 5 kHz each time a ball passes over it. The tool keeps only that ringing, takes its outline (the envelope) and measures how often it repeats.</p>
-<figure><img src="envelope-spectrum.png" width="990" height="880" loading="lazy" alt="Envelope spectra of four recordings with the computed fault frequencies as dashed lines" data-alt-tr="Dört kaydın zarf spektrumları ve hesaplanan arıza frekansları"><figcaption data-tr="CWRU veri setinden gerçek kayıtlar. Kesik çizgiler yalnızca geometriden hesaplandı. Dış bilezik (en alt) ve iç bilezik (ikinci) arızaları tam kendi çizgilerinde tepe yapıyor; bilya arızası (üçüncü) öne çıkmıyor.">Real recordings from the CWRU dataset. Dashed lines are computed from geometry alone. The outer race fault (bottom) and the inner race fault (second) peak exactly on their lines; the ball fault (third) doesn't stand out.</figcaption></figure>
+<figure><img src="envelope-spectrum.png?v=63c50dbe" width="990" height="880" loading="lazy" alt="Envelope spectra of four recordings with the computed fault frequencies as dashed lines" data-alt-tr="Dört kaydın zarf spektrumları ve hesaplanan arıza frekansları"><figcaption data-tr="CWRU veri setinden gerçek kayıtlar. Kesik çizgiler yalnızca geometriden hesaplandı. Dış bilezik (en alt) ve iç bilezik (ikinci) arızaları tam kendi çizgilerinde tepe yapıyor; bilya arızası (üçüncü) öne çıkmıyor.">Real recordings from the CWRU dataset. Dashed lines are computed from geometry alone. The outer race fault (bottom) and the inner race fault (second) peak exactly on their lines; the ball fault (third) doesn't stand out.</figcaption></figure>
 </div></section>
 <section><h2 data-tr="Neden böyle yaptım">Why it is built this way</h2><div class="body">
 <dl class="why"><dt data-tr="Karar sensörün yanında">Decide on the sensor node</dt><dd data-tr="Ham veriye göre yaklaşık 22 kat daha az veri gider ve ağ kopsa da karar sürer. Bedeli: yeni model, yeni yazılım demek.">About 22 times less data than raw samples, and it keeps deciding when the network is down. The price: a new model means new firmware.</dd>
@@ -121,9 +121,9 @@
 </div></section>
 </main></div>
 <footer><div class="wrap row"><a href="https://github.com/aemresrbyk/bearing-pulse" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-tr="Diğer projeler">Other projects</a></div></footer>
-<script src="../shared/base.js"></script>
-<script src="../shared/chart.js"></script>
-<script src="signal.js"></script>
+<script src="../shared/base.js?v=9add755f"></script>
+<script src="../shared/chart.js?v=e3cb0f13"></script>
+<script src="signal.js?v=38139a1a"></script>
 <script>
 const $ = id => document.getElementById(id), COLOR = { outer:"#c2410c", inner:"#1d4ed8", ball:"#15803d" };
 let fault = "outer", x;
