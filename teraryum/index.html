@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-tr="Teraryum: kendi kendini besleyen bir dünya">Teraryum: a world that feeds itself</title>
-<meta name="description" content="Moss, bugs and hunters in a living cellular automaton. Drop in your own and watch the balance shift.">
+<meta name="description" content="Moss, bugs and hunters in a living cellular automaton. Drop in your own and watch the balance shift." data-content-tr="Canlı bir hücresel otomatta yosun, böcek ve avcılar. Kendininkileri ekle, dengenin nasıl değiştiğini izle.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314281c'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23f2bd4b'/%3E%3Cpath d='M16 9v16' stroke='%2314281c' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap">
@@ -22,9 +22,23 @@ h1, h2 { font-weight:400; } h1 { font-size:clamp(34px, 5vw, 60px); }
 .now { display:flex; flex-wrap:wrap; gap:8px 34px; margin:0 0 18px; }
 .now b { font:400 30px/1.1 var(--head); display:block; font-variant-numeric:tabular-nums; } .now i { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:8px; }
 </style>
+<!-- made by build.py -->
+<link rel="canonical" href="https://saribiyik.dev/teraryum/">
+<link rel="alternate" hreflang="en" href="https://saribiyik.dev/teraryum/">
+<link rel="alternate" hreflang="tr" href="https://saribiyik.dev/tr/teraryum/">
+<link rel="alternate" hreflang="x-default" href="https://saribiyik.dev/teraryum/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Teraryum: a world that feeds itself">
+<meta property="og:description" content="Moss, bugs and hunters in a living cellular automaton. Drop in your own and watch the balance shift.">
+<meta property="og:url" content="https://saribiyik.dev/teraryum/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://saribiyik.dev/shared/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { const l = localStorage.getItem("lang"); if (l === "tr" || !l && navigator.language.startsWith("tr")) location.replace("/tr" + location.pathname + location.hash); } catch {}</script>
+<!-- end -->
 </head>
 <body>
-<div class="wrap"><header class="bar"><a href="../" data-page="../">Ali Emre Saribiyik</a><div class="lang"></div></header></div>
+<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="../tr/teraryum/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a></div></header></div>
 <main>
 <section class="hero"><div class="wrap"><h1 data-tr="Kendi kendini besleyen bir dünya">A world that feeds itself</h1>
 <p class="lead" style="margin:16px 0 0" data-tr="Yosun toprağa yayılır, böcekler yosunu yer, avcılar böcekleri. Kimse yönetmez. Bir tür seç, camın içine dokun ve dengeyi boz.">Moss spreads over the soil, bugs eat the moss, hunters eat the bugs. Nobody is in charge. Pick a species, touch the glass and upset the balance.</p></div>
@@ -37,7 +51,7 @@ h1, h2 { font-weight:400; } h1 { font-size:clamp(34px, 5vw, 60px); }
 <section class="wrap"><h2 data-tr="Bütün kurallar bunlar">These are all the rules</h2><p data-tr="Dünya 240 × 150 kareden oluşur, kenarları birbirine bağlıdır. Her kare yalnızca sekiz komşusunu görür. Bir adım bir gündür.">The world is a grid of 240 × 150 cells whose edges wrap around. Each cell sees only its eight neighbours. One step is one day.</p>
 <div class="cols" style="margin-top:24px"><div><h3 data-tr="Yosun">Moss</h3><p data-tr="Yanındaki boş toprağa yayılır.">Spreads into bare soil next to it.</p></div><div><h3 data-tr="Böcek">Bug</h3><p data-tr="Yosun yer. İyi beslenince ürer, enerjisi bitince ölür.">Eats moss. Breeds when well fed, dies when its energy runs out.</p></div><div><h3 data-tr="Avcı">Hunter</h3><p data-tr="Böcek yer, aynı enerji kurallarına uyar ve yürürken yosunu ezer.">Eats bugs, follows the same energy rules and tramples moss as it walks.</p></div><div><h3 data-tr="Yeni gelen">Newcomer</h3><p data-tr="Arada bir rastgele bir canlı belirir; yok olan bir tür böylece geri dönebilir.">Now and then a random creature appears, so a lost species can return.</p></div></div></section>
 </main>
-<footer><div class="wrap row"><a href="https://github.com/aemresrbyk/teraryum" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-page="../" data-tr="Diğer projeler">Other projects</a></div></footer>
+<footer><div class="wrap row"><a href="https://github.com/aemresrbyk/teraryum" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-tr="Diğer projeler">Other projects</a></div></footer>
 <script src="../shared/base.js"></script>
 <script src="../shared/chart.js"></script>
 <script src="terrarium.js"></script>

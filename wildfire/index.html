@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-tr="Wildfire Spread: yangın yarın nerede olacak?">Wildfire Spread: where will the fire be tomorrow?</title>
-<meta name="description" content="A model trained on wildfires in the United States, tested on fires in Türkiye. With a live map.">
+<meta name="description" content="A model trained on wildfires in the United States, tested on fires in Türkiye. With a live map." data-content-tr="Amerika'daki orman yangınlarıyla eğitilen, Türkiye'deki yangınlarda denenen bir model. Canlı haritasıyla.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241c1a'/%3E%3Cpath d='M16 4c2 6 8 8 8 15a8 8 0 0 1-16 0c0-4 3-5 4-9 2 1 3 3 3 5 2-3 2-7 1-11z' fill='%23ff7a3d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
@@ -21,9 +21,23 @@ section.hero { padding-top:28px; }
 .group div b { margin-left:calc(var(--w) + 10px); font-variant-numeric:tabular-nums; }
 .warn { border:1.5px solid var(--link); border-radius:var(--r); padding:14px 18px; max-width:66ch; }
 </style>
+<!-- made by build.py -->
+<link rel="canonical" href="https://saribiyik.dev/wildfire/">
+<link rel="alternate" hreflang="en" href="https://saribiyik.dev/wildfire/">
+<link rel="alternate" hreflang="tr" href="https://saribiyik.dev/tr/wildfire/">
+<link rel="alternate" hreflang="x-default" href="https://saribiyik.dev/wildfire/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wildfire Spread: where will the fire be tomorrow?">
+<meta property="og:description" content="A model trained on wildfires in the United States, tested on fires in Türkiye. With a live map.">
+<meta property="og:url" content="https://saribiyik.dev/wildfire/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://saribiyik.dev/shared/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { const l = localStorage.getItem("lang"); if (l === "tr" || !l && navigator.language.startsWith("tr")) location.replace("/tr" + location.pathname + location.hash); } catch {}</script>
+<!-- end -->
 </head>
 <body>
-<div class="wrap"><header class="bar"><a href="../" data-page="../">Ali Emre Saribiyik</a><div class="lang"></div></header></div>
+<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="../tr/wildfire/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a></div></header></div>
 <main>
 <section class="wrap hero"><h1 data-tr="Yangın yarın nerede olacak?">Where will the fire be tomorrow?</h1>
 <p class="lead" style="margin-top:20px" data-tr="Amerika'daki binlerce yangınla eğitilen bir model, Türkiye'deki yangınları tahmin edebilir mi? Uydu verisiyle denedim. Kısa cevap: kısmen.">Can a model trained on thousands of fires in the United States predict fires in Türkiye? I tried it with satellite data. The short answer: partly.</p>
@@ -43,7 +57,7 @@ section.hero { padding-top:28px; }
 <div><h3 data-tr="Her akşam yeniden">Again every evening</h3><p data-tr="GitHub yeni yangın arar, tahmin yapar ve eski tahminleri gerçekle karşılaştırır.">GitHub looks for new fires, predicts, and checks earlier predictions against what happened.</p></div></div></section>
 <section class="wrap"><h2 data-tr="Sınırları">Its limits</h2><p data-tr="&quot;Yanacak&quot; denen dört beş kareden yalnızca biri gerçekten yanıyor. Uydular 1 kilometre ayrıntıyla gördüğü için küçük, kısa veya bulut altındaki yangınlar eksik.">Only one in four or five squares marked as &quot;will burn&quot; really burns. The satellites see one kilometre at a time, so small, short or cloud-covered fires are missing.</p></section>
 </main>
-<footer><div class="wrap row"><a href="https://github.com/aemresrbyk/wildfire-spread" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-page="../" data-tr="Diğer projeler">Other projects</a></div></footer>
+<footer><div class="wrap row"><a href="https://github.com/aemresrbyk/wildfire-spread" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-tr="Diğer projeler">Other projects</a></div></footer>
 <script src="../shared/base.js"></script>
 <script>
 document.addEventListener("lang", () => { const u = "https://kitefoldgames.com/wildfire-spread/?lang=" + LANG.now; document.getElementById("map").src = u; document.getElementById("open").href = u; document.getElementById("map").title = L("Map of past fires", "Geçmiş yangınların haritası"); });

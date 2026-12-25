@@ -1,0 +1,117 @@
+"""Makes the Turkish pages (tr/), the search engine tags, sitemap.xml and robots.txt from the English pages.
+
+Edit the pages outside tr/, then run: python3 build.py
+"""
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+
+SITE = "https://saribiyik.dev/"
+ROOT = Path(__file__).parent
+PAGES = ["", "bearing-pulse/", "wildfire/", "watt-bench/", "emotion/", "teraryum/"]
+PERSON = {
+    "@context": "https://schema.org", "@type": "Person",
+    "name": "Ali Emre Saribiyik", "alternateName": ["Ali Emre Sarıbıyık", "Emre Saribiyik", "Emre Sarıbıyık"],
+    "url": SITE, "sameAs": ["https://github.com/aemresrbyk"],
+}
+# Turkish visitors get the Turkish page, unless they chose English before
+REDIRECT = ('<script>try { const l = localStorage.getItem("lang"); if (l === "tr" || !l && navigator.language.startsWith("tr")) '
+            'location.replace("/tr" + location.pathname + location.hash); } catch {}</script>')
+
+
+class Finder(HTMLParser):
+    """Finds the inner range of every element with data-tr."""
+
+    def __init__(self, text):
+        super().__init__()
+        self.lines = [0] + [m.end() for m in re.finditer("\n", text)]
+        self.open, self.found = [], []
+        self.feed(text)
+
+    def at(self):
+        line, col = self.getpos()
+        return self.lines[line - 1] + col
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.open.append((tag, attrs.get("data-tr"), self.at() + len(self.get_starttag_text())))
+
+    def handle_endtag(self, tag):
+        while self.open:  # elements without an end tag (meta, br) are dropped on the way
+            name, turkish, start = self.open.pop()
+            if name == tag:
+                if turkish is not None:
+                    self.found.append((start, self.at(), turkish))
+                return
+
+
+def translate(text):
+    for start, end, turkish in sorted(Finder(text).found, reverse=True):
+        text = text[:start] + turkish + text[end:]
+    text = re.sub(r'content="[^"]*" data-content-tr="([^"]*)"', r'content="\1"', text)
+    text = re.sub(r'aria-label="[^"]*"([^>]*?) data-aria-tr="([^"]*)"', r'aria-label="\2"\1', text)
+    text = re.sub(r' data-tr="[^"]*"', "", text)
+    return text.replace('<html lang="en">', '<html lang="tr">', 1)
+
+
+def finish(text, page, lang):
+    """Language switch and tags for search engines and link previews."""
+    up = "../" * page.count("/")
+    english, turkish = (("./", f"{up}tr/{page}") if lang == "en" else (f"{up}../{page}", "./"))
+    current = lambda code: ' aria-current="true"' if code == lang else ""
+    switch = (f'<div class="lang"><a href="{turkish}" lang="tr" hreflang="tr" aria-label="Türkçe"{current("tr")}>TR</a>'
+              f'<a href="{english}" lang="en" hreflang="en" aria-label="English"{current("en")}>EN</a></div>')
+    text = re.sub(r'<div class="lang">.*?</div>', lambda _: switch, text, count=1)
+    title = re.search(r"<title[^>]*>(.*?)</title>", text)[1]
+    about = re.search(r'<meta name="description" content="([^"]*)"', text)[1]
+    here = SITE + ("tr/" if lang == "tr" else "") + page
+    tags = [
+        f'<link rel="canonical" href="{here}">',
+        f'<link rel="alternate" hreflang="en" href="{SITE}{page}">',
+        f'<link rel="alternate" hreflang="tr" href="{SITE}tr/{page}">',
+        f'<link rel="alternate" hreflang="x-default" href="{SITE}{page}">',
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:title" content="{title.replace(chr(34), "&quot;")}">',
+        f'<meta property="og:description" content="{about}">',
+        f'<meta property="og:url" content="{here}">',
+        f'<meta property="og:locale" content="{"tr_TR" if lang == "tr" else "en_GB"}">',
+        f'<meta property="og:image" content="{SITE}shared/preview.png">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ]
+    if not page:
+        tags.append(f'<script type="application/ld+json">{json.dumps(PERSON, ensure_ascii=False)}</script>')
+    if lang == "en":
+        tags.append(REDIRECT)
+    text = re.sub(r"<!-- made by build.py -->.*?<!-- end -->\n", "", text, flags=re.S)
+    block = "<!-- made by build.py -->\n" + "\n".join(tags) + "\n<!-- end -->\n"
+    return text.replace("</head>", block + "</head>", 1)
+
+
+def move(text, page):
+    """The Turkish page is one folder deeper, but uses the same scripts and styles."""
+    def fix(m):
+        path = m[2]
+        if re.match(r"(https?:|data:|/|#)", path):
+            return m[0]
+        if path.startswith("../"):
+            return f'{m[1]}"../{path}"'
+        return f'{m[1]}"../{"../" + page if page else ""}{path}"'
+    return re.sub(r'(<(?:script|link|img)\b[^>]*?\b(?:src|href)=)"([^"]*)"', fix, text)
+
+
+for page in PAGES:
+    source = ROOT / page / "index.html"
+    text = source.read_text()
+    source.write_text(finish(text, page, "en"))
+    target = ROOT / "tr" / page / "index.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(finish(move(translate(text), page), page, "tr"))
+
+urls = "".join(
+    f"<url><loc>{SITE}{pre}{page}</loc>"
+    + "".join(f'<xhtml:link rel="alternate" hreflang="{code}" href="{SITE}{p}{page}"/>' for code, p in (("en", ""), ("tr", "tr/")))
+    + "</url>\n" for page in PAGES for pre in ("", "tr/"))
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                                  f'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}</urlset>\n')
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")

@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-tr="Ali Emre Saribiyik: projeler">Ali Emre Saribiyik: projects</title>
-<meta name="description" content="Projects by Ali Emre Saribiyik, electrical and electronics engineering student: sensors, power electronics, machine learning and apps. Each one can be tried in the browser.">
+<meta name="description" content="Projects by Ali Emre Saribiyik, electrical and electronics engineering student: sensors, power electronics, machine learning and apps. Each one can be tried in the browser." data-content-tr="Ali Emre Saribiyik, elektrik-elektronik mühendisliği öğrencisi. Sensörler, güç elektroniği, makine öğrenmesi ve uygulamalar. Projelerin hepsi tarayıcıda denenebilir.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315181b'/%3E%3Cpath d='M8 24l8-17 8 17M11.5 18h9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap">
 <link rel="stylesheet" href="shared/base.css">
@@ -24,17 +25,32 @@ h1 { font-weight:800; letter-spacing:-.035em; } h2 { font-weight:800; letter-spa
 .more a { font-weight:600; }
 @media (max-width:820px) { .work a, .work a:nth-child(-n+2) { grid-column:1 / -1; min-height:260px; } .more li { grid-template-columns:1fr; } }
 </style>
+<!-- made by build.py -->
+<link rel="canonical" href="https://saribiyik.dev/">
+<link rel="alternate" hreflang="en" href="https://saribiyik.dev/">
+<link rel="alternate" hreflang="tr" href="https://saribiyik.dev/tr/">
+<link rel="alternate" hreflang="x-default" href="https://saribiyik.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ali Emre Saribiyik: projects">
+<meta property="og:description" content="Projects by Ali Emre Saribiyik, electrical and electronics engineering student: sensors, power electronics, machine learning and apps. Each one can be tried in the browser.">
+<meta property="og:url" content="https://saribiyik.dev/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://saribiyik.dev/shared/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ali Emre Saribiyik", "alternateName": ["Ali Emre Sarıbıyık", "Emre Saribiyik", "Emre Sarıbıyık"], "url": "https://saribiyik.dev/", "sameAs": ["https://github.com/aemresrbyk"]}</script>
+<script>try { const l = localStorage.getItem("lang"); if (l === "tr" || !l && navigator.language.startsWith("tr")) location.replace("/tr" + location.pathname + location.hash); } catch {}</script>
+<!-- end -->
 </head>
 <body>
-<div class="wrap"><header class="bar"><a href="https://github.com/aemresrbyk">GitHub</a><div class="lang"></div></header>
+<div class="wrap"><header class="bar"><a href="https://github.com/aemresrbyk">GitHub</a><div class="lang"><a href="tr/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a></div></header>
 <section class="hero"><h1>Ali Emre Saribiyik</h1>
 <p class="lead" style="margin-top:18px" data-tr="Elektrik-elektronik mühendisliği son sınıf öğrencisiyim. Devre ve gömülü yazılımdan, veriyi anlamlandıran modellere ve uygulamalara kadar uçtan uca projeler yapıyorum. Aşağıdakilerin hepsini tarayıcında deneyebilirsin.">I'm a final-year electrical and electronics engineering student. I build things end to end, from circuits and firmware to the models and apps that make sense of the data. You can try each of these in your browser.</p></section>
 <div class="work">
-  <a href="bearing-pulse/" data-page="bearing-pulse/" style="--c:#dfe6e8;--fg:#10242b"><svg viewBox="0 0 500 180" preserveAspectRatio="none" aria-hidden="true"><path id="pulse" fill="none" stroke="#c2410c" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div><h3>Bearing Pulse</h3><p data-tr="Dönen bir makinenin titreşiminden arızalı rulmanı bulur. ESP32, sinyal işleme, çip üzerinde makine öğrenmesi.">Finds a damaged bearing in the vibration of a machine. ESP32, signal processing, machine learning on the chip.</p></div></a>
-  <a href="wildfire/" data-page="wildfire/" style="--c:#241c1a;--fg:#f3e8e2"><svg viewBox="0 0 500 180" aria-hidden="true" id="fire"></svg><div><h3>Wildfire Spread</h3><p data-tr="Uydu verisinden yangının yarın nereye yayılacağını tahmin eder. Türkiye haritası her akşam güncellenir.">Predicts from satellite data where a wildfire will be tomorrow. The map of Türkiye is updated every evening.</p></div></a>
-  <a href="watt-bench/" data-page="watt-bench/" style="--c:#ffd21f;--fg:#191600"><svg viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26h123v34H0z" fill="#191600"/><path d="M126 26h174v34H126z" fill="#d9480f"/><path d="M0 72h123v34H0z" fill="#191600"/><path d="M126 72h28v34h-28z" fill="#d9480f"/></svg><div><h3>Watt Bench</h3><p data-tr="Gerilim regülatörlerinde güç nereye kayboluyor? Otomatik ölçüm düzeneği.">Where does the power go in a voltage regulator? An automated test bench.</p></div></a>
-  <a href="emotion/" data-page="emotion/" style="--c:#5b3df5;--fg:#fff"><svg viewBox="0 0 300 130" aria-hidden="true" fill="#fff"><path d="M100 24h20v20h-20zM180 24h20v20h-20zM80 74h20v20H80zM100 94h100v20H100zM200 74h20v20h-20z"/></svg><div><h3 data-tr="Yüz ifadesi tanıma">Emotion recognition</h3><p data-tr="Tarayıcında çalışan küçük bir sinir ağı. Kendi yüzünle dene.">A small neural network that runs in your browser. Try it on your own face.</p></div></a>
-  <a href="teraryum/" data-page="teraryum/" style="--c:#14281c;--fg:#e6efe2"><svg viewBox="0 0 300 130" aria-hidden="true" id="moss"></svg><div><h3>Teraryum</h3><p data-tr="Yosun, böcek ve avcılar: birkaç kuraldan doğan bir ekosistem.">Moss, bugs and hunters: an ecosystem that grows out of a few rules.</p></div></a>
+  <a href="bearing-pulse/" style="--c:#dfe6e8;--fg:#10242b"><svg viewBox="0 0 500 180" preserveAspectRatio="none" aria-hidden="true"><path id="pulse" fill="none" stroke="#c2410c" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div><h3>Bearing Pulse</h3><p data-tr="Dönen bir makinenin titreşiminden arızalı rulmanı bulur. ESP32, sinyal işleme, çip üzerinde makine öğrenmesi.">Finds a damaged bearing in the vibration of a machine. ESP32, signal processing, machine learning on the chip.</p></div></a>
+  <a href="wildfire/" style="--c:#241c1a;--fg:#f3e8e2"><svg viewBox="0 0 500 180" aria-hidden="true" id="fire"></svg><div><h3>Wildfire Spread</h3><p data-tr="Uydu verisinden yangının yarın nereye yayılacağını tahmin eder. Türkiye haritası her akşam güncellenir.">Predicts from satellite data where a wildfire will be tomorrow. The map of Türkiye is updated every evening.</p></div></a>
+  <a href="watt-bench/" style="--c:#ffd21f;--fg:#191600"><svg viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26h123v34H0z" fill="#191600"/><path d="M126 26h174v34H126z" fill="#d9480f"/><path d="M0 72h123v34H0z" fill="#191600"/><path d="M126 72h28v34h-28z" fill="#d9480f"/></svg><div><h3>Watt Bench</h3><p data-tr="Gerilim regülatörlerinde güç nereye kayboluyor? Otomatik ölçüm düzeneği.">Where does the power go in a voltage regulator? An automated test bench.</p></div></a>
+  <a href="emotion/" style="--c:#5b3df5;--fg:#fff"><svg viewBox="0 0 300 130" aria-hidden="true" fill="#fff"><path d="M100 24h20v20h-20zM180 24h20v20h-20zM80 74h20v20H80zM100 94h100v20H100zM200 74h20v20h-20z"/></svg><div><h3 data-tr="Yüz ifadesi tanıma">Emotion recognition</h3><p data-tr="Tarayıcında çalışan küçük bir sinir ağı. Kendi yüzünle dene.">A small neural network that runs in your browser. Try it on your own face.</p></div></a>
+  <a href="teraryum/" style="--c:#14281c;--fg:#e6efe2"><svg viewBox="0 0 300 130" aria-hidden="true" id="moss"></svg><div><h3>Teraryum</h3><p data-tr="Yosun, böcek ve avcılar: birkaç kuraldan doğan bir ekosistem.">Moss, bugs and hunters: an ecosystem that grows out of a few rules.</p></div></a>
 </div>
 <section><h2 data-tr="Yayındaki uygulamalar">Released apps</h2><ul class="more">
   <li><a href="https://usepilothouse.com">Pilothouse</a><span data-tr="Kod yazan yapay zekâ araçlarını tek pencerede toplar, onayları telefondan verirsin.">Puts your coding agents in one window; you approve from your phone.</span></li>

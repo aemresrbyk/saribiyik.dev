@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wildfire Spread: yangın yarın nerede olacak?</title>
+<meta name="description" content="Amerika'daki orman yangınlarıyla eğitilen, Türkiye'deki yangınlarda denenen bir model. Canlı haritasıyla.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241c1a'/%3E%3Cpath d='M16 4c2 6 8 8 8 15a8 8 0 0 1-16 0c0-4 3-5 4-9 2 1 3 3 3 5 2-3 2-7 1-11z' fill='%23ff7a3d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../shared/base.css">
+<style>
+:root { --bg:#241c1a; --panel:#33292600; --ink:#f3e8e2; --soft:#bfaea6; --line:#4c3e39; --link:#ff9a66; --r:8px; --head:"Familjen Grotesk"; --body:"Familjen Grotesk"; color-scheme:dark; }
+h1, h2 { font-weight:700; letter-spacing:-.02em; } h1 { max-width:15ch; }
+section.hero { padding-top:28px; }
+.map { width:min(1360px, 100% - 32px); margin:0 auto; }
+.map iframe { width:100%; height:min(760px, 86vh); border:0; border-radius:12px; background:#fff; display:block; }
+.group { margin:22px 0 34px; display:grid; grid-template-columns:minmax(130px, 1fr) 3fr; gap:8px 18px; align-items:center; }
+.group h3 { grid-column:1 / -1; }
+.group div { background:linear-gradient(var(--c), var(--c)) 0 0 / var(--w) 100% no-repeat, #33292666; border-radius:0 4px 4px 0; height:34px; display:flex; align-items:center; }
+.group div b { margin-left:calc(var(--w) + 10px); font-variant-numeric:tabular-nums; }
+.warn { border:1.5px solid var(--link); border-radius:var(--r); padding:14px 18px; max-width:66ch; }
+</style>
+<!-- made by build.py -->
+<link rel="canonical" href="https://saribiyik.dev/tr/wildfire/">
+<link rel="alternate" hreflang="en" href="https://saribiyik.dev/wildfire/">
+<link rel="alternate" hreflang="tr" href="https://saribiyik.dev/tr/wildfire/">
+<link rel="alternate" hreflang="x-default" href="https://saribiyik.dev/wildfire/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wildfire Spread: yangın yarın nerede olacak?">
+<meta property="og:description" content="Amerika'daki orman yangınlarıyla eğitilen, Türkiye'deki yangınlarda denenen bir model. Canlı haritasıyla.">
+<meta property="og:url" content="https://saribiyik.dev/tr/wildfire/">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://saribiyik.dev/shared/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end -->
+</head>
+<body>
+<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="./" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current="true">TR</a><a href="../../wildfire/" lang="en" hreflang="en" aria-label="English">EN</a></div></header></div>
+<main>
+<section class="wrap hero"><h1>Yangın yarın nerede olacak?</h1>
+<p class="lead" style="margin-top:20px">Amerika'daki binlerce yangınla eğitilen bir model, Türkiye'deki yangınları tahmin edebilir mi? Uydu verisiyle denedim. Kısa cevap: kısmen.</p>
+<p class="warn"><b>Araştırma amaçlıdır.</b> Gerçek bir yangında kullanmayın. Acil durumda 112'yi arayın.</p></section>
+<div class="map"><iframe id="map" title="Map" loading="lazy"></iframe><p style="margin:14px 0 0"><a id="open" href="https://kitefoldgames.com/wildfire-spread/">Haritayı tam sayfada aç</a></p></div>
+<section class="wrap"><h2>Ne kadar iyi?</h2>
+<p>Puan (AUC-PR), yanacak yerleri ne kadar iyi sıraladığını gösterir. En basit tahmin şudur: bugün yanan yer yarın da yanar.</p>
+<div class="group"><h3>2012–2024 yangınları, her yıl eğitimden ayrı tutuldu</h3>
+<span>Bugünkü gibi</span><div style="--w:32%;--c:#8d7b73"><b>0,091</b></div><span>ABD modeli</span><div style="--w:70%;--c:#d9622b"><b>0,201</b></div><span>Akdeniz ile ek eğitim</span><div style="--w:77%;--c:#d9622b"><b>0,221</b></div></div>
+<div class="group"><h3>2025 yangınları, yalnızca bir kez, en sonda bakıldı</h3>
+<span>Bugünkü gibi</span><div style="--w:29%;--c:#8d7b73"><b>0,083</b></div><span>ABD modeli</span><div style="--w:68%;--c:#d9622b"><b>0,194</b></div><span>Akdeniz ile ek eğitim</span><div style="--w:69%;--c:#d9622b"><b>0,197</b></div></div>
+<p>Ek eğitim eski yıllarda işe yarar göründü. Hiç görülmemiş yılda kazanç kayboldu. 2025'te yalnızca 21 örnek olduğu için kesin konuşmak zor, ama kanıtlanmış bir iyileşme yok.</p></section>
+<section class="wrap"><h2>Nasıl çalışıyor?</h2><div class="cols">
+<div><h3>64 × 64 kilometre</h3><p>Model her kilometrekare için bugünkü yangını, havayı, araziyi ve bitki örtüsünü görür.</p></div>
+<div><h3>Üç küçük U-Net</h3><p>Her biri yarın için bir harita çizer, sonuçların ortalaması alınır.</p></div>
+<div><h3>Türkiye'den 76 yangın</h3><p>Uydu kayıtlarından topladım. 2016'dan beri olanların 65'inden 58'i Avrupa'nın yangın kayıtlarında da var.</p></div>
+<div><h3>Her akşam yeniden</h3><p>GitHub yeni yangın arar, tahmin yapar ve eski tahminleri gerçekle karşılaştırır.</p></div></div></section>
+<section class="wrap"><h2>Sınırları</h2><p>"Yanacak" denen dört beş kareden yalnızca biri gerçekten yanıyor. Uydular 1 kilometre ayrıntıyla gördüğü için küçük, kısa veya bulut altındaki yangınlar eksik.</p></section>
+</main>
+<footer><div class="wrap row"><a href="https://github.com/aemresrbyk/wildfire-spread">GitHub'da kaynak kod</a><a href="../">Diğer projeler</a></div></footer>
+<script src="../../shared/base.js"></script>
+<script>
+document.addEventListener("lang", () => { const u = "https://kitefoldgames.com/wildfire-spread/?lang=" + LANG.now; document.getElementById("map").src = u; document.getElementById("open").href = u; document.getElementById("map").title = L("Map of past fires", "Geçmiş yangınların haritası"); });
+</script>
+</body>
+</html>

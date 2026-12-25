@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-tr="Bearing Pulse: arızalı rulmanı titreşimden bulmak">Bearing Pulse: hearing a damaged bearing</title>
-<meta name="description" content="Find a damaged bearing in its vibration. An interactive explanation of envelope analysis, and what happened when a perfect model met new damage.">
+<meta name="description" content="Find a damaged bearing in its vibration. An interactive explanation of envelope analysis, and what happened when a perfect model met new damage." data-content-tr="Arızalı rulmanı titreşiminden bul. Zarf analizinin etkileşimli anlatımı ve kusursuz görünen bir modelin yeni bir hasarla karşılaşınca yaşadıkları.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310242b'/%3E%3Cpath d='M4 17h6l2-9 4 17 3-12 2 4h7' fill='none' stroke='%23ff7a3d' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -29,9 +29,23 @@ section.hero { padding-top:28px; }
 @media (max-width:860px) { .hero, .bench { grid-template-columns:minmax(0, 1fr); } .hero svg { max-width:260px; } }
 @media (prefers-reduced-motion:reduce) { .turn, .cage { animation:none; } }
 </style>
+<!-- made by build.py -->
+<link rel="canonical" href="https://saribiyik.dev/bearing-pulse/">
+<link rel="alternate" hreflang="en" href="https://saribiyik.dev/bearing-pulse/">
+<link rel="alternate" hreflang="tr" href="https://saribiyik.dev/tr/bearing-pulse/">
+<link rel="alternate" hreflang="x-default" href="https://saribiyik.dev/bearing-pulse/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bearing Pulse: hearing a damaged bearing">
+<meta property="og:description" content="Find a damaged bearing in its vibration. An interactive explanation of envelope analysis, and what happened when a perfect model met new damage.">
+<meta property="og:url" content="https://saribiyik.dev/bearing-pulse/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://saribiyik.dev/shared/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { const l = localStorage.getItem("lang"); if (l === "tr" || !l && navigator.language.startsWith("tr")) location.replace("/tr" + location.pathname + location.hash); } catch {}</script>
+<!-- end -->
 </head>
 <body>
-<div class="wrap"><header class="bar"><a href="../" data-page="../">Ali Emre Saribiyik</a><div class="lang"></div></header></div>
+<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="../tr/bearing-pulse/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a></div></header></div>
 <main>
 <section class="wrap hero">
   <div><h1 data-tr="Arızalı rulman tıklar.">A damaged bearing clicks.</h1>
@@ -88,7 +102,7 @@ section.hero { padding-top:28px; }
   <p data-tr="Sistem, herkese açık kayıtları oynatan sanal bir sensörle ve ESP32 emülatöründe uçtan uca çalışıyor. Henüz gerçek bir kartta çalıştırılmadı.">The whole chain runs with a simulated sensor that replays public recordings, and in an ESP32 emulator. It has not run on a real board yet.</p>
   <p data-tr="CWRU'daki hasarlar makineyle açılmış; gerçek aşınma daha yavaş ve düzensizdir. Kural bilya arızalarını neredeyse hiç bulamıyor. Sonuç insana bir ipucudur; bir makineyi durdurmak veya korumak için kullanılmamalı.">The CWRU defects were machined; real wear is slower and messier. The rule finds almost no ball faults. The result is a hint for a person and must not stop or protect a machine.</p></section>
 </main>
-<footer><div class="wrap row"><a href="https://github.com/aemresrbyk/bearing-pulse" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-page="../" data-tr="Diğer projeler">Other projects</a></div></footer>
+<footer><div class="wrap row"><a href="https://github.com/aemresrbyk/bearing-pulse" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-tr="Diğer projeler">Other projects</a></div></footer>
 <script src="../shared/base.js"></script>
 <script src="../shared/chart.js"></script>
 <script src="signal.js"></script>

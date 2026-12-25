@@ -1,6 +1,6 @@
 # Portfolio
 
-The website of my projects. Each folder is one page you can try in the browser; there is nothing to build.
+The website of my projects, live at [saribiyik.dev](https://saribiyik.dev). Each folder is one page you can try in the browser.
 
 | Folder | Page |
 |---|---|
@@ -14,5 +14,5 @@ The website of my projects. Each folder is one page you can try in the browser; 
 
 Run it locally: `python -m http.server 8000`, then open http://localhost:8000.
 
-Every page is in Turkish and English. The English text is in the page, the Turkish text in the `data-tr` attribute beside it.
-All links between the pages are relative, so the site can move to another domain without changes.
+Every page is in Turkish and English, each at its own address. The English page is the source; the Turkish text is in the `data-tr` attribute beside it.
+After a change run `python3 build.py`: it writes the Turkish pages in `tr/`, the tags for search engines, `sitemap.xml` and `robots.txt`.

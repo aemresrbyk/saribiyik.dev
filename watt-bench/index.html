@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-tr="Watt Bench: watt nereye gidiyor?">Watt Bench: where do the watts go?</title>
-<meta name="description" content="A linear and a switching regulator turn 12 V into 5 V. An interactive loss model shows how much of the power never arrives.">
+<meta name="description" content="A linear and a switching regulator turn 12 V into 5 V. An interactive loss model shows how much of the power never arrives." data-content-tr="Biri doğrusal, biri anahtarlamalı iki regülatör 12 V'u 5 V'a indiriyor. Etkileşimli kayıp modeli, gücün ne kadarının yolda kaybolduğunu gösterir.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd21f'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7z' fill='%23191600'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700..800&family=Archivo:wght@400;500;600&display=swap">
@@ -27,9 +27,23 @@ section.hero { padding-top:28px; }
 .state dt { font-weight:700; } .state dd { margin:0; }
 @media (max-width:760px) { .bench { grid-template-columns:1fr; } }
 </style>
+<!-- made by build.py -->
+<link rel="canonical" href="https://saribiyik.dev/watt-bench/">
+<link rel="alternate" hreflang="en" href="https://saribiyik.dev/watt-bench/">
+<link rel="alternate" hreflang="tr" href="https://saribiyik.dev/tr/watt-bench/">
+<link rel="alternate" hreflang="x-default" href="https://saribiyik.dev/watt-bench/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Watt Bench: where do the watts go?">
+<meta property="og:description" content="A linear and a switching regulator turn 12 V into 5 V. An interactive loss model shows how much of the power never arrives.">
+<meta property="og:url" content="https://saribiyik.dev/watt-bench/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://saribiyik.dev/shared/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { const l = localStorage.getItem("lang"); if (l === "tr" || !l && navigator.language.startsWith("tr")) location.replace("/tr" + location.pathname + location.hash); } catch {}</script>
+<!-- end -->
 </head>
 <body>
-<div class="wrap"><header class="bar"><a href="../" data-page="../">Ali Emre Saribiyik</a><div class="lang"></div></header></div>
+<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="../tr/watt-bench/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a></div></header></div>
 <main>
 <section class="wrap hero"><h1 data-tr="12 volttan 5 volta. Kalanı ısı.">12 volts in, 5 volts out. The rest is heat.</h1>
   <p class="lead" style="margin-top:20px" data-tr="Aynı işi yapan iki devre: LM317 fazla gerilimi yakar, MC34063 ise anahtarlayarak azaltır. Watt Bench, aradaki farkı ölçecek otomatik bir test düzeneği. Aşağıda, ölçümden önce hesaplarımın ne beklediğini deneyebilirsin.">Two circuits with the same job: the LM317 burns the extra voltage away, the MC34063 switches it down. Watt Bench is an automated bench to measure the difference. Below you can try what my calculations expect before the measurement.</p>
@@ -56,7 +70,7 @@ section.hero { padding-top:28px; }
 <dl class="state"><dt data-tr="Hazır">Done</dt><dd data-tr="Tasarım ve şemalar, ESP32 yazılımı (derleniyor, hesapları Python sürümüyle aynı), simülatör ve analiz.">Design and schematics, ESP32 firmware (it compiles, and its maths matches the Python version), simulator and analysis.</dd>
 <dt data-tr="Sırada">Next</dt><dd data-tr="Devreleri kurmak ve ilk gerçek ölçüm. Bu sayfada henüz ölçülmüş bir sayı yok.">Building the circuits and taking the first real measurement. There is no measured number on this page yet.</dd></dl></div></section>
 </main>
-<footer><div class="wrap row"><a href="https://github.com/aemresrbyk/watt-bench" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-page="../" data-tr="Diğer projeler">Other projects</a></div></footer>
+<footer><div class="wrap row"><a href="https://github.com/aemresrbyk/watt-bench" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-tr="Diğer projeler">Other projects</a></div></footer>
 <script src="../shared/base.js"></script>
 <script src="../shared/chart.js"></script>
 <script>
