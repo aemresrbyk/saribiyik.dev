@@ -55,6 +55,7 @@ def translate(text):
         text = text[:start] + turkish + text[end:]
     text = re.sub(r'content="[^"]*" data-content-tr="([^"]*)"', r'content="\1"', text)
     text = re.sub(r'aria-label="[^"]*"([^>]*?) data-aria-tr="([^"]*)"', r'aria-label="\2"\1', text)
+    text = re.sub(r'alt="[^"]*" data-alt-tr="([^"]*)"', r'alt="\1"', text)
     text = re.sub(r' data-tr="[^"]*"', "", text)
     return text.replace('<html lang="en">', '<html lang="tr">', 1)
 

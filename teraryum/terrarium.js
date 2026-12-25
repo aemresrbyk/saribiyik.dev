@@ -151,7 +151,7 @@ if (typeof document !== 'undefined') {
     const line = k => history.map((n, i) => [first + i, n[k]]), now = history.at(-1), step = 10 ** Math.floor(Math.log10(top / 2)), tick = Math.ceil(top / 3 / step) * step;
     lineChart($("plot"), { title: L("Animals alive", "Yaşayan hayvanlar"), height: 260, x: [first, first + Math.max(100, end - first)], y: [0, top], yticks: [0, tick, 2 * tick].filter(v => v < top), left: 58,
       xticks: [first, first + Math.round(Math.max(100, end - first) / 2)], xfmt: v => num(v), yfmt: v => num(v), xlabel: L("day", "gün"),
-      lines: [{ color: "#f2bd4b", pts: line(BUG) }, { color: "#ff6a5c", pts: line(HUNTER) }] });
+      lines: [{ color: "#b07800", pts: line(BUG) }, { color: "#c8392c", pts: line(HUNTER) }] });
   }
   document.addEventListener("lang", () => { history.pop(); showInfo(); plot(); });
 

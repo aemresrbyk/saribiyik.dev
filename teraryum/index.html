@@ -3,24 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-tr="Teraryum: kendi kendini besleyen bir dünya">Teraryum: a world that feeds itself</title>
-<meta name="description" content="Moss, bugs and hunters in a living cellular automaton. Drop in your own and watch the balance shift." data-content-tr="Canlı bir hücresel otomatta yosun, böcek ve avcılar. Kendininkileri ekle, dengenin nasıl değiştiğini izle.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314281c'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23f2bd4b'/%3E%3Cpath d='M16 9v16' stroke='%2314281c' stroke-width='2'/%3E%3C/svg%3E">
+<title data-tr="Teraryum: kendi kendini besleyen küçük bir dünya">Teraryum: a small world that feeds itself</title>
+<meta name="description" content="Case study: a living cellular automaton of moss, bugs and hunters you can disturb, with its rules described in the ODD protocol." data-content-tr="Vaka anlatımı: yosun, böcek ve avcılardan oluşan, bozabileceğin canlı bir hücresel otomat; kuralları ODD protokolüyle anlatıldı.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315181b'/%3E%3Cpath d='M8 24l8-17 8 17M11.5 18h9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
 <link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/plain.css">
+<link rel="stylesheet" href="../shared/case.css">
 <style>
-:root { --bg:#0d1a13; --panel:#15271c; --ink:#e6efe2; --soft:#a3b5a4; --line:#2c4434; --link:#f2bd4b; --r:22px; --head:"Young Serif"; --body:"Figtree"; color-scheme:dark; }
-h1, h2 { font-weight:400; } h1 { font-size:clamp(34px, 5vw, 60px); }
-.hero { padding:8px 0 40px; }
-.world { width:min(1360px, 100% - 32px, 128vh); margin:26px auto 0; }
-#c { display:block; width:100%; aspect-ratio:8 / 5; border-radius:28px; cursor:crosshair; touch-action:none; box-shadow:0 0 0 3px #33503f, 0 0 90px #1d3a2a; }
-.tools { display:flex; flex-wrap:wrap; gap:14px 26px; align-items:center; margin-top:20px; }
-.pick button, .btn { border-radius:999px; }
-.pick i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; }
-#date { margin-left:auto; font-variant-numeric:tabular-nums; color:var(--soft); }
-.now { display:flex; flex-wrap:wrap; gap:8px 34px; margin:0 0 18px; }
-.now b { font:400 30px/1.1 var(--head); display:block; font-variant-numeric:tabular-nums; } .now i { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:8px; }
+#c { display:block; width:100%; aspect-ratio:8 / 5; border-radius:var(--r); cursor:crosshair; touch-action:none; }
+.tools { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; margin-top:14px; }
+.pick i, .now i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; }
+#date { margin-left:auto; font-variant-numeric:tabular-nums; color:var(--soft); font-size:15px; }
+.now { display:flex; flex-wrap:wrap; gap:8px 40px; margin:0 0 18px; font-size:15px; color:var(--soft); }
+.now b { display:block; font-size:22px; font-weight:500; line-height:1.3; color:var(--ink); font-variant-numeric:tabular-nums; }
 </style>
 <!-- made by build.py -->
 <link rel="canonical" href="https://saribiyik.dev/teraryum/">
@@ -28,8 +25,8 @@ h1, h2 { font-weight:400; } h1 { font-size:clamp(34px, 5vw, 60px); }
 <link rel="alternate" hreflang="tr" href="https://saribiyik.dev/tr/teraryum/">
 <link rel="alternate" hreflang="x-default" href="https://saribiyik.dev/teraryum/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Teraryum: a world that feeds itself">
-<meta property="og:description" content="Moss, bugs and hunters in a living cellular automaton. Drop in your own and watch the balance shift.">
+<meta property="og:title" content="Teraryum: a small world that feeds itself">
+<meta property="og:description" content="Case study: a living cellular automaton of moss, bugs and hunters you can disturb, with its rules described in the ODD protocol.">
 <meta property="og:url" content="https://saribiyik.dev/teraryum/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://saribiyik.dev/shared/preview.png">
@@ -37,20 +34,52 @@ h1, h2 { font-weight:400; } h1 { font-size:clamp(34px, 5vw, 60px); }
 <script>try { const l = localStorage.getItem("lang"); if (l === "tr" || !l && navigator.language.startsWith("tr")) location.replace("/tr" + location.pathname + location.hash); } catch {}</script>
 <!-- end -->
 </head>
-<body>
-<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="../tr/teraryum/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a></div></header></div>
+<body class="case">
+<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="../tr/teraryum/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a></div></header>
 <main>
-<section class="hero"><div class="wrap"><h1 data-tr="Kendi kendini besleyen bir dünya">A world that feeds itself</h1>
-<p class="lead" style="margin:16px 0 0" data-tr="Yosun toprağa yayılır, böcekler yosunu yer, avcılar böcekleri. Kimse yönetmez. Bir tür seç, camın içine dokun ve dengeyi boz.">Moss spreads over the soil, bugs eat the moss, hunters eat the bugs. Nobody is in charge. Pick a species, touch the glass and upset the balance.</p></div>
+<div class="top"><h1>Teraryum</h1>
+<p class="lead" data-tr="Yosun yayılır, böcekler yosunu yer, avcılar böcekleri. Birkaç yerel kural var, yöneten kimse yok.">Moss spreads, bugs eat the moss, hunters eat the bugs. A few local rules, and nobody in charge.</p>
+<dl class="facts"><dt data-tr="Durum">Status</dt><dd data-tr="Yayında; ortak dünya sürekli çalışıyor">Live; the shared world runs all the time</dd><dt data-tr="Çalışma">Work</dt><dd data-tr="Bireysel proje, 2026">Individual project, 2026</dd><dt data-tr="Kullandıklarım">Built with</dt><dd>JavaScript, Canvas, GitHub Actions</dd></dl></div>
+<section class=full><h2 data-tr="Dene">Try it</h2><div class="body">
 <div class="world"><canvas id="c" role="img" aria-label="A living terrarium of moss, bugs and hunters" data-aria-tr="Yosun, böcek ve avcılardan oluşan canlı bir teraryum"></canvas>
-<div class="tools"><div class="pick" id="tools"><button data-v="1" aria-pressed="false"><i style="background:#6fa04a"></i><span data-tr="Yosun">Moss</span></button><button data-v="2" aria-pressed="true"><i style="background:#f2bd4b"></i><span data-tr="Böcek">Bugs</span></button><button data-v="3" aria-pressed="false"><i style="background:#ff6a5c"></i><span data-tr="Avcı">Hunters</span></button><button data-v="0" aria-pressed="false"><i style="background:#8a6a50"></i><span data-tr="Toprak">Soil</span></button></div>
+<div class="tools"><div class="pick" id="tools"><button data-v="1" aria-pressed="false"><i style="background:#6fa04a"></i><span data-tr="Yosun">Moss</span></button><button data-v="2" aria-pressed="true"><i style="background:#b07800"></i><span data-tr="Böcek">Bugs</span></button><button data-v="3" aria-pressed="false"><i style="background:#c8392c"></i><span data-tr="Avcı">Hunters</span></button><button data-v="0" aria-pressed="false"><i style="background:#8a6a50"></i><span data-tr="Toprak">Soil</span></button></div>
 <div class="pick" id="speed"><button data-v="0" aria-pressed="false" data-tr="Durdur">Pause</button><button data-v="200" aria-pressed="true" data-tr="Normal">Normal</button><button data-v="40" aria-pressed="false" data-tr="Hızlı">Fast</button></div>
-<button class="btn" id="fresh" style="padding:10px 15px;font-size:15px" data-tr="Yeni dünya">New world</button><span id="date"></span></div></div></section>
-<section class="wrap"><h2 data-tr="Av artınca avcı da artar">More prey, then more hunters</h2>
-<div class="panel"><div class="now"><div><b id="nMoss"></b><i style="background:#6fa04a"></i><span data-tr="yosunla kaplı">covered in moss</span></div><div><b id="nBug"></b><i style="background:#f2bd4b"></i><span data-tr="böcek yaşıyor">bugs alive</span></div><div><b id="nHunter"></b><i style="background:#ff6a5c"></i><span data-tr="avcı yaşıyor">hunters alive</span></div></div><div id="plot"></div></div></section>
-<section class="wrap"><h2 data-tr="Bütün kurallar bunlar">These are all the rules</h2><p data-tr="Dünya 240 × 150 kareden oluşur, kenarları birbirine bağlıdır. Her kare yalnızca sekiz komşusunu görür. Bir adım bir gündür.">The world is a grid of 240 × 150 cells whose edges wrap around. Each cell sees only its eight neighbours. One step is one day.</p>
-<div class="cols" style="margin-top:24px"><div><h3 data-tr="Yosun">Moss</h3><p data-tr="Yanındaki boş toprağa yayılır.">Spreads into bare soil next to it.</p></div><div><h3 data-tr="Böcek">Bug</h3><p data-tr="Yosun yer. İyi beslenince ürer, enerjisi bitince ölür.">Eats moss. Breeds when well fed, dies when its energy runs out.</p></div><div><h3 data-tr="Avcı">Hunter</h3><p data-tr="Böcek yer, aynı enerji kurallarına uyar ve yürürken yosunu ezer.">Eats bugs, follows the same energy rules and tramples moss as it walks.</p></div><div><h3 data-tr="Yeni gelen">Newcomer</h3><p data-tr="Arada bir rastgele bir canlı belirir; yok olan bir tür böylece geri dönebilir.">Now and then a random creature appears, so a lost species can return.</p></div></div></section>
-</main>
+<button class="btn" id="fresh" style="padding:10px 13px;font-size:14.5px" data-tr="Yeni dünya">New world</button><span id="date"></span></div></div>
+<p class="note" data-tr="Bir tür seç ve eklemek için dünyaya dokun. Boşluk tuşu durdurur.">Pick a species and touch the world to add it. Space pauses.</p>
+<div style="margin-top:28px"><div class="now"><div><b id="nMoss"></b><i style="background:#6fa04a"></i><span data-tr="yosunla kaplı">covered in moss</span></div><div><b id="nBug"></b><i style="background:#b07800"></i><span data-tr="böcek yaşıyor">bugs alive</span></div><div><b id="nHunter"></b><i style="background:#c8392c"></i><span data-tr="avcı yaşıyor">hunters alive</span></div></div><div id="plot"></div></div>
+</div></section>
+<section><h2 data-tr="Soru">The question</h2><div class="body">
+<p data-tr="Doğada hayvan sayıları, kimse yönetmeden dalga dalga artar ve azalır. Bunun için ne kadar az kuralın yettiğini görmek, izleyip bozabileceğim bir dünya kurmak istedim.">Animal numbers in nature rise and fall in waves without anyone steering them. I wanted to see how few rules are enough to produce that, and to have a world that I could watch and disturb.</p>
+<p data-tr="Zor olan onu hayatta tutmak. Sayılar biraz yanlış olunca ya avcılar her şeyi yiyip aç kalır ya da böcekler yosunu bitirir.">Keeping it alive is the hard part. With slightly wrong numbers the hunters eat everything and starve, or the bugs strip the moss.</p>
+</div></section>
+<section><h2 data-tr="Neden böyle yaptım">Why it is built this way</h2><div class="body">
+<dl class="why"><dt data-tr="Her kare yalnızca komşularını görür">Each cell sees only its neighbours</dt><dd data-tr="Hiçbir kural dalgadan veya dengeden söz etmez. Ortaya çıkan her şey yerel karşılaşmalardan doğar.">No rule mentions waves or balance. Whatever appears comes from local encounters.</dd>
+<dt data-tr="Rastgele güncelleme sırası">Random update order</dt><dd data-tr="Satır satır gitmek hayvanları tek bir yöne sürüklerdi.">Going row by row would push animals in one direction.</dd>
+<dt data-tr="Birbirine bağlı kenarlar">Edges that wrap around</dt><dd data-tr="Sıkışılacak köşe yok, her yer eşit.">No corners to get stuck in, so every place is equal.</dd>
+<dt data-tr="Yeni gelenler">Newcomers</dt><dd data-tr="Arada bir gelen rastgele bir canlı, yok olan türün dönmesini sağlar. O olmasa tek bir kötü dönem dünyayı bitirirdi.">A rare random arrival lets a lost species return. Without it, one bad season would end the world.</dd></dl>
+</div></section>
+<section><h2 data-tr="Model">The model</h2><div class="body">
+<p data-tr="Simülasyon anlatımları çoğu zaman, onu yeniden kurmak için gereken ayrıntıyı atlar. Ekologlar bunun için yedi başlıklı sabit bir biçimde anlaştı: ODD protokolü. Yukarıdaki dünya bu biçimde şöyle:">Descriptions of simulations often leave out the detail needed to rebuild them. Ecologists agreed on a fixed form for this, the ODD protocol, with seven elements. This is the world above in that form.</p>
+<dl class="why"><dt data-tr="1. Amaç ve örüntüler">1. Purpose and patterns</dt><dd data-tr="Yerel kuralların av ve avcı dalgalarını nasıl yarattığını göstermek. Aranan örüntü: önce böcek, sonra avcı artar.">Show how local rules create waves of prey and predators. The pattern to look for: more bugs, then more hunters.</dd>
+<dt data-tr="2. Varlıklar, durum değişkenleri ve ölçekler">2. Entities, state variables and scales</dt><dd data-tr="Kenarları bağlı 240 × 150 karelik bir ızgara. Bir karede toprak, yosun, böcek veya avcı bulunur; hayvanların enerjisi vardır. Bir adım bir gündür.">A grid of 240 × 150 cells with wrapped edges. A cell holds soil, moss, a bug or a hunter; animals also carry energy. One step is one day.</dd>
+<dt data-tr="3. Süreçler ve sıralama">3. Process overview and scheduling</dt><dd data-tr="Her adımda art arda rastgele 36.000 kare seçilir ve her biri hemen güncellenir. Ardından %5 olasılıkla yeni bir canlı belirir.">Each step picks 36,000 cells at random, one after another, and updates each at once. Then, with a 5% chance, one newcomer appears.</dd>
+<dt data-tr="4. Tasarım kavramları">4. Design concepts</dt><dd data-tr="Belirme: nüfus dalgaları. Algı: komşu sekiz kare. Rastlantı: sıra, yön ve yeni gelenler. Hayvanlar öğrenmez, plan yapmaz.">Emergence: population waves. Sensing: the eight neighbouring cells. Chance: order, direction and newcomers. Animals don't learn or plan.</dd>
+<dt data-tr="5. Başlangıç">5. Initialization</dt><dd data-tr="%30 yosun, %3 böcek, %0,5 avcı; rastgele yerleşir, 10 birim enerjiyle başlar. Her başlangıç farklıdır.">30% moss, 3% bugs, 0.5% hunters, placed at random with 10 units of energy. Every start is different.</dd>
+<dt data-tr="6. Girdi verisi">6. Input data</dt><dd data-tr="Senin eklediklerin dışında yok.">None, apart from what you add by hand.</dd>
+<dt data-tr="7. Alt modeller">7. Submodels</dt><dd data-tr="Yosun, komşu boş kareye yayılır. Hayvan her hamlede 1 enerji kaybeder, 0&#x27;da ölür. Bir öğün böceğe 3, avcıya 12 enerji verir. 36&#x27;ya (böcek) veya 80&#x27;e (avcı) ulaşınca enerjisini yavrusuyla paylaşır. Avcılar yürürken yosunu ezer.">Moss spreads to an empty neighbour cell. An animal loses 1 energy per turn and dies at 0. A meal gives a bug 3 and a hunter 12. At 36 (bug) or 80 (hunter) it splits its energy with a young one. Hunters trample moss as they walk.</dd></dl>
+<p class="note" data-tr="ODD bir modeli anlatma biçimidir, onu sınama yöntemi değildir.">ODD is a way of describing a model, not a test of it.</p>
+</div></section>
+<section><h2 data-tr="Büyük dünya">The larger world</h2><div class="body">
+<p data-tr="Tam sürümde mevsimler, hava, karıncalar, yangın, sel ve hastalık da var. Her hayvan dört gen taşır (hız, görüş, doğum enerjisi, soğuğa dayanıklılık); böylece türler nesiller boyunca değişir.">The full version adds seasons, weather, ants, fire, floods and disease. Each animal carries four genes (speed, sight, birth energy, cold hardiness), so the species change over generations.</p>
+<p data-tr="Açan herkes aynı anda aynı dünyayı görür. Rastgele sayılar sabit bir tohumdan üretildiği için kayıtlı bir kopyanın geleceği hep aynıdır; GitHub bu geleceği iki saatte bir hesaplar. &lt;a href=&quot;https://aemresrbyk.github.io/teraryum/&quot;&gt;Ortak dünyayı izle&lt;/a&gt;">Everyone who opens it sees the same world at the same moment. It uses seeded random numbers, so one saved copy always has the same future; GitHub computes that future every two hours. <a href="https://aemresrbyk.github.io/teraryum/">Watch the shared world</a></p>
+</div></section>
+<section><h2 data-tr="Sınırlar">Limits</h2><div class="body">
+<p data-tr="Bu bir oyuncak dünya. Sayılar saha verisinden alınmadı, dünya hayatta kalana kadar ayarlandı; bu yüzden gerçek bir tür hakkında bir şey söylemez.">This is a toy world. The numbers were tuned until it stayed alive, not taken from field data, so it says nothing about a real species.</p>
+</div></section>
+<section><h2 data-tr="Kaynaklar">Sources</h2><div class="body">
+<ul class="sources"><li><a href="https://www.jasss.org/23/2/7.html" data-tr="ODD protokolü, Grimm ve ark., 2020">The ODD protocol, Grimm et al., 2020</a></li><li><a href="https://github.com/aemresrbyk/teraryum#rules" data-tr="Tam sürümün kuralları">Rules of the full version</a></li></ul>
+</div></section>
+</main></div>
 <footer><div class="wrap row"><a href="https://github.com/aemresrbyk/teraryum" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-tr="Diğer projeler">Other projects</a></div></footer>
 <script src="../shared/base.js"></script>
 <script src="../shared/chart.js"></script>

@@ -1,0 +1,48 @@
+/* Project pages: the look of plain.css, laid out as a case study with headings on the left */
+.case .wrap, .wrap.case { max-width:860px; }
+.case h1 { font-size:clamp(28px, 4vw, 38px); font-weight:500; letter-spacing:-.025em; line-height:1.15; max-width:20em; }
+.top { padding:clamp(36px, 6vw, 72px) 0 0; }
+.top .lead { font-size:clamp(18px, 2vw, 21px); line-height:1.5; letter-spacing:-.01em; color:var(--soft); max-width:36em; margin:16px 0 32px; }
+.facts { display:grid; grid-template-columns:210px 1fr; margin:0; border-top:1px solid var(--line); }
+.facts dt, .facts dd { margin:0; padding:10px 0; border-bottom:1px solid var(--line); }
+.facts dt { color:var(--soft); }
+.case section { display:grid; grid-template-columns:210px minmax(0, 1fr); gap:0; padding:60px 0 0; }
+.case section > h2 { font-size:16px; font-weight:500; line-height:1.6; margin:0; padding-right:24px; }
+.case section > .body > :last-child { margin-bottom:0; }
+.case section.full { grid-template-columns:minmax(0, 1fr); }
+.case section.full > h2 { margin-bottom:8px; }
+.case h3 { font-size:16px; font-weight:500; line-height:1.6; margin:0; }
+.case p { margin:0 0 14px; }
+.why { margin:0; border-top:1px solid var(--line); }
+.why dt { font-weight:500; padding-top:12px; }
+.why dd { margin:0; padding-bottom:12px; color:var(--soft); border-bottom:1px solid var(--line); }
+.flow-steps { list-style:none; counter-reset:s; margin:0; padding:0; border-top:1px solid var(--line); }
+.flow-steps li { counter-increment:s; display:grid; grid-template-columns:28px 1fr; padding:12px 0; border-bottom:1px solid var(--line); }
+.flow-steps li::before { content:counter(s); color:var(--soft); font-variant-numeric:tabular-nums; }
+.flow-steps p { margin:0; color:var(--soft); }
+.case table { font-size:15px; margin:0 0 14px; }
+.case th { font-weight:500; vertical-align:bottom; }
+.case td { vertical-align:top; }
+.case table.text td, .case table.text th { text-align:left; padding-right:18px; }
+.case table.text td:first-child { font-weight:500; min-width:8em; }
+.case .best td { font-weight:500; }
+figure { margin:0 0 14px; }
+figure img { display:block; width:100%; height:auto; }
+figcaption, .note { font-size:14px; line-height:1.5; color:var(--soft); margin-top:8px; }
+.sources { margin:0; padding:0; list-style:none; font-size:15px; }
+.sources li { padding:3px 0; }
+.panel { background:none; border:1px solid var(--line); border-radius:var(--r); padding:22px; }
+.pick button { border-radius:var(--r); padding:9px 12px; font-size:14.5px; }
+footer { border-top:0; padding:72px 0 56px; }
+footer .wrap { border-top:1px solid var(--line); padding-top:22px; }
+@media (max-width:700px) {
+  .case section { grid-template-columns:minmax(0, 1fr); padding-top:44px; }
+  .case section > h2 { margin-bottom:10px; }
+  .facts { grid-template-columns:120px 1fr; }
+  .panel { padding:16px; }
+}
+.flow-steps + p, .why + p, .case .panel + p { margin-top:18px; }
+.facts dt { padding-right:12px; }
+.case .note { margin-top:10px; }
+.flow-steps + figure { margin-top:24px; }
+figure + figure { margin-top:28px; }

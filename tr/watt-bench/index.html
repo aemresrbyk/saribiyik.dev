@@ -3,28 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Watt Bench: watt nereye gidiyor?</title>
-<meta name="description" content="Biri doğrusal, biri anahtarlamalı iki regülatör 12 V'u 5 V'a indiriyor. Etkileşimli kayıp modeli, gücün ne kadarının yolda kaybolduğunu gösterir.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd21f'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7z' fill='%23191600'/%3E%3C/svg%3E">
+<title>Watt Bench: güç nereye gidiyor?</title>
+<meta name="description" content="Vaka anlatımı: doğrusal ve anahtarlamalı regülatörün verimini ölçecek otomatik bir düzenek, etkileşimli kayıp modeli ve belirsizlik bütçesi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315181b'/%3E%3Cpath d='M8 24l8-17 8 17M11.5 18h9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700..800&family=Archivo:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="../../shared/plain.css">
+<link rel="stylesheet" href="../../shared/case.css">
 <style>
-:root { --bg:#ffd21f; --panel:#fff; --ink:#191600; --soft:#5a5439; --line:#ddd8c4; --link:#7a3300; --r:0px; --head:"Archivo"; --body:"Archivo"; color-scheme:light; }
-h1, h2 { font-stretch:112%; font-weight:800; letter-spacing:-.02em; }
-h1 { max-width:17ch; }
-section.hero { padding-top:28px; }
-.paper { background:#fff; --bg:#fff; }
-.flow { display:grid; gap:22px; margin-top:26px; }
-.flow .bar { display:flex; gap:2px; height:64px; background:#fff; }
-.flow .bar span { min-width:0; transition:flex-grow .15s; overflow:hidden; white-space:nowrap; padding:8px 0 0 10px; font-weight:600; font-size:15px; }
+.flow { display:grid; gap:18px; margin-top:22px; }
+.flow .bar { display:flex; gap:2px; height:44px; }
+.flow .bar span { min-width:0; transition:flex-grow .15s; overflow:hidden; white-space:nowrap; padding:10px 0 0 10px; font-size:14px; }
 .flow .head { display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:6px; }
-.big { font:800 26px/1 var(--head); font-variant-numeric:tabular-nums; }
+.flow b { font-weight:500; } .big { font-weight:500; font-size:20px; line-height:1.2; font-variant-numeric:tabular-nums; }
 .bench { display:grid; grid-template-columns:1fr 1fr; gap:22px 36px; }
-.key { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14.5px; padding:0; margin:14px 0 0; list-style:none; }
-.key i { display:inline-block; width:12px; height:12px; margin-right:7px; }
-.state { display:grid; grid-template-columns:auto 1fr; gap:10px 18px; margin:0; }
-.state dt { font-weight:700; } .state dd { margin:0; }
+.key { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14px; padding:0; margin:14px 0 0; list-style:none; }
+.key i { display:inline-block; width:10px; height:10px; margin-right:7px; }
+#say b { font-weight:500; }
 @media (max-width:760px) { .bench { grid-template-columns:1fr; } }
 </style>
 <!-- made by build.py -->
@@ -33,42 +29,69 @@ section.hero { padding-top:28px; }
 <link rel="alternate" hreflang="tr" href="https://saribiyik.dev/tr/watt-bench/">
 <link rel="alternate" hreflang="x-default" href="https://saribiyik.dev/watt-bench/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Watt Bench: watt nereye gidiyor?">
-<meta property="og:description" content="Biri doğrusal, biri anahtarlamalı iki regülatör 12 V'u 5 V'a indiriyor. Etkileşimli kayıp modeli, gücün ne kadarının yolda kaybolduğunu gösterir.">
+<meta property="og:title" content="Watt Bench: güç nereye gidiyor?">
+<meta property="og:description" content="Vaka anlatımı: doğrusal ve anahtarlamalı regülatörün verimini ölçecek otomatik bir düzenek, etkileşimli kayıp modeli ve belirsizlik bütçesi.">
 <meta property="og:url" content="https://saribiyik.dev/tr/watt-bench/">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:image" content="https://saribiyik.dev/shared/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <!-- end -->
 </head>
-<body>
-<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="./" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current="true">TR</a><a href="../../watt-bench/" lang="en" hreflang="en" aria-label="English">EN</a></div></header></div>
+<body class="case">
+<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="./" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current="true">TR</a><a href="../../watt-bench/" lang="en" hreflang="en" aria-label="English">EN</a></div></header>
 <main>
-<section class="wrap hero"><h1>12 volttan 5 volta. Kalanı ısı.</h1>
-  <p class="lead" style="margin-top:20px">Aynı işi yapan iki devre: LM317 fazla gerilimi yakar, MC34063 ise anahtarlayarak azaltır. Watt Bench, aradaki farkı ölçecek otomatik bir test düzeneği. Aşağıda, ölçümden önce hesaplarımın ne beklediğini deneyebilirsin.</p>
-  <div class="panel" id="try" style="margin-top:34px">
-    <div class="bench">
-      <label class="slide"><span>Yükün çektiği akım</span><output id="oI"></output><input type="range" id="i" min="1" max="450" value="200"></label>
-      <label class="slide"><span>Giriş gerilimi</span><output id="oV"></output><input type="range" id="v" min="10" max="15" step="0.5" value="12"></label>
-    </div>
-    <div class="flow" id="flow"></div>
-    <ul class="key" id="key"></ul>
-    <p style="margin:20px 0 0" id="say" aria-live="polite"></p>
-    <p class="note" style="margin:10px 0 0">Bu bir hesaptır, ölçüm değildir: projedeki kayıp modeli (src/models.py), veri sayfalarındaki tipik değerlerle.</p>
-  </div></section>
-<section class="paper"><div class="wrap"><h2>Verim akımla nasıl değişiyor?</h2>
-  <p>LM317 hiçbir akımda kesikli çizgiyi geçemez: çıkış geriliminin girişe oranı onun tavanıdır. Anahtarlamalı devre ise küçük yükte zayıflar, çünkü çipin kendi tüketimi çıkışa göre büyük kalır. Akımı değiştirmek için grafiğe tıkla.</p>
-  <div id="chart"></div></div></section>
-<section class="paper" style="padding-top:0"><div class="wrap"><h2>Düzenek nasıl ölçecek?</h2><div class="cols">
-  <div><h3>Yükü ayarla</h3><p>ESP32, kendi yaptığım elektronik yükü 0,19 mA adımlarla sürer.</p></div>
-  <div><h3>İki uçta ölç</h3><p>İki INA226, giren ve çıkan gücü aynı anda okur.</p></div>
-  <div><h3>Bekle, ortala, kontrol et</h3><p>Her adımda 1 saniye beklenir, 8 ölçümün ortalaması alınır ve güvenlik sınırları denetlenir.</p></div>
-  <div><h3>Modelle karşılaştır</h3><p>Bilgisayar eğrileri çizer. Asıl ilginç olan, ölçümle hesabın ayrıldığı yerler.</p></div>
-</div></div></section>
-<section class="paper" style="padding-top:0"><div class="wrap"><h2>Şu anki durum</h2>
-<dl class="state"><dt>Hazır</dt><dd>Tasarım ve şemalar, ESP32 yazılımı (derleniyor, hesapları Python sürümüyle aynı), simülatör ve analiz.</dd>
-<dt>Sırada</dt><dd>Devreleri kurmak ve ilk gerçek ölçüm. Bu sayfada henüz ölçülmüş bir sayı yok.</dd></dl></div></section>
-</main>
+<div class="top"><h1>Watt Bench</h1>
+<p class="lead">Bir gerilim regülatörünün ne kadar gücü, nerede harcadığını ölçen otomatik bir düzenek.</p>
+<dl class="facts"><dt>Durum</dt><dd>Tasarlandı ve simüle edildi; henüz kurulmadı, ölçülmedi</dd><dt>Çalışma</dt><dd>Bireysel proje, 2026</dd><dt>Kullandıklarım</dt><dd>ESP32, INA226, LM358, LM317, MC34063, C, Python</dd></dl></div>
+<section><h2>Problem</h2><div class="body">
+<p>Çoğu elektronik devre, beslemesinden daha düşük bir gerilimle çalışır. Doğrusal regülatör aradaki farkı ısı olarak yakar. Anahtarlamalı regülatör beslemeyi hızla açıp kapatır, çok daha az harcar ama kurması daha zordur.</p>
+<p>Her ders kitabı anahtarlamalının daha verimli olduğunu yazar. Ben bunu ölçmek ve o cümlenin atladıklarını yanıtlamak istedim: ne kadar daha verimli, kayıp güç nereye gidiyor, cevap ne zaman tersine dönüyor ve çıkan sayıya ne kadar güvenilir?</p>
+</div></section>
+<section class=full><h2>Dene</h2><div class="body">
+<p>Yükü ve giriş gerilimini değiştir. Bu bir hesaptır, ölçüm değildir: projenin kayıp modeli, veri sayfalarındaki tipik değerlerle.</p>
+<div class="panel"><div class="bench">
+<label class="slide"><span>Yükün çektiği akım</span><output id="oI"></output><input type="range" id="i" min="1" max="450" value="200"></label>
+<label class="slide"><span>Giriş gerilimi</span><output id="oV"></output><input type="range" id="v" min="10" max="15" step="0.5" value="12"></label></div>
+<div class="flow" id="flow"></div><ul class="key" id="key"></ul><p style="margin:20px 0 26px" id="say" aria-live="polite"></p><div id="chart"></div></div>
+<p class="note">LM317 kesikli çizgiyi, yani çıkış geriliminin girişe oranını geçemez. Akımı değiştirmek için grafiğe tıkla.</p>
+</div></section>
+<section><h2>Nasıl çalışıyor</h2><div class="body">
+<ol class="flow-steps"><li><div><h3>Yükü ayarla</h3><p>Bir op-amp ve bir MOSFET, akımı ESP32'nin istediği değerde tutar: 0'dan 0,77 A'ya, 0,19 mA adımlarla.</p></div></li>
+<li><div><h3>İki tarafı da ölç</h3><p>İki INA226 çipi, regülatörün önünde ve arkasında gerilim ile akımı okur. Verim, çıkan gücün giren güce oranıdır.</p></div></li>
+<li><div><h3>Bekle, ortala, denetle</h3><p>Her adım bir saniye sürer ve 8 okumanın ortalaması alınır. Akım, ısı veya çıkış gerilimi güvenli aralıktan çıkarsa tarama durur.</p></div></li>
+<li><div><h3>Modelle karşılaştır</h3><p>Python ölçülen eğriyi beklenenin üzerine çizer. Her farkın bir açıklaması olmalı.</p></div></li></ol>
+<figure><img src="../../watt-bench/electronic-load.png" width="1579" height="986" loading="lazy" alt="LM358 op-amp, IRLZ44N MOSFET ve 1 ohm dirençli elektronik yükün şeması"><figcaption>Elektronik yük. Op-amp, 1 Ω direncin üzerindeki gerilim ayarlanan değere eşitlenene kadar MOSFET'i açar; böylece volt ampere dönüşür.</figcaption></figure>
+<figure><img src="../../watt-bench/buck-converter.png" width="1883" height="974" loading="lazy" alt="MC34063 düşürücü çeviricinin şeması"><figcaption>MC34063 veri sayfasından 5 V ve en çok 0,45 A için hesapladığım anahtarlamalı regülatör.</figcaption></figure>
+</div></section>
+<section><h2>Neden böyle yaptım</h2><div class="body">
+<dl class="why"><dt>İki eski, basit çip</dt><dd>Modern çeviriciler daha iyidir, ama bunlarda her kayıp ayrı ayrı görülüp hesaplanabilir.</dd>
+<dt>Kendi elektronik yüküm</dt><dd>Elle direnç değiştirmek beş nokta verir. Kontrollü bir yük, tekrarlanabilen tam bir eğri verir.</dd>
+<dt>Önce tahmin</dt><dd>Beklenen eğri ölçümden önce kayıtlı olunca, açıklamayı sonradan uyduramam.</dd>
+<dt>Hesap iki kez yazıldı</dt><dd>Karttaki C kodu ile Python sürümü aynı sonucu vermek zorunda; hatalar donanım olmadan ortaya çıkar.</dd></dl>
+</div></section>
+<section><h2>Ne bekliyorum</h2><div class="body">
+<div class="scroll"><table class=text><thead><tr><th scope="col">12 V'tan 5 V'a, modele göre</th><th scope="col">LM317</th><th scope="col">MC34063</th></tr></thead><tbody>
+<tr><td>Verim, orta ve tam yükte</td><td>en çok %42</td><td>yaklaşık %80–82</td></tr>
+<tr><td>50 mA'de verim</td><td>%42'nin altında</td><td>yaklaşık %73</td></tr>
+<tr><td>En büyük kayıp</td><td>gerilim farkı</td><td>çipin tüketimi, 100 mA üstünde anahtar</td></tr>
+</tbody></table></div>
+<p>Ders kitabındaki cevap küçük yüklerde zayıflar. Anahtarlamalı çip kendisi için yaklaşık 4 mA harcar; yük yalnızca birkaç miliamper çekiyorsa bu çok fazladır.</p>
+</div></section>
+<section><h2>Standartlar</h2><div class="body">
+<div class="scroll"><table class=text><thead><tr><th scope="col">Standart</th><th scope="col">Neyi kapsıyor</th><th scope="col">Bu projede</th></tr></thead><tbody>
+<tr><td>JCGM 100 (GUM)</td><td>Bir ölçümün ne kadar belirsiz olduğunu belirtmek için uluslararası kılavuz.</td><td>Verim dört okumadan hesaplanır. Hataları tek tek tahmin edilir ve kılavuzun bağımsız hatalar için anlattığı gibi karelerinin toplamının kökü alınarak birleştirilir.</td></tr>
+</tbody></table></div>
+<p>Tahmin, modüller satıldığı haliyle verim değerinin ±%1,4'ü; çünkü %1'lik dirençleri baskın. Her biri multimetreyle kalibre edilirse yaklaşık ±%0,35'e inmeli.</p>
+<p class="note">Bu, ölçümden önce yapılmış bir bütçedir. Tam bir GUM ifadesi için tekrarlanan okumaların dağılımı ve bir kapsam faktörü de gerekir; bunlar ilk veriyle gelecek.</p>
+</div></section>
+<section><h2>Sınırlar</h2><div class="body">
+<p>Henüz hiçbir şey ölçülmedi. Tasarım, şemalar, kart yazılımı, simülatör ve analiz bitti; devreler kurulmadı. Bu sayfadaki bütün verim değerleri modelden geliyor.</p>
+<p>Model, veri sayfalarındaki tipik değerleri kullanır; breadboard kablolarını, sıcaklığı ve bobin çekirdeğindeki kayıpları hesaba katmaz. Gerçek devrenin biraz daha kötü çıkmasını bekliyorum.</p>
+</div></section>
+<section><h2>Kaynaklar</h2><div class="body">
+<ul class="sources"><li><a href="https://www.bipm.org/en/committees/jc/jcgm/publications">JCGM kılavuzları, BIPM'de ücretsiz</a></li><li><a href="https://github.com/aemresrbyk/watt-bench/blob/main/docs/HOW-IT-WORKS.md">Tasarımın baştan sona anlatımı</a></li><li><a href="https://github.com/aemresrbyk/watt-bench/blob/main/src/models.py">Kayıp modeli</a></li></ul>
+</div></section>
+</main></div>
 <footer><div class="wrap row"><a href="https://github.com/aemresrbyk/watt-bench">GitHub'da kaynak kod</a><a href="../">Diğer projeler</a></div></footer>
 <script src="../../shared/base.js"></script>
 <script src="../../shared/chart.js"></script>
@@ -84,7 +107,7 @@ function buck(vin, i) {
   return { out: VOUT * i, switch: i * VSAT * d + 0.5 * vin * i * 0.5e-6 * 50e3, diode: i * VF * (1 - d), copper: i * i * (0.15 + 0.33 * d), chip: vin * IQ };
 }
 const total = p => Object.values(p).reduce((a, b) => a + b), eff = p => p.out / total(p);
-const COLOR = { out:"#191600", drop:"#d9480f", switch:"#d9480f", diode:"#f08c4a", copper:"#b9a77c", chip:"#8a8468" };
+const COLOR = { out:"#111", drop:"#d9480f", switch:"#d9480f", diode:"#f0a070", copper:"#bdbdbd", chip:"#8a8a8a" };
 const NAME = k => ({ out:L("Reaches the load", "Yüke ulaşan"), drop:L("Burned in the regulator", "Regülatörde yanan"), switch:L("Switch", "Anahtar"), diode:L("Diode", "Diyot"), copper:L("Copper and sense resistor", "Bakır ve akım direnci"), chip:L("The chip's own use", "Çipin kendi tüketimi") })[k];
 const watt = p => p < 1 ? num(p * 1000) + " mW" : num(p, 2) + " W";
 function update() {
@@ -92,7 +115,7 @@ function update() {
   $("oI").value = num(i * 1000) + " mA"; $("oV").value = num(v, 1) + " V";
   $("flow").innerHTML = [["LM317", L("linear", "doğrusal"), a], ["MC34063", L("switching", "anahtarlamalı"), b]].map(([n, kind, p]) =>
     `<div><div class="head"><span><b>${n}</b> ${kind}, ${L("takes", "çektiği")} ${watt(total(p))}</span><span class="big">${pct(eff(p), 1)}</span></div><div class="bar">` +
-    Object.entries(p).map(([k, w]) => `<span title="${NAME(k)}: ${watt(w)}" style="flex:${w / max} 0 0;background:${COLOR[k]};color:${["out", "drop", "switch"].includes(k) ? "#fff" : "#191600"}">${w / max > 0.13 ? watt(w) : ""}</span>`).join("") +
+    Object.entries(p).map(([k, w]) => `<span title="${NAME(k)}: ${watt(w)}" style="flex:${w / max} 0 0;background:${COLOR[k]};color:${["out", "drop", "switch"].includes(k) ? "#fff" : "#111"}">${w / max > 0.13 ? watt(w) : ""}</span>`).join("") +
     `<span style="flex:${1 - total(p) / max} 0 0;padding:0"></span></div></div>`).join("");
   $("key").innerHTML = ["out", "drop", "switch", "diode", "copper", "chip"].map(k => k === "drop" ? "" : `<li><i style="background:${COLOR[k]}"></i>${k === "switch" ? L("Burned in the LM317 / in the switch", "LM317'de / anahtarda yanan") : NAME(k)}</li>`).join("");
   const la = total(a) - a.out, lb = total(b) - b.out;
@@ -100,9 +123,9 @@ function update() {
     `Yüke ${watt(a.out)} vermek için LM317 <b>${watt(la)}</b>, MC34063 ise <b>${watt(lb)}</b> ısı üretiyor. Soğutucusuz bir LM317 odadan yaklaşık ${num(la * 50)} °C daha sıcak çalışırdı.`);
   const pts = f => Array.from({ length:200 }, (_, k) => { const m = 1 + k * 449 / 199; return [m, eff(f(v, m / 1000))]; });
   lineChart($("chart"), { title:L("Efficiency against load current", "Yük akımına göre verim"), height:340, x:[0, 450], y:[0, 1], yticks:[0, .25, .5, .75, 1], xticks:[0, 100, 200, 300, 400], xfmt:x => num(x), yfmt:x => pct(x), left:52, xlabel:L("load current, mA", "yük akımı, mA"),
-    lines:[{ color:"#5a5439", dash:"5 5", width:1.5, pts:[[0, VOUT / v], [450, VOUT / v]] },
-      { color:"#2563eb", pts:pts(buck), label:"MC34063", at:[330, eff(buck(v, .33)) + .05] }, { color:"#c2410c", pts:pts(linear), label:"LM317", at:[330, VOUT / v - .08] }],
-    marks:[{ x:i * 1000, color:"#191600" }], dots:[{ x:i * 1000, y:eff(b), color:"#2563eb" }, { x:i * 1000, y:eff(a), color:"#c2410c" }],
+    lines:[{ color:"#8a8a8a", dash:"5 5", width:1.5, pts:[[0, VOUT / v], [450, VOUT / v]] },
+      { color:"#111", pts:pts(buck), label:"MC34063", at:[330, eff(buck(v, .33)) + .05] }, { color:"#d9480f", pts:pts(linear), label:"LM317", at:[330, VOUT / v - .08] }],
+    marks:[{ x:i * 1000, color:"#111" }], dots:[{ x:i * 1000, y:eff(b), color:"#111" }, { x:i * 1000, y:eff(a), color:"#d9480f" }],
     read:m => { m = Math.max(1, m); return [num(m) + " mA", "MC34063  " + pct(eff(buck(v, m / 1000)), 1), "LM317  " + pct(eff(linear(v, m / 1000)), 1)]; },
     click:m => { $("i").value = Math.max(1, Math.round(m)); update(); } });
 }

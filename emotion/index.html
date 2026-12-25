@@ -3,30 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-tr="Dört yüz: tarayıcıda duygu tanıma">Four faces: emotion recognition in the browser</title>
-<meta name="description" content="A small neural network that labels a face as happy, sad, angry or neutral. It runs in your browser; pictures never leave your device." data-content-tr="Bir yüzü mutlu, üzgün, kızgın veya nötr olarak etiketleyen küçük bir sinir ağı. Tarayıcında çalışır, görüntüler cihazından çıkmaz.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235b3df5'/%3E%3Cpath fill='%23fff' d='M8 10h4v4H8zM20 10h4v4h-4zM8 20h4v4H8zM12 22h8v4h-8zM20 20h4v4h-4z'/%3E%3C/svg%3E">
+<title data-tr="Yüz ifadelerinden duygu tanıma">Emotion recognition from facial expressions</title>
+<meta name="description" content="Case study: a very small neural network that labels a facial expression live, in your browser. How it works, two mistakes we found, a model card and the limits." data-content-tr="Vaka anlatımı: yüz ifadesini tarayıcıda canlı tanıyan çok küçük bir sinir ağı. Nasıl çalıştığı, bulduğum iki hata, model kartı ve sınırlar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315181b'/%3E%3Cpath d='M8 24l8-17 8 17M11.5 18h9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
 <link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/plain.css">
+<link rel="stylesheet" href="../shared/case.css">
 <style>
-:root { --bg:#ece9fb; --panel:#fff; --ink:#1b1440; --soft:#5a5480; --line:#cfc9ec; --link:#4a2fd6; --r:14px; --head:"Bricolage Grotesque"; --body:"Bricolage Grotesque"; color-scheme:light; }
-h1, h2 { font-weight:800; letter-spacing:-.02em; } h1 { max-width:14ch; }
-.hero { display:grid; grid-template-columns:1fr minmax(0, 460px); gap:44px; align-items:start; }
-section.hero { padding-top:28px; }
-.stage { position:relative; aspect-ratio:1; border-radius:10px; overflow:hidden; background:#d8d2f5; }
+.tryit { display:grid; grid-template-columns:minmax(0, 420px) minmax(0, 1fr); gap:36px; align-items:start; }
+.stage { position:relative; aspect-ratio:1; border-radius:var(--r); overflow:hidden; background:#ececec; }
 .stage canvas { width:100%; height:100%; display:block; }
 .tabs { margin-bottom:14px; }
 .face { display:grid; gap:12px; margin-top:16px; }
-.bars { display:grid; grid-template-columns:auto 1fr 4.2em; gap:8px 12px; align-items:center; margin-top:18px; font-size:15.5px; }
-.bars div { height:18px; border-radius:0 5px 5px 0; background:linear-gradient(var(--c), var(--c)) 0 0 / var(--w, 0%) 100% no-repeat, #efedfa; }
-.bars output { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
-.steps { display:grid; grid-template-columns:repeat(4, 1fr); gap:22px; }
-.steps canvas { width:100%; aspect-ratio:1; image-rendering:pixelated; border-radius:8px; background:#d8d2f5; margin-bottom:10px; display:block; }
-.steps p { font-size:15.5px; margin:0; }
-.check { display:flex; gap:10px; align-items:center; margin-top:16px; font-size:15.5px; }
-.check input { width:20px; height:20px; accent-color:var(--link); }
-@media (max-width:860px) { .hero { grid-template-columns:minmax(0, 1fr); } .steps { grid-template-columns:1fr 1fr; } }
+.bars { display:grid; grid-template-columns:auto 1fr 4.2em; gap:6px 12px; align-items:center; margin-top:18px; font-size:15px; }
+.bars b { font-weight:500; }
+.bars div { height:10px; background:linear-gradient(var(--c), var(--c)) 0 0 / var(--w, 0%) 100% no-repeat, #ececec; }
+.bars output { text-align:right; font-variant-numeric:tabular-nums; }
+.steps { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.steps canvas { width:100%; aspect-ratio:1; image-rendering:pixelated; border-radius:var(--r); background:#ececec; margin-bottom:8px; display:block; }
+.steps h3 { font-size:15px; } .steps p { font-size:14px; line-height:1.5; margin:0; color:var(--soft); }
+.check { display:flex; gap:10px; align-items:center; margin-top:16px; font-size:15px; }
+.check input { width:18px; height:18px; accent-color:var(--link); }
+@media (max-width:760px) { .tryit { grid-template-columns:minmax(0, 1fr); } }
 </style>
 <!-- made by build.py -->
 <link rel="canonical" href="https://saribiyik.dev/emotion/">
@@ -34,8 +34,8 @@ section.hero { padding-top:28px; }
 <link rel="alternate" hreflang="tr" href="https://saribiyik.dev/tr/emotion/">
 <link rel="alternate" hreflang="x-default" href="https://saribiyik.dev/emotion/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Four faces: emotion recognition in the browser">
-<meta property="og:description" content="A small neural network that labels a face as happy, sad, angry or neutral. It runs in your browser; pictures never leave your device.">
+<meta property="og:title" content="Emotion recognition from facial expressions">
+<meta property="og:description" content="Case study: a very small neural network that labels a facial expression live, in your browser. How it works, two mistakes we found, a model card and the limits.">
 <meta property="og:url" content="https://saribiyik.dev/emotion/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://saribiyik.dev/shared/preview.png">
@@ -43,38 +43,72 @@ section.hero { padding-top:28px; }
 <script>try { const l = localStorage.getItem("lang"); if (l === "tr" || !l && navigator.language.startsWith("tr")) location.replace("/tr" + location.pathname + location.hash); } catch {}</script>
 <!-- end -->
 </head>
-<body>
-<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="../tr/emotion/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a></div></header></div>
+<body class="case">
+<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="../tr/emotion/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a></div></header>
 <main>
-<section class="wrap hero"><div><h1 data-tr="Dört duygu, 48 piksel.">Four emotions, 48 pixels.</h1>
-  <p class="lead" style="margin-top:20px" data-tr="Küçük bir sinir ağı yüze bakıp mutlu, üzgün, kızgın veya nötr diyor. Yaklaşık 55 bin parametresi var, bu yüzden doğrudan tarayıcında çalışıyor. Yüzü değiştir veya kendi yüzünü dene.">A small neural network looks at a face and says happy, sad, angry or neutral. It has about 55,000 parameters, so it runs right here in your browser. Change the face, or try your own.</p>
-  <p data-tr="Kamera görüntüsü ve fotoğraflar cihazından çıkmaz; hiçbir yere gönderilmez ve kaydedilmez.">Camera pictures and photos stay on your device. Nothing is sent or stored.</p></div>
-  <div class="panel" id="try"><div class="pick tabs" id="mode"><button data-v="draw" data-tr="Çizim">Drawing</button><button data-v="camera" data-tr="Kamera">Camera</button><button data-v="photo" data-tr="Fotoğraf">Photo</button></div>
+<div class="top"><h1 data-tr="Yüz ifadelerinden duygu tanıma">Emotion recognition from facial expressions</h1>
+<p class="lead" data-tr="Web sayfasına sığacak kadar küçük bir ağ, bir yüze mutlu, üzgün, kızgın veya nötr der.">A network small enough for a web page labels a face as happy, sad, angry or neutral.</p>
+<dl class="facts"><dt data-tr="Durum">Status</dt><dd data-tr="Ders projesi tamamlandı; adil bir skor için yeniden eğitilmeli">Course project finished; needs retraining before a fair score</dd><dt data-tr="Çalışma">Work</dt><dd data-tr="Grup çalışması, danışman Dr. Suphi Uçar, Aralık 2025">Team project, supervised by Dr. Suphi Uçar, December 2025</dd><dt data-tr="Kullandıklarımız">Built with</dt><dd>Python, TensorFlow/Keras, OpenCV, JavaScript</dd></dl></div>
+<section><h2 data-tr="Problem">The problem</h2><div class="body">
+<p data-tr="Yüze bakan bir program genelde büyük bir modele ihtiyaç duyar veya görüntüyü bir sunucuya gönderir. Görüntü işleme dersimiz için şunu sorduk: klasik görüntü işlemeyle desteklenen çok küçük bir ağ, sıradan bir dizüstünde canlı olarak ifadeyi tanıyabilir mi?">A program that watches a face usually needs a large model or sends the picture to a server. For our image processing course we asked whether a very small network, helped by classic image processing, could label an expression live on an ordinary laptop.</p>
+<p data-tr="Eğitilmiş ağı sonra bu sayfaya taşıdım. Tarayıcının içinde çalışır; görüntü cihazından hiç çıkmaz.">I later moved the trained network to this page. It runs inside your browser, so the picture never leaves your device.</p>
+</div></section>
+<section class=full><h2 data-tr="Dene">Try it</h2><div class="body">
+<div class="tryit"><div class="panel" id="try"><div class="pick tabs" id="mode"><button data-v="draw" data-tr="Çizim">Drawing</button><button data-v="camera" data-tr="Kamera">Camera</button><button data-v="photo" data-tr="Fotoğraf">Photo</button></div>
     <div class="stage"><canvas id="view" width="480" height="480" role="img" aria-label="The face the network looks at" data-aria-tr="Ağın baktığı yüz"></canvas></div>
     <p class="note" id="hint" style="margin:12px 0 0"></p>
     <div class="face" id="draw"><label class="slide"><span data-tr="Ağız">Mouth</span><input type="range" id="mouth" min="-100" max="100" value="100"></label><label class="slide"><span data-tr="Kaşlar">Eyebrows</span><input type="range" id="brow" min="-100" max="100" value="0"></label></div>
     <div class="face" id="fit" hidden><label class="slide"><span data-tr="Yakınlaştır">Zoom</span><input type="range" id="zoom" min="100" max="400" value="100"></label></div>
     <div class="bars" id="bars" aria-live="off"></div>
     <label class="check"><input type="checkbox" id="prep" checked><span data-tr="Görüntü işlemeyi kullan">Use the image processing</span></label>
-    <input type="file" id="file" accept="image/*" hidden></div></section>
-<section class="wrap"><h2 data-tr="Ağ ne görüyor?">What the network sees</h2><p data-tr="Yukarıdaki görüntü her değiştiğinde bu dört adım yeniden çalışır.">These four steps run again every time the picture above changes.</p>
-  <div class="steps"><div><canvas id="s0" width="48" height="48"></canvas><h3 data-tr="Küçült">Shrink</h3><p data-tr="Yüz 48 × 48 gri piksele iner.">The face becomes 48 × 48 grey pixels.</p></div>
+    <input type="file" id="file" accept="image/*" hidden></div><div><p data-tr="Ağzı oynat veya kameranı ya da bir fotoğrafı kullan. Hiçbir şey gönderilmez, kaydedilmez.">Move the mouth, or use your camera or a photo. Nothing is sent or stored.</p><h3 style="margin-bottom:10px" data-tr="Ağ ne görüyor?">What the network sees</h3><div class="steps"><div><canvas id="s0" width="48" height="48"></canvas><h3 data-tr="Küçült">Shrink</h3><p data-tr="Yüz 48 × 48 gri piksele iner.">The face becomes 48 × 48 grey pixels.</p></div>
   <div><canvas id="s1" width="48" height="48"></canvas><h3 data-tr="Kontrastı aç">Stretch the contrast</h3><p data-tr="Histogram eşitleme, karanlık veya düzensiz ışığı dengeler.">Histogram equalization evens out dark or uneven light.</p></div>
   <div><canvas id="s2" width="48" height="48"></canvas><h3 data-tr="Yumuşat">Blur a little</h3><p data-tr="3 × 3 Gauss filtresi kamera gürültüsünü azaltır.">A 3 × 3 Gaussian filter takes out camera noise.</p></div>
-  <div><canvas id="s3" width="48" height="48"></canvas><h3 data-tr="Nereye baktı?">Where did it look?</h3><p data-tr="Parlak yerler kapatılınca cevap en çok değişiyor.">Covering the bright areas changes the answer most.</p></div></div></section>
-<section class="wrap"><h2 data-tr="Nasıl yapıldı?">How it was made</h2><div class="cols">
-  <div><h3>Mini-Xception</h3><p data-tr="Ayrılabilir evrişimler ve kısa yollar kullanan bir CNN. Dosyası 1 MB'tan küçük.">A CNN with separable convolutions and shortcuts. The file is under 1 MB.</p></div>
-  <div><h3 data-tr="Eğitim verisi">Training data</h3><p data-tr="FER tarzı 48 × 48 gri yüz fotoğrafları, dört sınıf. Küçük döndürme, kaydırma ve aynalama ile çoğaltıldı.">FER-style 48 × 48 grey photos of faces in four classes, varied with small rotations, shifts and flips.</p></div>
-  <div><h3 data-tr="Bu sayfa">This page</h3><p data-tr="Eğitilmiş ağırlıklar düz JavaScript ile çalışıyor. Python sürümüyle karşılaştırıldı: olasılıklar milyonda birden az farklı.">The trained weights run in plain JavaScript. Compared with the Python version, the probabilities differ by less than one in a million.</p></div>
-  <div><h3 data-tr="Asıl program">The original program</h3><p data-tr="Bilgisayarda yüzü OpenCV kendisi bulur. Burada yüzü çerçeveye sen yerleştiriyorsun.">On a computer, OpenCV finds the face by itself. Here you place it in the frame.</p></div></div></section>
-<section class="wrap"><h2 data-tr="Sınırları">Its limits</h2><p data-tr="Model bir yüz ifadesini tahmin eder, insanın ne hissettiğini bilemez. Yan duran, gölgeli veya kapalı yüzlerde daha çok yanılır. Çizim onun için yabancı bir görüntüdür, çünkü yalnızca fotoğraf gördü. İnsanlar hakkında karar vermek için kullanılmamalı.">The model guesses an expression. It cannot know what a person feels. It is wrong more often on turned, shaded or covered faces, and a drawing is foreign to it, because it was trained on photos only. It must not be used to make decisions about people.</p></section>
-</main>
+  <div><canvas id="s3" width="48" height="48"></canvas><h3 data-tr="Nereye baktı?">Where did it look?</h3><p data-tr="Parlak yerler kapatılınca cevap en çok değişiyor.">Covering the bright areas changes the answer most.</p></div></div></div></div>
+</div></section>
+<section><h2 data-tr="Nasıl çalışıyor">How it works</h2><div class="body">
+<ol class="flow-steps"><li><div><h3 data-tr="Yüzü bul">Find the face</h3><p data-tr="Dizüstü programında yüzü OpenCV&#x27;nin Haar sınıflandırıcısı bulur. Bu sayfada yüzü sen yerleştirirsin.">In the laptop program OpenCV's Haar cascade finds faces in the camera picture. On this page you place the face yourself.</p></div></li>
+<li><div><h3 data-tr="Görüntüyü temizle">Clean the picture</h3><p data-tr="Yüz 48 × 48 gri piksele iner. Histogram eşitleme ışığı dengeler, hafif bir bulanıklaştırma gürültüyü azaltır.">The face shrinks to 48 × 48 grey pixels. Histogram equalization evens out the light and a small blur removes noise.</p></div></li>
+<li><div><h3 data-tr="Sınıflandır">Classify</h3><p data-tr="Küçük bir evrişimli ağ olan Mini-Xception dört olasılık verir: mutlu, üzgün, kızgın, nötr.">Mini-Xception, a small convolutional network, gives four probabilities: happy, sad, angry, neutral.</p></div></li></ol>
+</div></section>
+<section><h2 data-tr="Neden böyle yaptım">Why it is built this way</h2><div class="body">
+<dl class="why"><dt data-tr="Küçük bir ağ">A small network</dt><dd data-tr="Yaklaşık 55.000 parametre, 1 MB&#x27;tan küçük. Ekran kartı olmadan canlı çalışır; web sayfasına da bu sayede taşınabildi.">About 55,000 parameters, under 1 MB. It runs live without a graphics card, and it could be moved to a web page.</dd>
+<dt data-tr="Yedi yerine dört sınıf">Four classes instead of seven</dt><dd data-tr="Veri setinde korku, iğrenme ve şaşkınlık da var. Daha güvenilir bir model için onları dışarıda bıraktık.">The dataset also has fear, disgust and surprise. We left them out to get a more reliable model.</dd>
+<dt data-tr="Cihazda çalışır">Runs on the device</dt><dd data-tr="Yüz kişisel veridir. Hiç gönderilmeyen bir görüntü sunucudan sızamaz.">Faces are personal data. A picture that is never sent can't leak from a server.</dd></dl>
+</div></section>
+<section><h2 data-tr="Sonuçlar">Results</h2><div class="body">
+<p data-tr="Tarayıcı sürümü Python aslıyla aynı sonucu veriyor: olasılıklar arasındaki fark milyonda birden az.">The browser version matches the Python original: the probabilities differ by less than one in a million.</p>
+<p data-tr="Burada bilerek bir doğruluk oranı vermiyorum. Bu sayfa için kodu yeniden okurken iki hata buldum:">There is no accuracy figure here, on purpose. While rereading the code for this page I found two mistakes:</p>
+<ol class="flow-steps"><li><div><h3 data-tr="Test görüntüleri model seçiminde kullanılmış">The test images helped choose the model</h3><p data-tr="Eğitim, test klasöründe en iyi sonucu veren sürümü saklamış. Aynı klasörde ölçülen bir skor, modeli olduğundan iyi gösterir.">Training kept the version that did best on the test folder. A score on the same folder would look better than the model is.</p></div></li>
+<li><div><h3 data-tr="Eğitim ve kullanım görüntüyü farklı hazırlıyor">Training and use prepare the picture differently</h3><p data-tr="Ağ, eşitleme ve bulanıklaştırma olmadan eğitilmiş; canlı program ise ikisini de uyguluyor. Demodaki kutuyla bunları kapatıp farkı görebilirsin.">The network was trained without equalization and blur, but the live program applies both. The checkbox in the demo switches them off, so you can see the difference.</p></div></li></ol>
+<p data-tr="Çözüm belli: ayrı bir doğrulama kümesi, iki yerde de aynı hazırlık ve sonunda tek bir test.">The fix is known: a separate validation set, the same preparation in both places, then one final test.</p>
+</div></section>
+<section><h2 data-tr="Standartlar">Standards</h2><div class="body">
+<div class="scroll"><table class=text><thead><tr><th scope="col" data-tr="Standart">Standard</th><th scope="col" data-tr="Neyi kapsıyor">What it covers</th><th scope="col" data-tr="Bu projede">In this project</th></tr></thead><tbody>
+<tr><td data-tr="Model kartı">Model card</td><td data-tr="Bir modelin ne için olduğunu, nasıl sınandığını ve nerede yanıldığını yazmak için yaygın bir biçim (Mitchell ve ark., 2019).">A common format for stating what a model is for, how it was tested and where it fails (Mitchell et al., 2019).</td><td data-tr="Aşağıdaki özet bu biçimde.">Used for the summary below.</td></tr>
+<tr><td data-tr="AB Yapay Zekâ Yasası">EU AI Act</td><td data-tr="İş yerinde ve eğitimde duygu çıkarımı yapan sistemleri, tıbbi ve güvenlik amaçları dışında yasaklar (md. 5). Diğer yerlerde insanlara böyle bir sistemin kullanıldığı bildirilmelidir (md. 50).">Bans systems that infer emotions at work and in education, except for medical or safety reasons (Art. 5). Elsewhere people must be told that such a system is in use (Art. 50).</td><td data-tr="Bu, senin başlattığın bir ders demosudur. İki ortam için de tasarlanmadı.">This is a course demo that you start yourself. It isn't meant for either setting.</td></tr>
+</tbody></table></div>
+<h3 style="margin:18px 0 8px" data-tr="Model kartı">Model card</h3>
+<dl class="why"><dt data-tr="Kullanım amacı">Intended use</dt><dd data-tr="Öğrenme ve gösterim. İnsanlar hakkında karar vermek için değil.">Learning and demonstration. Not for judging people.</dd>
+<dt data-tr="Model">Model</dt><dd data-tr="Mini-Xception, dört sınıf, Aralık 2025.">Mini-Xception, four classes, December 2025.</dd>
+<dt data-tr="Eğitim verisi">Training data</dt><dd data-tr="Herkese açık, FER tarzı 48 × 48 gri yüz fotoğrafları; küçük döndürme, kaydırma, yakınlaştırma ve aynalamayla çeşitlendirildi.">Public 48 × 48 grey face photos in the style of FER, varied with small rotations, shifts, zoom and mirroring.</dd>
+<dt data-tr="Test sonucu">Test result</dt><dd data-tr="Yukarıdaki nedenle bağımsız bir sonuç yok.">None that is independent, for the reason above.</dd>
+<dt data-tr="Gruplar arası fark">Differences between groups</dt><dd data-tr="Yaş, cinsiyet veya ten rengine göre ölçülmedi. Gruplara eşit davranmadığını varsay.">Not measured by age, gender or skin colour. Assume that it treats groups unequally.</dd>
+<dt data-tr="Risk">Risk</dt><dd data-tr="İfade, duygu demek değildir. İnsan üzgünken de gülümser.">An expression is not a feeling. People smile when they are sad.</dd></dl>
+</div></section>
+<section><h2 data-tr="Sınırlar">Limits</h2><div class="body">
+<p data-tr="Yan duran, gölgeli veya kısmen kapalı yüzlerde daha çok yanılır. Yalnızca fotoğraf gördüğü için çizim ona yabancıdır.">It is wrong more often on turned, shaded or partly covered faces. A drawing is foreign to it, because it saw only photos.</p>
+</div></section>
+<section><h2 data-tr="Kaynaklar">Sources</h2><div class="body">
+<ul class="sources"><li><a href="https://arxiv.org/abs/1810.03993">Model Cards for Model Reporting</a></li><li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" data-tr="AB Yapay Zekâ Yasası, 2024/1689 sayılı Tüzük">EU AI Act, Regulation 2024/1689</a></li><li><a href="https://www.kaggle.com/datasets/ananthu017/emotion-detection-fer" data-tr="Kaggle&#x27;daki veri seti">Dataset on Kaggle</a></li></ul>
+</div></section>
+</main></div>
 <footer><div class="wrap row"><a href="https://github.com/aemresrbyk/image-process-cnn" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-tr="Diğer projeler">Other projects</a></div></footer>
 <script src="../shared/base.js"></script>
 <script src="model.js"></script>
 <script>
 const $ = id => document.getElementById(id), view = $("view"), g = view.getContext("2d", { willReadFrequently:true });
-const COLOR = { happy:"#e0a100", sad:"#2a6fdb", angry:"#d43d2f", neutral:"#7b7794" };
+const COLOR = { happy:"#111", sad:"#111", angry:"#111", neutral:"#111" };
 const NAME = k => ({ happy:L("Happy", "Mutlu"), sad:L("Sad", "Üzgün"), angry:L("Angry", "Kızgın"), neutral:L("Neutral", "Nötr") })[k];
 const small = document.createElement("canvas"); small.width = small.height = 48;
 const sg = small.getContext("2d", { willReadFrequently:true });
@@ -82,7 +116,7 @@ let mode = "draw", run, video, photo, move = [0, 0], message = "", last = 0;
 
 function drawFace() {
   const m = $("mouth").value / 100, b = $("brow").value / 100, line = (w, f) => { g.lineWidth = w; g.beginPath(); f(); g.stroke(); };
-  g.fillStyle = "#6d6787"; g.fillRect(0, 0, 480, 480);
+  g.fillStyle = "#777"; g.fillRect(0, 0, 480, 480);
   const skin = g.createRadialGradient(210, 190, 40, 240, 250, 260); skin.addColorStop(0, "#f3e3d6"); skin.addColorStop(1, "#b99784");
   g.fillStyle = skin; g.beginPath(); g.ellipse(240, 250, 185, 228, 0, 0, 7); g.fill();
   g.fillStyle = "#3a2b2b"; g.beginPath(); g.ellipse(240, 70, 200, 78, 0, Math.PI, 0); g.lineTo(415, 130); g.quadraticCurveTo(240, 70, 65, 130); g.fill();
@@ -134,7 +168,7 @@ function stop() { video?.srcObject?.getTracks().forEach(k => k.stop()); video = 
 async function choose(next) {
   if (next === "photo" && mode === "photo") return $("file").click();
   stop(); mode = next; message = ""; move = [0, 0]; $("zoom").value = 100;
-  if (mode !== "draw") { g.fillStyle = "#d8d2f5"; g.fillRect(0, 0, 480, 480); $("bars").innerHTML = ""; }
+  if (mode !== "draw") { g.fillStyle = "#ececec"; g.fillRect(0, 0, 480, 480); $("bars").innerHTML = ""; }
   if (mode === "photo") { photo = null; $("file").click(); }
   if (mode === "camera") try {
     const stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"user" } });

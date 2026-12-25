@@ -4,30 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bearing Pulse: arızalı rulmanı titreşimden bulmak</title>
-<meta name="description" content="Arızalı rulmanı titreşiminden bul. Zarf analizinin etkileşimli anlatımı ve kusursuz görünen bir modelin yeni bir hasarla karşılaşınca yaşadıkları.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310242b'/%3E%3Cpath d='M4 17h6l2-9 4 17 3-12 2 4h7' fill='none' stroke='%23ff7a3d' stroke-width='2.5'/%3E%3C/svg%3E">
+<meta name="description" content="Vaka anlatımı: ESP32 sensöründen alarma, arızalı rulmanı bulan düşük maliyetli bir titreşim izleyici. Problem, tasarım kararları, sonuçlar ve nerede yanıldığı.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315181b'/%3E%3Cpath d='M8 24l8-17 8 17M11.5 18h9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="../../shared/plain.css">
+<link rel="stylesheet" href="../../shared/case.css">
 <style>
-:root { --bg:#dfe6e8; --panel:#fff; --ink:#10242b; --soft:#4d626a; --line:#c3ced2; --link:#b23a08; --r:3px; --head:"Barlow Condensed"; --body:"Barlow"; color-scheme:light; }
-h1 { font-weight:700; max-width:14ch; }
-h2 { font-weight:700; }
-.hero { display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center; }
-section.hero { padding-top:28px; }
-.hero svg { width:100%; max-width:400px; justify-self:center; }
-.turn { transform-origin:200px 200px; animation:turn 9s linear infinite; }
-.cage { transform-origin:200px 200px; animation:turn 22s linear infinite; }
-@keyframes turn { to { transform:rotate(360deg); } }
-.bench { display:grid; grid-template-columns:290px minmax(0, 1fr); gap:26px 32px; }
+.bench { display:grid; grid-template-columns:250px minmax(0, 1fr); gap:26px 32px; }
 .controls { display:grid; gap:20px; align-content:start; }
-.verdict { border-top:4px solid var(--ink); padding-top:14px; margin-top:4px; }
-.verdict strong { font:700 30px/1.1 var(--head); display:block; margin-bottom:4px; }
-.score { display:grid; grid-template-columns:minmax(150px, 1.1fr) 3fr; gap:8px 18px; align-items:center; font-size:15.5px; }
-.score div:nth-child(even) { background:linear-gradient(var(--c), var(--c)) 0 0 / var(--w) 100% no-repeat, #edf1f2; border-radius:0 4px 4px 0; padding:9px 12px; font-weight:600; color:#fff; font-variant-numeric:tabular-nums; }
-.dark { background:var(--ink); color:#e8eef0; --soft:#a9bbc1; --line:#2d454e; --panel:#1a323a; --link:#ff9a66; }
-@media (max-width:860px) { .hero, .bench { grid-template-columns:minmax(0, 1fr); } .hero svg { max-width:260px; } }
-@media (prefers-reduced-motion:reduce) { .turn, .cage { animation:none; } }
+.controls h3 { margin-bottom:8px; }
+.controls .btn { justify-self:start; }
+.verdict { border-top:1px solid var(--ink); padding-top:14px; }
+.verdict strong { display:block; font-size:19px; font-weight:500; line-height:1.3; margin-bottom:4px; }
+.verdict span { color:var(--soft); font-size:15px; }
+@media (max-width:760px) { .bench { grid-template-columns:minmax(0, 1fr); } }
 </style>
 <!-- made by build.py -->
 <link rel="canonical" href="https://saribiyik.dev/tr/bearing-pulse/">
@@ -36,27 +28,26 @@ section.hero { padding-top:28px; }
 <link rel="alternate" hreflang="x-default" href="https://saribiyik.dev/bearing-pulse/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bearing Pulse: arızalı rulmanı titreşimden bulmak">
-<meta property="og:description" content="Arızalı rulmanı titreşiminden bul. Zarf analizinin etkileşimli anlatımı ve kusursuz görünen bir modelin yeni bir hasarla karşılaşınca yaşadıkları.">
+<meta property="og:description" content="Vaka anlatımı: ESP32 sensöründen alarma, arızalı rulmanı bulan düşük maliyetli bir titreşim izleyici. Problem, tasarım kararları, sonuçlar ve nerede yanıldığı.">
 <meta property="og:url" content="https://saribiyik.dev/tr/bearing-pulse/">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:image" content="https://saribiyik.dev/shared/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <!-- end -->
 </head>
-<body>
-<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="./" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current="true">TR</a><a href="../../bearing-pulse/" lang="en" hreflang="en" aria-label="English">EN</a></div></header></div>
+<body class="case">
+<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="./" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current="true">TR</a><a href="../../bearing-pulse/" lang="en" hreflang="en" aria-label="English">EN</a></div></header>
 <main>
-<section class="wrap hero">
-  <div><h1>Arızalı rulman tıklar.</h1>
-  <p class="lead" style="margin-top:20px">Bearing Pulse, dönen makinelerdeki bu tıklamayı titreşimden bulur: ESP32 kartı ölçer ve çip üzerinde sınıflandırır, bilgisayar sonucu kaydeder ve alarm verir.</p>
-  <a class="btn main" href="#try">Rulmanı boz</a></div>
-  <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="184" fill="none" stroke="#10242b" stroke-width="24"/>
-  <path d="M192 28h16l-4 12h-8z" fill="#ff5a1f"/><g class="cage" id="balls"></g><g class="turn"><circle cx="200" cy="200" r="92" fill="none" stroke="#10242b" stroke-width="24"/><path d="M200 126v24" stroke="#dfe6e8" stroke-width="6"/></g></svg>
-</section>
-<section class="wrap" id="try">
-  <h2>Rulmanı boz, sonra arızayı bul</h2>
-  <p>Aşağıdaki titreşim bu sayfada üretilir, gerçek bir ölçüm değildir. Arızayı arayan kural ise projedekiyle aynıdır: rulmanın geometrisinden tıklama sıklığını hesaplar ve orada bir tepe arar.</p>
-  <div class="panel bench">
+<div class="top"><h1>Bearing Pulse</h1>
+<p class="lead">Arızalı rulmanı, makine durmadan önce titreşiminden bulur.</p>
+<dl class="facts"><dt>Durum</dt><dd>Simülasyonda uçtan uca çalışıyor; sırada donanımda ilk deneme var</dd><dt>Çalışma</dt><dd>Bireysel proje, 2026</dd><dt>Kullandıklarım</dt><dd>ESP32, ADXL345, C, Python, scikit-learn, MQTT, InfluxDB, Grafana, KiCad</dd></dl></div>
+<section><h2>Problem</h2><div class="body">
+<p>Rulmanlar motor, pompa, fan ve rüzgâr türbinlerinde mili taşır. Yavaş yavaş aşınırlar ve biri dağıldığında makine plansız durur. Titreşim ise bundan çok önce değişir; ölçen kişi bakımı planlayabilir.</p>
+<p>Endüstriyel sistemler bunu zaten yapıyor. Ben zincirin tamamını, sensörden alarma, ucuz parçalarla kendim kurmak ve demoların genelde atladığı bir soruyu yanıtlamak istedim: model ne zaman yanılıyor ve bunun farkında mı?</p>
+</div></section>
+<section class=full id=try><h2>Dene</h2><div class="body">
+<p>Bir arıza seç ve kuralın bulup bulamadığına bak. Titreşimi bu sayfa üretiyor, ölçüm değil. Kural ise projedekiyle aynı: hasarlı parçanın ne sıklıkta tıklaması gerektiğini rulmanın geometrisinden hesaplıyor ve orada bir tepe arıyor.</p>
+<div class="panel bench">
     <div class="controls">
       <div><h3>Hasar nerede?</h3><div class="pick" id="fault">
         <button data-v="healthy">Yok</button><button data-v="outer">Dış bilezik</button><button data-v="inner">İç bilezik</button><button data-v="ball">Bilya</button></div></div>
@@ -67,47 +58,70 @@ section.hero { padding-top:28px; }
       <div class="verdict" aria-live="polite"><strong id="answer"></strong><span id="why"></span></div>
     </div>
     <div><h3>Titreşim, ilk 100 milisaniye</h3><div id="wave"></div>
-      <h3 style="margin-top:18px">Zarf spektrumu: tıklamalar ne sıklıkta tekrarlıyor?</h3><div id="spec"></div>
+      <h3 style="margin-top:22px">Zarf spektrumu: tıklamalar ne sıklıkta tekrarlıyor?</h3><div id="spec"></div>
       <p class="note" style="margin:8px 0 0">Kesik çizgiler, hasarlı parçanın geometriye göre tıklaması gereken yerler. Kural, tepe gürültünün en az 150 katı olmadıkça parça adı söylemez.</p></div>
   </div>
-</section>
-<section class="dark"><div class="wrap">
-  <h2>%100 başarılı modelin dağıldığı an</h2>
-  <p>Bir Random Forest, CWRU veri setindeki sağlam ve arızalı rulmanları kusursuz ayırdı. Sonra eğitimde görmediği büyüklükte bir hasarla karşılaştı. Rulmanı değil, tek bir hasarın görüntüsünü ezberlemişti.</p>
-  <div class="score" role="table" style="margin:26px 0">
-    <div>17 özellik, aynı hasar büyüklüğü</div><div style="--w:100%;--c:#4d7f93">%100</div>
-    <div>17 özellik, üç kat büyük hasar</div><div style="--w:59.3%;--c:#d9480f">%59,3</div>
-    <div>Fizikten gelen 3 özellik, üç kat büyük hasar</div><div style="--w:97.7%;--c:#4d7f93">%97,7</div>
-  </div>
-  <p class="note">Dürüst not: bu 3 özellik, test edilen hasar büyüklüğünü de içeren bir karşılaştırmayla seçildi. Bir hasar boyutu dışarıda bırakılıp üç durumun ortalaması alındığında sonuç 57,5'e karşı 75,5 oluyor.</p>
 </div></section>
-<section class="wrap">
-  <h2>Hiç görmediği makinelerde</h2>
-  <p>Kuralın sınırı CWRU verisinde ayarlandı, sonra değiştirilmeden iki başka düzenekte denendi. Hiçbir zaman yanlış parçayı söylemedi, ama ikinci düzenekte hasarın çoğunu kaçırdı.</p>
-  <div class="scroll"><table><thead><tr><th>Kayıtlar (1 saniyelik)</th><th>Sayı</th><th>Doğru</th><th>Yanlış parça</th><th>Belirsiz</th><th>Kaçırdı</th></tr></thead><tbody>
-  <tr><td>MFPT, hepsi</td><td>78</td><td>77</td><td>0</td><td>1</td><td>0</td></tr>
-  <tr><td>SpectraQuest, sağlam</td><td>136</td><td>78</td><td>0</td><td>58</td><td>–</td></tr>
-  <tr><td>SpectraQuest, iç bilezik</td><td>108</td><td>62</td><td>0</td><td>16</td><td>30</td></tr>
-  <tr><td>SpectraQuest, dış bilezik</td><td>91</td><td>0</td><td>0</td><td>47</td><td>44</td></tr>
-  <tr><td>SpectraQuest, bilya</td><td>134</td><td>0</td><td>0</td><td>0</td><td>134</td></tr></tbody></table></div>
-</section>
-<section class="wrap"><h2>Sensörden alarma</h2><div class="cols">
-  <div><h3>Ölç</h3><p>ESP32, ADXL345 ivmeölçeri saniyede 3200 kez okur.</p></div>
-  <div><h3>Çipte karar ver</h3><p>C'ye çevrilmiş 10 ağaçlık bir model çalışır. 481 örneğin hepsinde Python sürümüyle aynı cevabı verdi.</p></div>
-  <div><h3>Güvenle gönder</h3><p>Sonuçlar şifreli MQTT ile gider. Emülatörde 5 dakikalık kesintide hiçbir sonuç kaybolmadı.</p></div>
-  <div><h3>Göster ve uyar</h3><p>InfluxDB saklar, Grafana çizer ve alarm verir.</p></div>
+<section><h2>Nasıl çalışıyor</h2><div class="body">
+<ol class="flow-steps"><li><div><h3>Ölç</h3><p>ESP32, ADXL345 ivmeölçeri saniyede 3200 kez okur. Her karar 1024 örneğe, yani saniyenin yaklaşık üçte birine dayanır.</p></div></li>
+<li><div><h3>Özetle</h3><p>C kodu her pencereyi 12 sayıya indirir: genel seviye, tepe, sinyalin ne kadar darbeli olduğunu gösteren iki ölçü ve 8 frekans bandındaki enerji.</p></div></li>
+<li><div><h3>Çipte karar ver</h3><p>On küçük karar ağacı oy verir. Sonuç bir etiket ve bir güven değeridir.</p></div></li>
+<li><div><h3>Gönder</h3><p>Sonuç şifreli MQTT ile gider. Ağ koparsa 5,5 dakikaya kadar sonuç çipte bekler.</p></div></li>
+<li><div><h3>Uyar</h3><p>InfluxDB sonuçları saklar, Grafana çizer. Son bir dakikanın yarısından fazlası 30 saniye boyunca “arıza” derse alarm çalar.</p></div></li></ol>
+<p>Ayrı bir araç, tek bir kaydı bilgisayarda inceler. Bilyalar hasarlı noktadan her geçtiğinde rulman 2–5 kHz'de çınlar. Araç yalnızca bu çınlamayı alır, dış hattını (zarfını) çıkarır ve ne sıklıkta tekrarladığını ölçer.</p>
+<figure><img src="../../bearing-pulse/envelope-spectrum.png" width="990" height="880" loading="lazy" alt="Dört kaydın zarf spektrumları ve hesaplanan arıza frekansları"><figcaption>CWRU veri setinden gerçek kayıtlar. Kesik çizgiler yalnızca geometriden hesaplandı. Dış bilezik (en alt) ve iç bilezik (ikinci) arızaları tam kendi çizgilerinde tepe yapıyor; bilya arızası (üçüncü) öne çıkmıyor.</figcaption></figure>
 </div></section>
-<section class="wrap"><h2>Şu anki durum ve sınırlar</h2>
-  <p>Sistem, herkese açık kayıtları oynatan sanal bir sensörle ve ESP32 emülatöründe uçtan uca çalışıyor. Henüz gerçek bir kartta çalıştırılmadı.</p>
-  <p>CWRU'daki hasarlar makineyle açılmış; gerçek aşınma daha yavaş ve düzensizdir. Kural bilya arızalarını neredeyse hiç bulamıyor. Sonuç insana bir ipucudur; bir makineyi durdurmak veya korumak için kullanılmamalı.</p></section>
-</main>
+<section><h2>Neden böyle yaptım</h2><div class="body">
+<dl class="why"><dt>Karar sensörün yanında</dt><dd>Ham veriye göre yaklaşık 22 kat daha az veri gider ve ağ kopsa da karar sürer. Bedeli: yeni model, yeni yazılım demek.</dd>
+<dt>Sinir ağı değil, Random Forest</dt><dd>Az veriyle çalışır ve C'de düz if/else'e dönüşür; böylece Python sürümüyle birebir karşılaştırabiliyorum.</dd>
+<dt>Modelin yanında bir fizik kuralı</dt><dd>Eğitim verisi istemez ve gerekçesini gösterir. Bir teknisyen gerekçesiz “iç bilezik, 0,91” cevabına güvenmez.</dd>
+<dt>“Belirsiz” diyebilir</dt><dd>Yanlış parçayı söylemek, emin değilim demekten pahalıdır. Bu yüzden tepe gürültünün 150 katı değilse parça adı vermez.</dd>
+<dt>Önce simülatör</dt><dd>Gerçek kartla aynı mesajları gönderir. Böylece sensörden sonraki her şey donanımdan önce kurulup denendi.</dd></dl>
+</div></section>
+<section><h2>Sonuçlar</h2><div class="body">
+<p>Herkese açık CWRU kayıtlarında 17 özellikli model kusursuzdu. Sonra onu eğitimdekinden üç kat büyük bir hasarda denedim ve %59,3'e düştü. Tek bir hasarın görüntüsünü ezberlemişti. Rulmanın geometrisine bağlı üç özellik ise ayakta kaldı.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Eğitim → test</th><th scope="col">17 özellik</th><th scope="col">3 fiziksel özellik</th></tr></thead><tbody>
+<tr><td>Yüksüz → üç farklı yük</td><td>%100</td><td>%100</td></tr>
+<tr><td>Küçük hasar (0,007") → büyük (0,021")</td><td>%59,3</td><td>%97,7</td></tr>
+<tr><td>Bir hasar boyutu dışarıda, üçünün ortalaması</td><td>%57,5</td><td>%75,5</td></tr>
+</tbody></table></div>
+<p class="note">Üç özellik, 0,021" hasarları da içeren bir karşılaştırmayla seçildi; bu yüzden %97,7 bağımsız bir kanıt değil. Daha adil sayı son satırdaki.</p>
+<p>Fizik kuralını sonra hiç değiştirmeden, daha önce görmediği iki düzenekte denedim. Hiçbir zaman yanlış parçayı söylemedi. İkinci düzenekte ise hasarın çoğunu kaçırdı.</p>
+<div class="scroll"><table><thead><tr><th scope="col">1 saniyelik bloklar</th><th scope="col">Sayı</th><th scope="col">Doğru</th><th scope="col">Yanlış parça</th><th scope="col">Belirsiz</th><th scope="col">Kaçan</th></tr></thead><tbody>
+<tr><td>MFPT, hepsi</td><td>78</td><td>77</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>SpectraQuest, sağlam</td><td>136</td><td>78</td><td>0</td><td>58</td><td>–</td></tr>
+<tr><td>SpectraQuest, iç bilezik</td><td>108</td><td>62</td><td>0</td><td>16</td><td>30</td></tr>
+<tr><td>SpectraQuest, dış bilezik</td><td>91</td><td>0</td><td>0</td><td>47</td><td>44</td></tr>
+<tr><td>SpectraQuest, bilya</td><td>134</td><td>0</td><td>0</td><td>0</td><td>134</td></tr>
+</tbody></table></div>
+<p>Çip için hazırlanan sürüm, bir motor yükü dışarıda bırakıldığında ortalama %83,1 doğru. C kodu 481 pencerenin hepsinde Python ile aynı etiketi verdi.</p>
+</div></section>
+<section><h2>Standartlar</h2><div class="body">
+<div class="scroll"><table class=text><thead><tr><th scope="col">Standart</th><th scope="col">Neyi kapsıyor</th><th scope="col">Bu projede</th></tr></thead><tbody>
+<tr><td>ISO 13374</td><td>Durum izlemeyi, veri toplamadan tavsiyeye kadar altı bloğa ayırır.</td><td>Veri toplama, işleme, durum tespiti ve temel bir sağlık değerlendirmesi var. Kalan ömür tahmini yok, tavsiye olarak yalnızca alarm veriyor.</td></tr>
+<tr><td>ISO 13373-3</td><td>Makine titreşiminin teşhisi için kılavuz; rulmanlar için ayrı bir eki var.</td><td>Arıza frekansları geometri ve mil hızından hesaplanıp zarf spektrumunda aranır. Sonuç gerekçesiyle verilir.</td></tr>
+<tr><td>ISO 15243</td><td>Rulmanların çalışırken aldığı hasarları adlandırır ve tanımlar.</td><td>Hangi parçanın hasarlı olduğunu söylüyorum, hasarın türünü değil. Eğitim verisindeki hasarlar makineyle açılmış; gerçek aşınmayı temsil etmez.</td></tr>
+</tbody></table></div>
+<p class="note">Standartların herkese açık özetleriyle karşılaştırılmıştır. Bir belgelendirme değildir.</p>
+</div></section>
+<section><h2>Sınırlar</h2><div class="body">
+<p>Henüz gerçek bir kartta çalışmadı. Zincirin tamamı, herkese açık kayıtları oynatan sanal bir sensörle çalışıyor; yazılım da ESP32 emülatöründe çalışıyor ve orada 5 dakikalık kesintide hiçbir sonuç kaybolmadı. Taşıyıcı kart KiCad'de tasarlandı ama üretilmedi.</p>
+<p>ADXL345, 1600 Hz'in üstünü göremez; erken rulman hasarı ise 2–5 kHz'de çınlar. Bu sensör dengesiz bir fan gibi arızalara uygundur, donanımdaki ilk deneme de bu olacak.</p>
+<p>Kural bilya arızalarını neredeyse hiç bulamıyor. Sonuç, insana verilen bir ipucudur; bir makineyi çalıştırmak, durdurmak veya korumak için kullanılmamalı.</p>
+</div></section>
+<section><h2>Ne öğrendim</h2><div class="body">
+<p>Kusursuz bir skor, testte yeni bir şey yoksa çok az şey söyler. Özellikleri fizikten seçmek modelin büyüklüğünden daha önemliydi: küçük bir sinir ağı, 17 özellikli modelden daha iyi sonuç vermedi.</p>
+</div></section>
+<section><h2>Kaynaklar</h2><div class="body">
+<ul class="sources"><li><a href="https://engineering.case.edu/bearingdatacenter">CWRU Bearing Data Center (veri)</a></li><li><a href="https://doi.org/10.5281/zenodo.22705165">SpectraQuest kayıtları (veri)</a></li><li><a href="https://doi.org/10.1016/j.ymssp.2015.04.021">Smith and Randall, 2015</a></li><li><a href="https://www.iso.org/standard/21832.html">ISO 13374-1</a></li><li><a href="https://www.iso.org/standard/40840.html">ISO 13373-3</a></li><li><a href="https://www.iso.org/standard/59619.html">ISO 15243</a></li><li><a href="https://github.com/aemresrbyk/bearing-pulse/blob/main/docs/ARCHITECTURE.md">Tasarım belgesi, bütün sayılarla</a></li></ul>
+</div></section>
+</main></div>
 <footer><div class="wrap row"><a href="https://github.com/aemresrbyk/bearing-pulse">GitHub'da kaynak kod</a><a href="../">Diğer projeler</a></div></footer>
 <script src="../../shared/base.js"></script>
 <script src="../../shared/chart.js"></script>
 <script src="../../bearing-pulse/signal.js"></script>
 <script>
 const $ = id => document.getElementById(id), COLOR = { outer:"#c2410c", inner:"#1d4ed8", ball:"#15803d" };
-$("balls").innerHTML = Array.from({ length:9 }, (_, i) => `<circle cx="200" cy="62" r="28" fill="#8fa3ab" stroke="#10242b" stroke-width="4" transform="rotate(${i * 40} 200 200)"/>`).join("");
 let fault = "outer", x;
 const part = n => ({ outer:L("outer race", "dış bilezik"), inner:L("inner race", "iç bilezik"), ball:L("ball", "bilya") })[n];
 function update() {
@@ -123,12 +137,12 @@ function update() {
     : L(`Peak at ${num(top.found)} Hz, ${times} times the noise. Geometry predicts ${num(top.expected, 1)} Hz for the ${part(top.name)}.`, `${num(top.found)} Hz'de tepe, gürültünün ${times} katı. Geometriye göre beklenen: ${part(top.name)} için ${num(top.expected, 1)} Hz.`);
   const peak = Math.max(1, ...x.subarray(0, 1638).map(Math.abs));
   lineChart($("wave"), { title:L("Vibration", "Titreşim"), height:170, x:[0, 100], y:[-peak, peak], xticks:[0, 25, 50, 75, 100], xfmt:v => num(v), yfmt:v => v, xlabel:"ms", left:12,
-    lines:[{ color:"#10242b", width:1, pts:Array.from({ length:1638 }, (_, i) => [i / FS * 1000, x[i]]) }] });
+    lines:[{ color:"#111", width:1, pts:Array.from({ length:1638 }, (_, i) => [i / FS * 1000, x[i]]) }] });
   const end = Math.ceil(evidence.reduce((m, e) => Math.max(m, e.expected), 0) * 2.2 / 100) * 100, ref = Math.sqrt(P.subarray(3, end).reduce((a, b) => Math.max(a, b)));
   const amp = f => Math.sqrt(P[Math.round(f)]) / ref, drops = { outer:0, ball:18, inner:36 };
   lineChart($("spec"), { title:L("Envelope spectrum", "Zarf spektrumu"), height:270, x:[3, end], y:[0, 1.05], xticks:Array.from({ length:5 }, (_, i) => Math.round(end * (i + 0.5) / 5 / 10) * 10), xfmt:v => num(v), yfmt:v => v, xlabel:L("clicks per second (Hz)", "saniyedeki tıklama (Hz)"), left:12,
     marks:evidence.map(e => ({ x:e.expected, color:COLOR[e.name], dash:"5 4", label:part(e.name), drop:drops[e.name] })),
-    lines:[{ color:"#10242b", width:1.4, pts:Array.from({ length:end - 3 }, (_, i) => [i + 3, amp(i + 3)]) }],
+    lines:[{ color:"#111", width:1.4, pts:Array.from({ length:end - 3 }, (_, i) => [i + 3, amp(i + 3)]) }],
     read:f => [num(f) + " Hz", L("height ", "yükseklik ") + pct(amp(Math.max(3, f)))] });
 }
 $("fault").onclick = e => { if (e.target.dataset.v) { fault = e.target.dataset.v; update(); } };
