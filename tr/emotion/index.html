@@ -196,7 +196,7 @@ view.onpointermove = e => { if (!grab) return; const k = 1 / view.clientWidth / 
 view.onpointerup = view.onpointercancel = () => grab = null;
 addEventListener("pagehide", stop);
 document.addEventListener("lang", () => { text(); still(); });
-fetch(new URL("model.bin", document.querySelector('script[src$="model.js"]').src)).then(r => r.arrayBuffer()).then(b => { run = loadModel(b); still(); });
+fetch(new URL("model.bin", document.querySelector('script[src*="model.js"]').src)).then(r => r.arrayBuffer()).then(b => { run = loadModel(b); still(); });
 </script>
 </body>
 </html>
