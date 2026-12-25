@@ -46,8 +46,9 @@
 <!-- end -->
 </head>
 <body class="case">
-<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="./" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current="true">TR</a><a href="../../emotion/" lang="en" hreflang="en" aria-label="English">EN</a></div></header>
-<main>
+<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="./" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current="true">TR</a><a href="../../emotion/" lang="en" hreflang="en" aria-label="English">EN</a></div></header></div>
+<canvas id="relief" data-shape="emotion" aria-hidden="true"></canvas>
+<div class="wrap"><main>
 <div class="top"><h1>Yüz ifadelerinden duygu tanıma</h1>
 <p class="lead">Web sayfasına sığacak kadar küçük bir ağ, bir yüze mutlu, üzgün, kızgın veya nötr der.</p>
 <dl class="facts"><dt>Durum</dt><dd>Ders projesi tamamlandı; adil bir skor için yeniden eğitilmeli</dd><dt>Çalışma</dt><dd>Grup çalışması, danışman Dr. Suphi Uçar, Aralık 2025</dd><dt>Kullandıklarımız</dt><dd>Python, TensorFlow/Keras, OpenCV, JavaScript</dd></dl></div>
@@ -107,6 +108,7 @@
 </main></div>
 <footer><div class="wrap row"><a href="https://github.com/aemresrbyk/image-process-cnn">GitHub'da kaynak kod</a><a href="../">Diğer projeler</a></div></footer>
 <script src="../../shared/base.js"></script>
+<script src="../../shared/relief.js"></script>
 <script src="../../emotion/model.js"></script>
 <script>
 const $ = id => document.getElementById(id), view = $("view"), g = view.getContext("2d", { willReadFrequently:true });

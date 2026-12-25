@@ -40,8 +40,9 @@
 <!-- end -->
 </head>
 <body class="case">
-<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="../tr/bearing-pulse/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a></div></header>
-<main>
+<div class="wrap"><header class="bar"><a href="../">Ali Emre Saribiyik</a><div class="lang"><a href="../tr/bearing-pulse/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a></div></header></div>
+<canvas id="relief" data-shape="bearing-pulse" aria-hidden="true"></canvas>
+<div class="wrap"><main>
 <div class="top"><h1>Bearing Pulse</h1>
 <p class="lead" data-tr="Arızalı rulmanı, makine durmadan önce titreşiminden bulur.">Finds a damaged bearing in the vibration of a machine, before the machine stops.</p>
 <dl class="facts"><dt data-tr="Durum">Status</dt><dd data-tr="Simülasyonda uçtan uca çalışıyor; sırada donanımda ilk deneme var">Works end to end in simulation; first test on hardware is next</dd><dt data-tr="Çalışma">Work</dt><dd data-tr="Bireysel proje, 2026">Individual project, 2026</dd><dt data-tr="Kullandıklarım">Built with</dt><dd>ESP32, ADXL345, C, Python, scikit-learn, MQTT, InfluxDB, Grafana, KiCad</dd></dl></div>
@@ -122,6 +123,7 @@
 </main></div>
 <footer><div class="wrap row"><a href="https://github.com/aemresrbyk/bearing-pulse" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-tr="Diğer projeler">Other projects</a></div></footer>
 <script src="../shared/base.js"></script>
+<script src="../shared/relief.js"></script>
 <script src="../shared/chart.js"></script>
 <script src="signal.js"></script>
 <script>
