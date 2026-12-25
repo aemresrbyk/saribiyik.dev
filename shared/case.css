@@ -46,3 +46,4 @@ footer .wrap { border-top:1px solid var(--line); padding-top:22px; }
 .case .note { margin-top:10px; }
 .flow-steps + figure { margin-top:24px; }
 figure + figure { margin-top:28px; }
+figure img { background:#fff; border-radius:var(--r); }

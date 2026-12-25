@@ -7,10 +7,10 @@
 <meta name="description" content="Vaka anlatımı: ESP32 sensöründen alarma, arızalı rulmanı bulan düşük maliyetli bir titreşim izleyici. Problem, tasarım kararları, sonuçlar ve nerede yanıldığı.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315181b'/%3E%3Cpath d='M8 24l8-17 8 17M11.5 18h9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../../shared/base.css?v=71e13208">
-<link rel="stylesheet" href="../../shared/plain.css?v=0d78358a">
-<link rel="stylesheet" href="../../shared/case.css?v=155a2c5c">
+<link rel="stylesheet" href="../../shared/plain.css?v=d951e84a">
+<link rel="stylesheet" href="../../shared/case.css?v=45a76625">
 <style>
 .bench { display:grid; grid-template-columns:250px minmax(0, 1fr); gap:26px 32px; }
 .controls { display:grid; gap:20px; align-content:start; }
@@ -124,7 +124,7 @@
 <script src="../../shared/chart.js?v=e3cb0f13"></script>
 <script src="../../bearing-pulse/signal.js?v=38139a1a"></script>
 <script>
-const $ = id => document.getElementById(id), COLOR = { outer:"#c2410c", inner:"#1d4ed8", ball:"#15803d" };
+const $ = id => document.getElementById(id), COLOR = { outer:"#ff8a5c", inner:"#8aabff", ball:"#62cf8c" };
 let fault = "outer", x;
 const part = n => ({ outer:L("outer race", "dış bilezik"), inner:L("inner race", "iç bilezik"), ball:L("ball", "bilya") })[n];
 function update() {
@@ -140,12 +140,12 @@ function update() {
     : L(`Peak at ${num(top.found)} Hz, ${times} times the noise. Geometry predicts ${num(top.expected, 1)} Hz for the ${part(top.name)}.`, `${num(top.found)} Hz'de tepe, gürültünün ${times} katı. Geometriye göre beklenen: ${part(top.name)} için ${num(top.expected, 1)} Hz.`);
   const peak = Math.max(1, ...x.subarray(0, 1638).map(Math.abs));
   lineChart($("wave"), { title:L("Vibration", "Titreşim"), height:170, x:[0, 100], y:[-peak, peak], xticks:[0, 25, 50, 75, 100], xfmt:v => num(v), yfmt:v => v, xlabel:"ms", left:12,
-    lines:[{ color:"#111", width:1, pts:Array.from({ length:1638 }, (_, i) => [i / FS * 1000, x[i]]) }] });
+    lines:[{ color:"#f3f5f6", width:1, pts:Array.from({ length:1638 }, (_, i) => [i / FS * 1000, x[i]]) }] });
   const end = Math.ceil(evidence.reduce((m, e) => Math.max(m, e.expected), 0) * 2.2 / 100) * 100, ref = Math.sqrt(P.subarray(3, end).reduce((a, b) => Math.max(a, b)));
   const amp = f => Math.sqrt(P[Math.round(f)]) / ref, drops = { outer:0, ball:18, inner:36 };
   lineChart($("spec"), { title:L("Envelope spectrum", "Zarf spektrumu"), height:270, x:[3, end], y:[0, 1.05], xticks:Array.from({ length:5 }, (_, i) => Math.round(end * (i + 0.5) / 5 / 10) * 10), xfmt:v => num(v), yfmt:v => v, xlabel:L("clicks per second (Hz)", "saniyedeki tıklama (Hz)"), left:12,
     marks:evidence.map(e => ({ x:e.expected, color:COLOR[e.name], dash:"5 4", label:part(e.name), drop:drops[e.name] })),
-    lines:[{ color:"#111", width:1.4, pts:Array.from({ length:end - 3 }, (_, i) => [i + 3, amp(i + 3)]) }],
+    lines:[{ color:"#f3f5f6", width:1.4, pts:Array.from({ length:end - 3 }, (_, i) => [i + 3, amp(i + 3)]) }],
     read:f => [num(f) + " Hz", L("height ", "yükseklik ") + pct(amp(Math.max(3, f)))] });
 }
 $("fault").onclick = e => { if (e.target.dataset.v) { fault = e.target.dataset.v; update(); } };

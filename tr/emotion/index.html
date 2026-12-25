@@ -7,22 +7,22 @@
 <meta name="description" content="Vaka anlatımı: yüz ifadesini tarayıcıda canlı tanıyan çok küçük bir sinir ağı. Nasıl çalıştığı, bulduğum iki hata, model kartı ve sınırlar.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315181b'/%3E%3Cpath d='M8 24l8-17 8 17M11.5 18h9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../../shared/base.css?v=71e13208">
-<link rel="stylesheet" href="../../shared/plain.css?v=0d78358a">
-<link rel="stylesheet" href="../../shared/case.css?v=155a2c5c">
+<link rel="stylesheet" href="../../shared/plain.css?v=d951e84a">
+<link rel="stylesheet" href="../../shared/case.css?v=45a76625">
 <style>
 .tryit { display:grid; grid-template-columns:minmax(0, 420px) minmax(0, 1fr); gap:36px; align-items:start; }
-.stage { position:relative; aspect-ratio:1; border-radius:var(--r); overflow:hidden; background:#ececec; }
+.stage { position:relative; aspect-ratio:1; border-radius:var(--r); overflow:hidden; background:#2b3136; }
 .stage canvas { width:100%; height:100%; display:block; }
 .tabs { margin-bottom:14px; }
 .face { display:grid; gap:12px; margin-top:16px; }
 .bars { display:grid; grid-template-columns:auto 1fr 4.2em; gap:6px 12px; align-items:center; margin-top:18px; font-size:15px; }
 .bars b { font-weight:500; }
-.bars div { height:10px; background:linear-gradient(var(--c), var(--c)) 0 0 / var(--w, 0%) 100% no-repeat, #ececec; }
+.bars div { height:10px; background:linear-gradient(var(--c), var(--c)) 0 0 / var(--w, 0%) 100% no-repeat, #2b3136; }
 .bars output { text-align:right; font-variant-numeric:tabular-nums; }
 .steps { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-.steps canvas { width:100%; aspect-ratio:1; image-rendering:pixelated; border-radius:var(--r); background:#ececec; margin-bottom:8px; display:block; }
+.steps canvas { width:100%; aspect-ratio:1; image-rendering:pixelated; border-radius:var(--r); background:#2b3136; margin-bottom:8px; display:block; }
 .steps h3 { font-size:15px; } .steps p { font-size:14px; line-height:1.5; margin:0; color:var(--soft); }
 .check { display:flex; gap:10px; align-items:center; margin-top:16px; font-size:15px; }
 .check input { width:18px; height:18px; accent-color:var(--link); }
@@ -110,7 +110,7 @@
 <script src="../../emotion/model.js?v=7e02cd18"></script>
 <script>
 const $ = id => document.getElementById(id), view = $("view"), g = view.getContext("2d", { willReadFrequently:true });
-const COLOR = { happy:"#111", sad:"#111", angry:"#111", neutral:"#111" };
+const COLOR = { happy:"#f3f5f6", sad:"#f3f5f6", angry:"#f3f5f6", neutral:"#f3f5f6" };
 const NAME = k => ({ happy:L("Happy", "Mutlu"), sad:L("Sad", "Üzgün"), angry:L("Angry", "Kızgın"), neutral:L("Neutral", "Nötr") })[k];
 const small = document.createElement("canvas"); small.width = small.height = 48;
 const sg = small.getContext("2d", { willReadFrequently:true });
@@ -170,7 +170,7 @@ function stop() { video?.srcObject?.getTracks().forEach(k => k.stop()); video = 
 async function choose(next) {
   if (next === "photo" && mode === "photo") return $("file").click();
   stop(); mode = next; message = ""; move = [0, 0]; $("zoom").value = 100;
-  if (mode !== "draw") { g.fillStyle = "#ececec"; g.fillRect(0, 0, 480, 480); $("bars").innerHTML = ""; }
+  if (mode !== "draw") { g.fillStyle = "#2b3136"; g.fillRect(0, 0, 480, 480); $("bars").innerHTML = ""; }
   if (mode === "photo") { photo = null; $("file").click(); }
   if (mode === "camera") try {
     const stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"user" } });
