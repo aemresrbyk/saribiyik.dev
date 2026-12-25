@@ -8,17 +8,36 @@ import re
 import subprocess
 import sys
 import tempfile
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
 SITE = "https://saribiyik.dev/"
 ROOT = Path(__file__).parent
 PAGES = ["", "cv/", "bearing-pulse/", "wildfire/", "watt-bench/", "emotion/", "teraryum/"]
+# The spellings people search for; the pages themselves use the English letters
 PERSON = {
-    "@context": "https://schema.org", "@type": "Person",
-    "name": "Ali Emre Saribiyik", "alternateName": ["Ali Emre Sarıbıyık", "Emre Saribiyik", "Emre Sarıbıyık"],
-    "url": SITE, "sameAs": ["https://github.com/aemresrbyk", "https://www.linkedin.com/in/aliemresaribiyik"],
+    "@type": "Person", "@id": SITE + "#me", "name": "Ali Emre Saribiyik", "givenName": "Ali Emre", "familyName": "Saribiyik",
+    "alternateName": ["Ali Emre Sarıbıyık", "Emre Saribiyik", "Emre Sarıbıyık", "Ali Saribiyik", "Ali Sarıbıyık"],
+    "url": SITE, "jobTitle": "Electrical and Electronics Engineering Student",
+    "homeLocation": {"@type": "City", "name": "İzmir"},
+    "affiliation": {"@type": "CollegeOrUniversity", "name": "Yaşar University", "url": "https://www.yasar.edu.tr"},
+    "sameAs": ["https://github.com/aemresrbyk", "https://www.linkedin.com/in/aliemresaribiyik"],
 }
+
+
+def linked_data(page, lang, here, title, about):
+    """Tells search engines whose site this is, and who made each project."""
+    title, about = unescape(title), unescape(about)
+    if page not in ("", "cv/"):
+        item = {"@type": "CreativeWork", "name": title, "description": about, "url": here, "inLanguage": lang, "author": {"@id": PERSON["@id"]}}
+    else:
+        item = {"@type": "ProfilePage", "name": title, "description": about, "url": here, "inLanguage": lang, "mainEntity": {"@id": PERSON["@id"]}}
+    site = {"@type": "WebSite", "@id": SITE + "#site", "name": "Ali Emre Saribiyik", "url": SITE, "publisher": {"@id": PERSON["@id"]}}
+    data = {"@context": "https://schema.org", "@graph": [item, PERSON, site]}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+
+
 # Turkish visitors get the Turkish page, unless they chose English before
 REDIRECT = ('<script>try { const l = localStorage.getItem("lang"); if (l === "tr" || !l && navigator.language.startsWith("tr")) '
             'location.replace("/tr" + location.pathname + location.hash); } catch {}</script>')
@@ -77,6 +96,8 @@ def finish(text, page, lang):
         f'<link rel="alternate" hreflang="tr" href="{SITE}tr/{page}">',
         f'<link rel="alternate" hreflang="x-default" href="{SITE}{page}">',
         '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Ali Emre Saribiyik">',
+        '<meta name="author" content="Ali Emre Saribiyik">',
         f'<meta property="og:title" content="{title.replace(chr(34), "&quot;")}">',
         f'<meta property="og:description" content="{about}">',
         f'<meta property="og:url" content="{here}">',
@@ -84,8 +105,7 @@ def finish(text, page, lang):
         f'<meta property="og:image" content="{SITE}shared/preview.png">',
         '<meta name="twitter:card" content="summary_large_image">',
     ]
-    if not page:
-        tags.append(f'<script type="application/ld+json">{json.dumps(PERSON, ensure_ascii=False)}</script>')
+    tags.append(linked_data(page, lang, here, title, about))
     if lang == "en":
         tags.append(REDIRECT)
     text = re.sub(r"<!-- made by build.py -->.*?<!-- end -->\n", "", text, flags=re.S)
