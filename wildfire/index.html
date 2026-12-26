@@ -3,107 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-tr="Wildfire Spread: yangın yarın nerede olacak? | Ali Emre Saribiyik">Wildfire Spread: where will the fire be tomorrow? | Ali Emre Saribiyik</title>
-<meta name="description" content="Case study: can a wildfire model trained in the United States predict fires in Türkiye? The method, the results, a model card and the limits." data-content-tr="Vaka anlatımı: ABD&#x27;de eğitilen bir yangın modeli Türkiye&#x27;deki yangınları tahmin edebilir mi? Yöntem, sonuçlar, model kartı ve sınırlar.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315181b'/%3E%3Cpath d='M8 24l8-17 8 17M11.5 18h9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<title>Wildfire Spread | Ali Emre Saribiyik</title>
+<meta name="description" content="A map of past wildfires in Türkiye: what a small neural network predicted for the next day, and what really burned. By Ali Emre Saribiyik.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f6148'/%3E%3Cpath d='M8 24l8-17 8 17M11.5 18h9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../shared/base.css?v=71e13208">
-<link rel="stylesheet" href="../shared/plain.css?v=d951e84a">
-<link rel="stylesheet" href="../shared/case.css?v=45a76625">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="../shared/site.css?v=33fc31e6">
 <style>
-.map iframe { display:block; width:100%; height:min(620px, 78vh); border:1px solid var(--line); border-radius:var(--r); }
+.map { display:block; width:100%; height:min(640px, 82vh); border:1px solid var(--thin); border-radius:10px; }
+@media (max-width:760px) { .map { height:900px; } }
 </style>
 <!-- made by build.py -->
 <link rel="canonical" href="https://saribiyik.dev/wildfire/">
-<link rel="alternate" hreflang="en" href="https://saribiyik.dev/wildfire/">
-<link rel="alternate" hreflang="tr" href="https://saribiyik.dev/tr/wildfire/">
-<link rel="alternate" hreflang="x-default" href="https://saribiyik.dev/wildfire/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ali Emre Saribiyik">
 <meta name="author" content="Ali Emre Saribiyik">
-<meta property="og:title" content="Wildfire Spread: where will the fire be tomorrow? | Ali Emre Saribiyik">
-<meta property="og:description" content="Case study: can a wildfire model trained in the United States predict fires in Türkiye? The method, the results, a model card and the limits.">
+<meta property="og:title" content="Wildfire Spread | Ali Emre Saribiyik">
+<meta property="og:description" content="A map of past wildfires in Türkiye: what a small neural network predicted for the next day, and what really burned. By Ali Emre Saribiyik.">
 <meta property="og:url" content="https://saribiyik.dev/wildfire/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://saribiyik.dev/shared/preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Wildfire Spread: where will the fire be tomorrow? | Ali Emre Saribiyik", "description": "Case study: can a wildfire model trained in the United States predict fires in Türkiye? The method, the results, a model card and the limits.", "url": "https://saribiyik.dev/wildfire/", "inLanguage": "en", "author": {"@id": "https://saribiyik.dev/#me"}}, {"@type": "Person", "@id": "https://saribiyik.dev/#me", "name": "Ali Emre Saribiyik", "givenName": "Ali Emre", "familyName": "Saribiyik", "alternateName": ["Ali Emre Sarıbıyık", "Emre Saribiyik", "Emre Sarıbıyık", "Ali Saribiyik", "Ali Sarıbıyık"], "url": "https://saribiyik.dev/", "jobTitle": "Electrical and Electronics Engineering Student", "homeLocation": {"@type": "City", "name": "İzmir"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "Yaşar University", "url": "https://www.yasar.edu.tr"}, "sameAs": ["https://github.com/aemresrbyk", "https://www.linkedin.com/in/aliemresaribiyik", "https://www.youtube.com/@aemresrbyk", "https://apps.apple.com/us/developer/ali-emre-saribiyik/id6819167278"]}, {"@type": "WebSite", "@id": "https://saribiyik.dev/#site", "name": "Ali Emre Saribiyik", "url": "https://saribiyik.dev/", "publisher": {"@id": "https://saribiyik.dev/#me"}}]}</script>
-<script>try { const l = localStorage.getItem("lang"); if (l === "tr" || !l && navigator.language.startsWith("tr")) location.replace("/tr" + location.pathname + location.hash); } catch {}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Wildfire Spread | Ali Emre Saribiyik", "description": "A map of past wildfires in Türkiye: what a small neural network predicted for the next day, and what really burned. By Ali Emre Saribiyik.", "url": "https://saribiyik.dev/wildfire/", "inLanguage": "en", "author": {"@id": "https://saribiyik.dev/#me"}}, {"@type": "Person", "@id": "https://saribiyik.dev/#me", "name": "Ali Emre Saribiyik", "givenName": "Ali Emre", "familyName": "Saribiyik", "alternateName": ["Ali Emre Sarıbıyık", "Emre Saribiyik", "Emre Sarıbıyık", "Ali Saribiyik", "Ali Sarıbıyık"], "url": "https://saribiyik.dev/", "image": "https://saribiyik.dev/images/ali-emre-saribiyik.jpg", "jobTitle": "Electrical and Electronics Engineering Student", "homeLocation": {"@type": "City", "name": "İzmir"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "Yaşar University", "url": "https://www.yasar.edu.tr"}, "sameAs": ["https://github.com/aemresrbyk", "https://www.linkedin.com/in/aliemresaribiyik", "https://www.youtube.com/@aemresrbyk", "https://www.upwork.com/freelancers/~010b970aef9dc2f29d", "https://www.fiverr.com/emresaribiyik", "https://apps.apple.com/us/developer/ali-emre-saribiyik/id6819167278"]}, {"@type": "WebSite", "@id": "https://saribiyik.dev/#site", "name": "Ali Emre Saribiyik", "url": "https://saribiyik.dev/", "publisher": {"@id": "https://saribiyik.dev/#me"}}]}</script>
 <!-- end -->
 </head>
-<body class="case">
-<div class="wrap"><header class="bar"><a class="me" href="../">Ali Emre Saribiyik</a><nav><a href="../#work" data-tr="Projeler">Projects</a><a href="../cv/" data-tr="Özgeçmiş">CV</a><a href="mailto:aemresrbyk@gmail.com">aemresrbyk@gmail.com</a><a href="https://github.com/aemresrbyk">GitHub</a><a href="https://www.linkedin.com/in/aliemresaribiyik">LinkedIn</a></nav><div class="lang"><a href="../tr/wildfire/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a></div></header>
+<body>
+<div class="page demo"><p class="back"><a href="../">Ali Emre Saribiyik</a></p>
+<header><h1>Wildfire Spread</h1><p>Predicts from satellite data where a wildfire will burn tomorrow. Choose a past fire in Türkiye and compare the prediction with what really burned.</p></header>
 <main>
-<div class="top"><h1>Wildfire Spread</h1>
-<p class="lead" data-tr="Bir orman yangınının yarın nerede yanacağını uydu verisinden tahmin eder ve ABD&#x27;de eğitilen modelin Türkiye&#x27;de çalışıp çalışmadığını sınar. Kısmen çalışıyor.">Predicts from satellite data where a wildfire will burn tomorrow, and tests whether a model trained in the US works in Türkiye. It does in part.</p>
-<dl class="facts"><dt data-tr="Durum">Status</dt><dd data-tr="Çalışma tamamlandı; her akşamki kontrol sürüyor">Finished study; the nightly check is running</dd><dt data-tr="Çalışma">Work</dt><dd data-tr="Bireysel proje, 2026">Individual project, 2026</dd><dt data-tr="Kullandıklarım">Built with</dt><dd>Python, U-Net, Google Earth Engine, Colab, GitHub Actions</dd></dl></div>
-<section><h2 data-tr="Problem">The problem</h2><div class="body">
-<p data-tr="Orman yangınıyla mücadele edenler, ekipleri yerleştirmek ve köyleri uyarmak için yangının yarın nerede olacağını bilmek ister. Uydu verisiyle bunu tahmin eden bir model eğitilebiliyor, ama başladığım açık veri seti yalnızca ABD&#x27;deki yangınları içeriyor.">Crews who fight a wildfire need to know where it will be tomorrow, so they can place people and warn villages. Satellite data can teach a model to predict this, but the public dataset I started from covers only fires in the United States.</p>
-<p data-tr="Türkiye&#x27;nin bitki örtüsü, arazisi ve hava kayıtları farklı. Orada eğitilen bir modelin burada çalışıp çalışmadığını, çalışmıyorsa bunu da gösterebilecek bir testle öğrenmek istedim.">Türkiye has other vegetation, terrain and weather records. I wanted to know whether a model trained there works here, and to test it in a way that could also show that it doesn't.</p>
-</div></section>
-<section class=full><h2 data-tr="Geçmiş yangınların haritası">Map of past fires</h2><div class="body">
-<p data-tr="Türkiye&#x27;den on dört geçmiş yangın: o günkü yangın, tahmin ve gerçekte yanan yer.">Fourteen past fires in Türkiye: the fire on the day, the prediction, and what really burned.</p>
-<div class="map"><iframe id="map" title="Map" loading="lazy"></iframe></div>
-<p class="note"><span data-tr="Araştırma amaçlıdır. Gerçek bir yangında kullanmayın; acil durumda 112&#x27;yi arayın.">Research demo. Do not use it during a real fire; in an emergency in Türkiye, call 112.</span> <a id="open" href="https://kitefoldgames.com/wildfire-spread/" data-tr="Haritayı tam sayfada aç">Open the map on a full page</a></p>
-</div></section>
-<section><h2 data-tr="Nasıl çalışıyor">How it works</h2><div class="body">
-<ol class="flow-steps"><li><div><h3 data-tr="64 × 64 km&#x27;ye bak">Look at 64 × 64 km</h3><p data-tr="Model her kilometrekare için 12 değer alır; bunların arasında bugünkü yangın, rüzgâr, sıcaklık, nem, kuraklık, bitki örtüsü ve yükseklik var.">For every square kilometre the model gets 12 values, among them today's fire, wind, temperature, humidity, drought, vegetation and height.</p></div></li>
-<li><div><h3 data-tr="Yarının haritasını çiz">Draw tomorrow's map</h3><p data-tr="Küçük bir U-Net, yani bir görüntüyü başka bir görüntüye çeviren ağ, her kareye yarın yanma puanı verir.">A small U-Net, a network that turns one image into another, gives each square a score for burning tomorrow.</p></div></li>
-<li><div><h3 data-tr="Üç modelin ortalamasını al">Average three models</h3><p data-tr="Üç kez eğitilen aynı ağ farklı hatalar yapar. Ortalamaları daha kararlıdır.">The same network trained three times makes different mistakes. Their average is steadier.</p></div></li>
-<li><div><h3 data-tr="Gerçekle karşılaştır">Check against reality</h3><p data-tr="GitHub her akşam yeni yangın arar, tahmini kaydeder ve sonra puanlar. Şimdiye kadar yalnızca hayali bir yangınla çalıştı.">Every evening GitHub looks for new fires, saves a prediction and later scores it. So far this has run only on an imaginary fire.</p></div></li></ol>
-<figure><img src="turkiye.png?v=bf69f1b6" width="1320" height="985" loading="lazy" alt="Three large Turkish fires: fire today, scores of the two models, and what really burned" data-alt-tr="Türkiye&#x27;den üç büyük yangın: bugünkü yangın, iki modelin puanı ve gerçekte yanan yer"><figcaption data-tr="Türkiye&#x27;nin en büyük yangınlarından üçü, hepsi 2021 yazından. Model bugünkü yangını dışa doğru büyütüyor, uzak sıçramaları kaçırıyor (ilk sıra). Mavi, su.">Three of the largest Turkish fires, all from summer 2021. The model grows today's fire outwards. It misses long jumps (first row). Blue is water.</figcaption></figure>
-</div></section>
-<section><h2 data-tr="Neden böyle yaptım">Why it is built this way</h2><div class="body">
-<dl class="why"><dt data-tr="“Bugünkü gibi” ile karşılaştır">Compare with “same as today”</dt><dd data-tr="Yarının yangını çoğu zaman bugünkünün yakınındadır. Bir model ancak bu basit tahmini geçerse işe yarar.">Tomorrow's fire is often close to today's. A model is only useful if it beats that simple guess.</dd>
-<dt data-tr="Doğruluk oranı verme">Don't report accuracy</dt><dd data-tr="Karelerin yaklaşık %1&#x27;i yanıyor. Hep “yangın yok” diyen bir model %98,9 doğru ama işe yaramaz olurdu. Yanan karelerin ne kadar iyi bulunduğuna bakan AUC-PR&#x27;ı kullanıyorum.">About 1% of squares burn. A model that always answers “no fire” would be 98.9% accurate and useless. I use AUC-PR, which looks only at how well burning squares are found.</dd>
-<dt data-tr="Yılları bütün olarak ayır">Hold out whole years</dt><dd data-tr="Aynı yangının günleri birbirine benzer. Rastgele bölseydim model, zaten bildiği yangınlarla sınanırdı.">Days of one fire resemble each other. With random splits the model would be tested on fires it already knows.</dd>
-<dt data-tr="2025&#x27;e bir kez bak">Open 2025 once</dt><dd data-tr="Bütün kararlar verilene kadar o yıla dokunmadım; böylece ayarları ona göre yapamadım.">That year stayed closed until every decision was made, so I couldn't tune towards it.</dd></dl>
-</div></section>
-<section><h2 data-tr="Sonuçlar">Results</h2><div class="body">
-<p data-tr="ABD&#x27;den, modelin görmediği 1.689 örnekte son model basit tahmini açıkça geçiyor. Yanan karelerin yarısını buluyor; uyarılarının yaklaşık dörtte biri doğru çıkıyor.">On 1,689 unseen samples from the United States, the final model beats the simple guess clearly. It finds half of the squares that burn; about one in four of its warnings is right.</p>
-<div class="scroll"><table><thead><tr><th scope="col" data-tr="ABD">United States</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">AUC-PR</th></tr></thead><tbody>
-<tr><td data-tr="Bugünkü gibi">Same as today</td><td data-tr="%35,7">35.7%</td><td data-tr="%27,3">27.3%</td><td data-tr="0,309">0.309</td><td data-tr="0,115">0.115</td></tr>
-<tr><td data-tr="Tek U-Net">One U-Net</td><td data-tr="%26,2">26.2%</td><td data-tr="%51,4">51.4%</td><td data-tr="0,348">0.348</td><td data-tr="0,278">0.278</td></tr>
-<tr class=best><td data-tr="Üçünün ortalaması">Average of three</td><td data-tr="%28,4">28.4%</td><td data-tr="%50,6">50.6%</td><td data-tr="0,364">0.364</td><td data-tr="0,288">0.288</td></tr>
-</tbody></table></div>
-<p class="note" data-tr="Precision: uyarıların doğru çıkan payı. Recall: yanan karelerin bulunan payı. Veri setinin makalesi 0,284 AUC-PR bildiriyor; kurulumlar farklı olabilir, bu yüzden kabaca bir karşılaştırma.">Precision: the share of warnings that were right. Recall: the share of burning squares that were found. The paper behind the dataset reports an AUC-PR of 0.284; the setups may differ, so this is a rough comparison.</p>
-<p data-tr="Türkiye&#x27;de 76 yangından 133 örnekle denedim. ABD modeli tehlikeyi basit tahminden yaklaşık iki kat iyi sıralıyor; yani öğrendiklerinin bir kısmı burada da geçerli. Akdeniz yangınlarıyla ek eğitim işe yarıyor gibiydi, ta ki 2025&#x27;e bakana kadar.">In Türkiye I tested 133 samples from 76 fires. The American model ranks danger about twice as well as the simple guess, so part of what it learned carries over. Extra training on Mediterranean fires seemed to help until I opened 2025.</p>
-<div class="scroll"><table><thead><tr><th scope="col" data-tr="Türkiye, AUC-PR">Türkiye, AUC-PR</th><th scope="col">2012–2024</th><th scope="col">2025</th></tr></thead><tbody>
-<tr><td data-tr="Bugünkü gibi">Same as today</td><td data-tr="0,091">0.091</td><td data-tr="0,083">0.083</td></tr>
-<tr><td data-tr="ABD modeli">US model</td><td data-tr="0,201">0.201</td><td data-tr="0,194">0.194</td></tr>
-<tr><td data-tr="ABD modeli + Akdeniz eğitimi">US model + Mediterranean training</td><td data-tr="0,221">0.221</td><td data-tr="0,197">0.197</td></tr>
-</tbody></table></div>
-<p class="note" data-tr="2025&#x27;te ek eğitimin kazancı −0,034 ile +0,032 arasında (%95 aralık), yani kanıtlanmış değil. Puanlar, alanın ne kadarının yandığına bağlıdır; yalnızca aynı sütun içinde karşılaştır.">In 2025 the gain from extra training lies between −0.034 and +0.032 (95% range), so it isn't proven. Scores depend on how much of the area burns; compare them only within a column.</p>
-</div></section>
-<section><h2 data-tr="Standartlar">Standards</h2><div class="body">
-<div class="scroll"><table class=text><thead><tr><th scope="col" data-tr="Standart">Standard</th><th scope="col" data-tr="Neyi kapsıyor">What it covers</th><th scope="col" data-tr="Bu projede">In this project</th></tr></thead><tbody>
-<tr><td data-tr="Model kartı">Model card</td><td data-tr="Bir modelin ne için olduğunu, nasıl sınandığını ve nerede yanıldığını yazmak için yaygın bir biçim (Mitchell ve ark., 2019).">A common format for stating what a model is for, how it was tested and where it fails (Mitchell et al., 2019).</td><td data-tr="Aşağıdaki özet bu biçimde.">Used for the summary below.</td></tr>
-<tr><td data-tr="Tahmin doğrulama">Forecast verification</td><td data-tr="Hava tahmininden gelen, bir WMO çalışma grubunun derlediği yöntem: tahmini, “aynı kalır” gibi basit bir referansla kıyasla.">Practice from weather forecasting, collected by a WMO working group: judge a forecast against a simple reference such as persistence.</td><td data-tr="Her iki tablodaki “bugünkü gibi” satırı bu referanstır.">“Same as today” is that reference in both tables.</td></tr>
-</tbody></table></div>
-<h3 style="margin:18px 0 8px" data-tr="Model kartı">Model card</h3>
-<dl class="why"><dt data-tr="Kullanım amacı">Intended use</dt><dd data-tr="Araştırma ve öğrenme. Yangın sırasında karar vermek için değil.">Research and learning. Not for decisions during a fire.</dd>
-<dt data-tr="Model">Model</dt><dd data-tr="Her biri yaklaşık 476.000 parametreli üç U-Net&#x27;in ortalaması, Aralık 2026.">Average of three U-Nets with about 476,000 parameters each, December 2026.</dd>
-<dt data-tr="Eğitim verisi">Training data</dt><dd data-tr="Next Day Wildfire Spread: ABD yangınlarından 14.979 eğitim örneği, 2012–2020.">Next Day Wildfire Spread: 14,979 training samples from US fires, 2012–2020.</dd>
-<dt data-tr="Test verisi">Test data</dt><dd data-tr="ABD&#x27;den 1.689, Türkiye&#x27;den 133 örnek. 2016&#x27;dan beri olan 65 Türkiye yangınının 58&#x27;i Avrupa yangın kayıtlarında (EFFIS) da var.">1,689 US samples and 133 Turkish ones. Of the 65 Turkish fires since 2016, 58 also appear in the European fire records (EFFIS).</dd>
-<dt data-tr="Gruplar arası fark">Differences between groups</dt><dd data-tr="ABD&#x27;de Türkiye&#x27;dekinden daha iyi çalışır. Türkiye örneklerinin neredeyse yarısı 2021 yazından.">Works better in the US than in Türkiye. Almost half of the Turkish samples come from summer 2021.</dd>
-<dt data-tr="Risk">Risk</dt><dd data-tr="Uyarı verilmeyen bir kare de yanabilir. Gerçek bir yangında haritaya güvenmek can kaybına yol açabilir.">A square without a warning can still burn. Trusting the map in a real fire could cost lives.</dd></dl>
-</div></section>
-<section><h2 data-tr="Sınırlar">Limits</h2><div class="body">
-<p data-tr="Türkiye&#x27;de uyarı verilen dört beş kareden yalnızca biri gerçekten yanıyor. Uydu bir kilometre ayrıntıyla görür; bu yüzden küçük, kısa veya bulut altındaki yangınlar eksik.">In Türkiye only one in four or five warned squares really burns. The satellite sees one kilometre at a time, so small, short or cloud-covered fires are missing.</p>
-<p data-tr="16 yangından 21 örnekle 2025, yerel eğitimin işe yarayıp yaramadığını söylemeye yetmez. Daha fazla yangın sezonu gerekiyor.">With 21 samples from 16 fires, 2025 is too small to settle whether local training helps. More fire seasons are needed.</p>
-</div></section>
-<section><h2 data-tr="Ne öğrendim">What I learned</h2><div class="body">
-<p data-tr="O yılı ayırmasaydım, belki de var olmayan bir iyileşmeyi sonuç diye yazacaktım. İki denemede de işe yarayan tek adım üç modelin ortalamasını almaktı; denediğim diğer fikirler güvenilir bir fark yaratmadı.">Without the closed year I would have reported an improvement that may not exist. The one step that helped in both runs was averaging three models; the other changes I tried made no reliable difference.</p>
-</div></section>
-<section><h2 data-tr="Kaynaklar">Sources</h2><div class="body">
-<ul class="sources"><li><a href="https://arxiv.org/abs/2112.02447" data-tr="Next Day Wildfire Spread (veri ve makale)">Next Day Wildfire Spread (data and paper)</a></li><li><a href="https://arxiv.org/abs/1810.03993">Model Cards for Model Reporting</a></li><li><a href="https://jwgfvr.github.io/forecastverification" data-tr="Tahmin doğrulama, WMO çalışma grubu">Forecast verification, WMO working group</a></li><li><a href="https://forest-fire.emergency.copernicus.eu">EFFIS</a></li><li><a href="https://github.com/aemresrbyk/wildfire-spread/blob/main/docs/architecture.md" data-tr="Ayrıntılı mimari ve gerekçeler">Architecture and reasons in detail</a></li></ul>
-</div></section>
-</main></div>
-<footer><div class="wrap row"><a href="https://github.com/aemresrbyk/wildfire-spread" data-tr="GitHub'da kaynak kod">Source code on GitHub</a><a href="../" data-tr="Diğer projeler">Other projects</a></div></footer>
-<script src="../shared/base.js?v=9add755f"></script>
-<script>
-document.addEventListener("lang", () => { const u = "https://kitefoldgames.com/wildfire-spread/?lang=" + LANG.now; document.getElementById("map").src = u; document.getElementById("open").href = u; document.getElementById("map").title = L("Map of past fires", "Geçmiş yangınların haritası"); });
-</script>
+<iframe class="map" src="map/" title="Map of past fires: prediction and reality"></iframe>
+<p class="note"><a href="map/">Open the map on a full page</a></p>
+<h2>How it works</h2>
+<p>For every square kilometre the model gets 12 values, among them today's fire, wind, temperature, drought and height. Three small U-Nets each draw a map of tomorrow's fire, and their average is the prediction.</p>
+<h2>Where it stands</h2>
+<p>I trained it on fires in the United States and tested it on 76 fires in Türkiye. There it ranks danger about twice as well as assuming that the fire stays where it is, but only one in four or five warned squares really burns.</p>
+<p class="code"><a href="https://github.com/aemresrbyk/wildfire-spread">Code and details on GitHub</a></p></main></div>
 </body>
 </html>

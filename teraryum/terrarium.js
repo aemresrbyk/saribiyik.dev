@@ -141,19 +141,19 @@ if (typeof document !== 'undefined') {
     for (const t of type) n[t]++;
     history.push(n); if (history.length > 731) history.shift();
     const date = new Date(Date.UTC(2001, 0, 1 + day)), year = date.getUTCFullYear() - 2000;
-    const text = date.toLocaleDateString(LANG.now === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
-    $("date").textContent = L(`Year ${year}, ${text}`, `${year}. yıl, ${text}`);
+    const text = date.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+    $("date").textContent = `Year ${year}, ${text}`;
     $("nMoss").textContent = pct(n[MOSS] / N); $("nBug").textContent = num(n[BUG]); $("nHunter").textContent = num(n[HUNTER]);
     if (day % 5 === 0) plot();
   }
   function plot() {
     const first = Math.max(0, day - history.length + 1), end = Math.max(100, day), top = Math.max(500, ...history.map(n => Math.max(n[BUG], n[HUNTER]))) * 1.12;
     const line = k => history.map((n, i) => [first + i, n[k]]), now = history.at(-1), step = 10 ** Math.floor(Math.log10(top / 2)), tick = Math.ceil(top / 3 / step) * step;
-    lineChart($("plot"), { title: L("Animals alive", "Yaşayan hayvanlar"), height: 260, x: [first, first + Math.max(100, end - first)], y: [0, top], yticks: [0, tick, 2 * tick].filter(v => v < top), left: 58,
-      xticks: [first, first + Math.round(Math.max(100, end - first) / 2)], xfmt: v => num(v), yfmt: v => num(v), xlabel: L("day", "gün"),
-      lines: [{ color: "#e0a83a", pts: line(BUG) }, { color: "#f0695c", pts: line(HUNTER) }] });
+    lineChart($("plot"), { title: "Animals alive", height: 260, x: [first, first + Math.max(100, end - first)], y: [0, top], yticks: [0, tick, 2 * tick].filter(v => v < top), left: 58,
+      xticks: [first, first + Math.round(Math.max(100, end - first) / 2)], xfmt: v => num(v), yfmt: v => num(v), xlabel: "day",
+      lines: [{ color: "#b07800", pts: line(BUG) }, { color: "#c8392c", pts: line(HUNTER) }] });
   }
-  document.addEventListener("lang", () => { history.pop(); showInfo(); plot(); });
+  document.addEventListener("DOMContentLoaded", () => { history.pop(); showInfo(); plot(); });
 
   // Dropping animals and moss into the world with the pointer
   let tool = BUG, down = false;

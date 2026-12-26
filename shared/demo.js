@@ -1,10 +1,14 @@
+// Numbers and the line chart used by the project pages
+const num = (v, digits = 0) => v.toLocaleString("en-GB", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const pct = (v, digits = 0) => num(v * 100, digits) + "%";
+
 // A small line chart in SVG, with a crosshair that reads out every line at the pointer.
 function lineChart(el, o) {
   const W = Math.max(300, el.clientWidth), H = o.height || 300, m = { l:o.left || 46, r:o.right || 16, t:16, b:44 };
   const X = v => m.l + (v - o.x[0]) / (o.x[1] - o.x[0]) * (W - m.l - m.r), Y = v => H - m.b - (v - o.y[0]) / (o.y[1] - o.y[0]) * (H - m.t - m.b);
   const path = pts => pts.map(([a, b], i) => (i ? "L" : "M") + X(a).toFixed(1) + " " + Y(Math.max(o.y[0], Math.min(o.y[1], b))).toFixed(1)).join("");
   let s = "";
-  for (const t of o.yticks || []) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${m.l - 8}" y="${Y(t) + 4}" text-anchor="end">${o.yfmt(t)}</text>`;
+  for (const t of o.yticks || []) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${m.l - 8}" y="${Y(t) + 4}" text-anchor="end">${o.yfmt(t)}</text>`;
   for (const t of o.xticks) s += `<text x="${X(t)}" y="${H - m.b + 19}" text-anchor="middle">${o.xfmt(t)}</text>`;
   s += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="var(--soft)"/><text x="${W - m.r}" y="${H - 6}" text-anchor="end">${o.xlabel}</text>`;
   for (const k of o.marks || []) s += `<line x1="${X(k.x)}" x2="${X(k.x)}" y1="${m.t + (k.drop || 0)}" y2="${H - m.b}" stroke="${k.color}" stroke-width="1.5" stroke-dasharray="${k.dash || ""}"/>` +
@@ -24,4 +28,4 @@ function lineChart(el, o) {
   svg.onpointerleave = () => tip.innerHTML = "";
   if (o.click) { svg.style.cursor = "pointer"; svg.onclick = e => o.click(at(e)); }
 }
-const redraw = fn => { document.addEventListener("lang", fn); let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fn, 120); }); };
+const redraw = fn => { document.addEventListener("DOMContentLoaded", fn); let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fn, 120); }); };

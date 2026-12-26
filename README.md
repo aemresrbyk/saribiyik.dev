@@ -1,19 +1,19 @@
-# Portfolio
+# saribiyik.dev
 
-The website of my projects, live at [saribiyik.dev](https://saribiyik.dev). Each folder is one page you can try in the browser.
+My personal site, live at [saribiyik.dev](https://saribiyik.dev): my projects, some of which can be tried in the browser, and my CV.
 
-| Folder | Page |
+| File | What it is |
 |---|---|
 | `index.html` | Home |
 | `cv/` | CV, also as PDF (`python3 build.py --pdf` prints it again) |
-| `bearing-pulse/` | Synthetic bearing signal and the diagnosis rule of [bearing-pulse](https://github.com/aemresrbyk/bearing-pulse) |
+| `bearing-pulse/` | Try the diagnosis rule of [bearing-pulse](https://github.com/aemresrbyk/bearing-pulse) |
+| `wildfire/` | Map of past fires from [wildfire-spread](https://github.com/aemresrbyk/wildfire-spread) |
 | `watt-bench/` | Loss model of [watt-bench](https://github.com/aemresrbyk/watt-bench) |
-| `emotion/` | The trained network of [image-process-cnn](https://github.com/aemresrbyk/image-process-cnn) in plain JavaScript |
-| `teraryum/` | The simulation of [teraryum](https://github.com/aemresrbyk/teraryum) |
-| `wildfire/` | Results and live map of [wildfire-spread](https://github.com/aemresrbyk/wildfire-spread) |
-| `shared/` | Layout, languages and line chart |
+| `teraryum/` | Simulation of [teraryum](https://github.com/aemresrbyk/teraryum) |
+| `selfward/` | Website of the Selfward app |
+| `shared/` | Styles, chart, link preview image |
+| `build.py` | Makes the tags for search engines, `sitemap.xml` and `robots.txt`, and forwards old addresses (Turkish pages, facial expression project) |
 
-Run it locally: `python -m http.server 8000`, then open http://localhost:8000.
+Run it locally: `python3 -m http.server 8000`, then open http://localhost:8000.
 
-Every page is in Turkish and English, each at its own address. The English page is the source; the Turkish text is in the `data-tr` attribute beside it.
-After a change run `python3 build.py`: it writes the Turkish pages in `tr/`, the tags for search engines, `sitemap.xml` and `robots.txt`.
+After a change run `python3 build.py`.
