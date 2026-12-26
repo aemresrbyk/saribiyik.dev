@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wildfire Spread | Ali Emre Saribiyik</title>
-<meta name="description" content="A map of past wildfires in Türkiye: what a small neural network predicted for the next day, and what really burned. By Ali Emre Saribiyik.">
+<meta name="description" content="A map of past wildfires in Turkiye: what a small neural network predicted for the next day, and what really burned. By Ali Emre Saribiyik.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f6148'/%3E%3Cpath d='M8 24l8-17 8 17M11.5 18h9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="../shared/site.css?v=33fc31e6">
+<link rel="stylesheet" href="../shared/site.css?v=6ec1f8c3">
 <style>
 .map { display:block; width:100%; height:min(640px, 82vh); border:1px solid var(--thin); border-radius:10px; }
 @media (max-width:760px) { .map { height:900px; } }
@@ -19,24 +19,24 @@
 <meta property="og:site_name" content="Ali Emre Saribiyik">
 <meta name="author" content="Ali Emre Saribiyik">
 <meta property="og:title" content="Wildfire Spread | Ali Emre Saribiyik">
-<meta property="og:description" content="A map of past wildfires in Türkiye: what a small neural network predicted for the next day, and what really burned. By Ali Emre Saribiyik.">
+<meta property="og:description" content="A map of past wildfires in Turkiye: what a small neural network predicted for the next day, and what really burned. By Ali Emre Saribiyik.">
 <meta property="og:url" content="https://saribiyik.dev/wildfire/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://saribiyik.dev/shared/preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Wildfire Spread | Ali Emre Saribiyik", "description": "A map of past wildfires in Türkiye: what a small neural network predicted for the next day, and what really burned. By Ali Emre Saribiyik.", "url": "https://saribiyik.dev/wildfire/", "inLanguage": "en", "author": {"@id": "https://saribiyik.dev/#me"}}, {"@type": "Person", "@id": "https://saribiyik.dev/#me", "name": "Ali Emre Saribiyik", "givenName": "Ali Emre", "familyName": "Saribiyik", "alternateName": ["Ali Emre Sarıbıyık", "Emre Saribiyik", "Emre Sarıbıyık", "Ali Saribiyik", "Ali Sarıbıyık"], "url": "https://saribiyik.dev/", "image": "https://saribiyik.dev/images/ali-emre-saribiyik.jpg", "jobTitle": "Electrical and Electronics Engineering Student", "homeLocation": {"@type": "City", "name": "İzmir"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "Yaşar University", "url": "https://www.yasar.edu.tr"}, "sameAs": ["https://github.com/aemresrbyk", "https://www.linkedin.com/in/aliemresaribiyik", "https://www.youtube.com/@aemresrbyk", "https://www.upwork.com/freelancers/~010b970aef9dc2f29d", "https://www.fiverr.com/emresaribiyik", "https://apps.apple.com/us/developer/ali-emre-saribiyik/id6819167278"]}, {"@type": "WebSite", "@id": "https://saribiyik.dev/#site", "name": "Ali Emre Saribiyik", "url": "https://saribiyik.dev/", "publisher": {"@id": "https://saribiyik.dev/#me"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Wildfire Spread | Ali Emre Saribiyik", "description": "A map of past wildfires in Turkiye: what a small neural network predicted for the next day, and what really burned. By Ali Emre Saribiyik.", "url": "https://saribiyik.dev/wildfire/", "inLanguage": "en", "author": {"@id": "https://saribiyik.dev/#me"}}, {"@type": "Person", "@id": "https://saribiyik.dev/#me", "name": "Ali Emre Saribiyik", "givenName": "Ali Emre", "familyName": "Saribiyik", "alternateName": ["Ali Emre Sarıbıyık", "Emre Saribiyik", "Emre Sarıbıyık", "Ali Saribiyik", "Ali Sarıbıyık"], "url": "https://saribiyik.dev/", "image": "https://saribiyik.dev/images/ali-emre-saribiyik.jpg", "jobTitle": "Electrical and Electronics Engineering Student", "homeLocation": {"@type": "City", "name": "Izmir"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "Yasar University", "url": "https://www.yasar.edu.tr"}, "sameAs": ["https://github.com/aemresrbyk", "https://www.linkedin.com/in/aliemresaribiyik", "https://www.youtube.com/@aemresrbyk", "https://www.upwork.com/freelancers/~010b970aef9dc2f29d", "https://www.fiverr.com/emresaribiyik", "https://apps.apple.com/us/developer/ali-emre-saribiyik/id6819167278"]}, {"@type": "WebSite", "@id": "https://saribiyik.dev/#site", "name": "Ali Emre Saribiyik", "url": "https://saribiyik.dev/", "publisher": {"@id": "https://saribiyik.dev/#me"}}]}</script>
 <!-- end -->
 </head>
 <body>
 <div class="page demo"><p class="back"><a href="../">Ali Emre Saribiyik</a></p>
-<header><h1>Wildfire Spread</h1><p>Predicts from satellite data where a wildfire will burn tomorrow. Choose a past fire in Türkiye and compare the prediction with what really burned.</p></header>
+<header><h1>Wildfire Spread</h1><p>Predicts from satellite data where a wildfire will burn tomorrow. Choose a past fire in Turkiye and compare the prediction with what really burned.</p></header>
 <main>
 <iframe class="map" src="map/" title="Map of past fires: prediction and reality"></iframe>
 <p class="note"><a href="map/">Open the map on a full page</a></p>
 <h2>How it works</h2>
 <p>For every square kilometre the model gets 12 values, among them today's fire, wind, temperature, drought and height. Three small U-Nets each draw a map of tomorrow's fire, and their average is the prediction.</p>
 <h2>Where it stands</h2>
-<p>I trained it on fires in the United States and tested it on 76 fires in Türkiye. There it ranks danger about twice as well as assuming that the fire stays where it is, but only one in four or five warned squares really burns.</p>
+<p>I trained it on fires in the United States and tested it on 76 fires in Turkiye. There it ranks danger about twice as well as assuming that the fire stays where it is, but only one in four or five warned squares really burns.</p>
 <p class="code"><a href="https://github.com/aemresrbyk/wildfire-spread">Code and details on GitHub</a></p></main></div>
 </body>
 </html>
