@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Güç test masası</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Drone ve küp uyduların pilini taklit edip güç arızalarını uçuştan önce bulan test kutusu fikri: çalışan demo ve rapor.">
+<meta property="og:title" content="Güç test masası">
+<meta property="og:description" content="Pilin yerine bağlanır, arızayı uçuştan önce masada bulur. Demo ve rapor.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saribiyik.dev/guc-test/">
+<meta property="og:image" content="https://saribiyik.dev/guc-test/img/onizleme.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#141414;font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+.in{max-width:1360px;margin:auto;padding-inline:max(3vw,16px)}
+header{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 48px;align-items:end;padding-block:28px 22px}
+h1{font-size:clamp(25px,2.7vw,36px);line-height:1.16;font-weight:500;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:21px;font-weight:500;margin:0;line-height:1.25}
+p{margin:0;max-width:62ch}
+#photo{position:relative;background:#8b8a87;overflow:hidden;aspect-ratio:20/9}
+#photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#photo img[hidden]{display:none}
+#lcd{position:absolute;left:0;top:0;transform-origin:0 0;mix-blend-mode:screen}
+.bar{display:flex;flex-wrap:wrap;gap:14px 36px;align-items:end;padding-block:18px;border-bottom:1px solid #141414}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-size:14px;color:#555;margin-bottom:5px}
+.opts{display:flex;flex-wrap:wrap}
+button{font:inherit;color:#141414;background:#fff;border:1px solid #8a8a8a;border-radius:0;min-height:44px;padding:8px 15px;margin:0 -1px -1px 0;cursor:pointer}
+button:hover{background:#efefed}button[aria-pressed=true]{background:#141414;color:#fff;border-color:#141414;position:relative}
+#go{margin:0 0 0 auto;background:#b3180f;border-color:#b3180f;color:#fff;padding-inline:26px;font-weight:500}#go:hover{background:#930f08}
+:focus-visible{outline:3px solid #1b62d6;outline-offset:2px;z-index:1}
+.res{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 44px;padding-block:30px 48px;align-items:start}
+#scope{display:block;width:100%;height:400px;background:#050606}
+.rec{border:1px solid #141414;padding:18px 20px 20px}
+.rec h2{padding-bottom:12px;border-bottom:1px solid #141414}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 0;border-bottom:1px solid #cfcfcf;vertical-align:top}td+td{text-align:right;font-variant-numeric:tabular-nums}
+#res{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:16px 0 6px}#res b{font-weight:500;font-size:20px}
+#stamp{border:2px solid;padding:3px 10px;font-weight:700;font-size:16px;white-space:nowrap}
+#rapor{padding-bottom:40px}.rh{border-top:1px solid #141414;padding-block:34px 16px;display:flex;flex-wrap:wrap;gap:6px 30px;align-items:baseline;justify-content:space-between}
+.rh h2{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.015em}.rh p{font-size:14px;color:#555}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;padding-bottom:6px}nav a{flex:none;min-height:44px;display:flex;align-items:center}
+a{color:#0d4fb3;text-underline-offset:3px}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:14px 44px;border-top:1px solid #141414;padding-block:28px 36px;scroll-margin-top:10px}
+h3{font-size:21px;font-weight:500;line-height:1.25;margin:0}article>div>*+*{margin-top:16px}
+.lead{font-size:20px;line-height:1.42}ol{margin:0;padding-left:1.3em;max-width:64ch}li+li{margin-top:8px}b{font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 30px}.figs b{font-size:27px;font-weight:500;letter-spacing:-.015em}.figs p{font-size:15px;margin-top:4px}
+dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 24px;padding-block:11px;border-bottom:1px solid #cfcfcf}dt{font-weight:600}dd{margin:0}
+.cmp th{text-align:left;font-weight:600;padding:0 18px 8px 0;border-bottom:1px solid #141414}.cmp td,.cmp td+td{text-align:left;padding:11px 18px 11px 0}.cmp .sum td{font-weight:600;border-bottom-color:#141414}
+@media(max-width:560px){dl div{grid-template-columns:minmax(0,1fr)}.cmp{font-size:14px}.vs thead{display:none}.vs tr{display:block;padding-block:12px;border-bottom:1px solid #cfcfcf}.vs td,.vs td+td{display:block;border:0;padding:2px 0;font-size:15px}.vs td:first-child{font-weight:600}.vs td:nth-child(2)::before{content:'Güçlü yanı: ';color:#555}.vs td:nth-child(3)::before{content:'Bizim farkımız: ';color:#555}}
+@media(max-width:820px){header,.res,article,.figs{grid-template-columns:minmax(0,1fr)}#go{margin-left:0;width:100%}#scope{height:320px}}
+</style></head><body>
+<header class="in"><h1>Pilin yerine bağlanır, arızayı uçuştan önce masada bulur.</h1>
+<p>Test kutusu, uydunun veya drone’un pilini ve güneş panelini taklit eder. Bir arıza seçip testi başlat; cihazın dayanıp dayanmadığını kayıttan oku. <a href="#rapor">Neden ve nasıl sorularının cevabı raporda.</a></p></header>
+<div id="photo"><img id="p-sat" src="img/uydu.jpg" alt="Gri test kutusu, kırmızı ve siyah kablolarla alüminyum gövdeli bir küp uyduya bağlı"><img id="p-drone" src="img/drone.jpg" alt="Gri test kutusu, güç kablosuyla dört pervaneli bir drone’a bağlı" hidden><canvas id="lcd" width="620" height="350" aria-hidden="true"></canvas></div>
+<div class="in">
+<div class="bar"><fieldset><legend>Bağlı cihaz</legend><div class="opts" id="dev"></div></fieldset><fieldset><legend>Taklit edilen arıza</legend><div class="opts" id="flt"></div></fieldset><button id="go">Testi başlat</button></div>
+<div class="res"><canvas id="scope" role="img" aria-label="Batarya gerilimi ve akımının zamana göre grafiği"></canvas>
+<div class="rec" aria-live="polite"><h2>Test kaydı</h2><div id="res"><b id="verdict"></b><span id="stamp"></span></div><p id="why"></p><table style="margin-top:12px"><tbody id="nums"></tbody></table></div></div>
+<section id="rapor"><div class="rh"><h2>Rapor: neden, nasıl, kime?</h2><p>28 Aralık 2026. Fiyatlar kaynakların o günkü liste fiyatlarıdır.</p></div>
+<nav aria-label="Rapor soruları"><a href="#nedir">Bu sistem ne?</a><a href="#neden">Neden gerekli?</a><a href="#nasil">Nasıl çalışır?</a><a href="#kim">Kim kullanır?</a><a href="#fark">Rakiplerden farkımız ne?</a><a href="#para">Nasıl para kazanır?</a><a href="#simdi">Neden şimdi, neden biz?</a><a href="#risk">Ne ters gidebilir?</a><a href="#sonra">Sırada ne var?</a></nav>
+<article id="nedir"><h3>Bu sistem ne?</h3><div><p class="lead">Drone’un veya küçük uydunun pilini söküp yerine bağladığın bir test kutusu. Pil ve güneş paneli gibi davranır, isteyince arızalı pil gibi davranır ve cihazın buna dayanıp dayanmadığını yazar.</p>
+<p>Şu an elimizde yalnızca yukarıdaki demo var. Görseller 3B modeldir, kutu henüz üretilmedi, sayılar basit bir modelden gelir.</p></div></article>
+<article id="neden"><h3>Neden gerekli?</h3><div><p class="lead">Çünkü güç arızası çoğu zaman uçarken ortaya çıkar. O anda drone düşer, uyduyu ise kimse tamir edemez.</p>
+<div class="figs"><div><b>%30’a yakın</b><p>Yörüngeye ulaşan üniversite küp uydularından hiç sinyal vermeyenler. <a href="https://thespacereview.com/article/3047/1">The Space Review</a></p></div>
+<div><b>Yaklaşık yarısı</b><p>En az 30 gün çalışıp bozulan küp uydularda güç sisteminden kaynaklanan arızalar. <a href="https://thespacereview.com/article/3047/1">Aynı kaynak</a></p></div>
+<div><b>%63’ten fazla</b><p>Ağır hasarlı drone kazalarında güç, itki ve uçuş kontrol arızalarının toplam payı. <a href="https://dr.ntu.edu.sg/server/api/core/bitstreams/17ad8bab-7f76-46ea-b3c7-b3cd2c462658/content">NTU</a></p></div></div>
+<p>Uydu verileri 2015 ve öncesine ait ve başka çalışmalar farklı oranlar veriyor. Drone oranı yalnızca pili göstermiyor. Yine de örnekler somut: İngiltere’de incelenen bazı kazalarda <a href="https://www.gov.uk/government/publications/aaib-record-only-uas-investigations-reviewed-december-2020-january-2021/aaib-record-only-uas-investigations-reviewed-december-2020-january-2021">pilin uçuşta gevşeyip gücü kestiği</a> düşünülüyor.</p></div></article>
+<article id="nasil"><h3>Nasıl çalışır?</h3><div><ol><li><b>Bağla.</b> Cihazın pilini çıkar, kutunun kablosunu tak.</li><li><b>Görevi seç.</b> Kalkış, seyir ve iniş ya da güneşli ve gölgeli bir yörünge.</li><li><b>Arızayı ver.</b> Yaşlı pil, gevşek kablo, eksik üreten panel.</li><li><b>Raporu al.</b> Kutu akımı ve gerilimi ölçer, sorunun olası nedenini yazar.</li></ol>
+<p>Gerçek pille yaşlı pil denemek için pilin yaşlanmasını beklemek gerekir, sonuç da her seferinde değişir. Kutu aynı arızayı istendiği kadar, aynı biçimde tekrarlar.</p></div></article>
+<article id="kim"><h3>Kim kullanır?</h3><div><dl><div><dt>Drone üreticileri</dt><dd>Yeni modeli uçurmadan önce ve üretimden çıkan cihazı teslim etmeden önce.</dd></div><div><dt>Küp uydu ekipleri</dt><dd>Fırlatmadan önce güç kartını yörünge koşullarında denemek için.</dd></div><div><dt>Üniversiteler ve yarışma takımları</dt><dd>Pahalı laboratuvar cihazı almadan test yapmak için.</dd></div></dl>
+<p>Uydu müşterisi az olduğu için önce drone üreticileriyle görüşeceğiz. İlk kutu düşük güçlü olacağından küçük drone’lara ve küp uydulara uyacak. Bu sıralama henüz müşteri görüşmesiyle doğrulanmadı.</p></div></article>
+<article id="fark"><h3>Rakiplerden farkımız ne?</h3><div><p class="lead">Parçaların her biri piyasada var. Biz pil taklidini, görev senaryosunu, arızayı ve teşhisi küçük ekiplerin alabileceği tek kutuda birleştirmek istiyoruz.</p>
+<table class="cmp vs"><thead><tr><th>Bugünkü seçenek</th><th>Güçlü yanı</th><th>Bizim farkımız</th></tr></thead><tbody>
+<tr><td>Pil simülatörü: <a href="https://www.tek.com/en/products/keithley/dc-power-supplies/2281s-series">Keithley 2281S</a>, yaklaşık 5.000 $; <a href="https://www.keysight.com/ie/en/product/E36731A/battery-emulator-and-profiler.html">Keysight E36731A</a>, yaklaşık 4.850 €</td><td>Hassas ve güvenilir marka</td><td>Hazır uçuş ve yörünge senaryosu, sade teşhis raporu</td></tr>
+<tr><td>Panel simülatörü: <a href="https://www.testequity.com/product/20000433-E4360A">Keysight E4360</a>, modülüyle yaklaşık 19.000 $</td><td>Uydu testinde kullanılıyor</td><td>Pil ve panel aynı kutuda, çok daha düşük güç ve fiyat</td></tr>
+<tr><td>Özel düzenek: <a href="https://www.dmcinfo.com/?p=15226">DMC’nin drone test standı</a></td><td>Arıza da veriyor, fikrimize en yakın iş</td><td>Tek müşteriye özel proje değil, hazır ürün</td></tr>
+<tr><td>Uydu test seti: <a href="https://www.tmctechnologies.com/flexsat">FlexSat</a></td><td>Uydunun tamamını kapsıyor</td><td>Yalnızca güce odaklı; ekibin kendi kartına bağlanıyor</td></tr>
+<tr><td>Test yazılımı: <a href="https://runtimewire.com/article/nominal-raises-240m-3b-valuation-hardware-testing">Nominal</a>, <a href="https://www.ycombinator.com/companies/bootloop">BootLoop</a>, <a href="https://www.ycombinator.com/companies/hilstart">Hilstart</a></td><td>Büyük yatırım, hızlı ekipler</td><td>Gücü üreten donanım bizde; onlarla birlikte de çalışabilir</td></tr>
+<tr><td>Ekibin kendi yaptığı düzenek</td><td>Ucuz, tam ihtiyaca göre</td><td>Kurmak ve bakmak için zaman harcatmaz</td></tr></tbody></table>
+<p>Bu fark bir patent değil, kopyalanabilir. Kalıcı üstünlük, zamanla biriken arıza kayıtları ve hazır test senaryolarıyla oluşur.</p></div></article>
+<article id="para"><h3>Nasıl para kazanır?</h3><div><p class="lead">Önce test hizmeti, sonra kutu satışı, ardından yazılım aboneliği.</p>
+<table class="cmp"><thead><tr><th>Gelir</th><th>Hedef fiyat</th><th>10 müşterili örnek yıl</th></tr></thead><tbody>
+<tr><td>Test hizmeti: cihazı biz test eder, raporu veririz</td><td>500 $ / test</td><td>10 test, 5.000 $</td></tr>
+<tr><td>Kutu satışı</td><td>3.000 $ / kutu</td><td>10 kutu, 30.000 $</td></tr>
+<tr><td>Yeni senaryolar, kayıt ve rapor aboneliği</td><td>100 $ / ay</td><td>10 abone, 12.000 $</td></tr>
+<tr class="sum"><td>Toplam gelir</td><td></td><td>47.000 $</td></tr>
+<tr><td>Kutuların parça ve üretim gideri</td><td>1.000 $ / kutu</td><td>−10.000 $</td></tr>
+<tr class="sum"><td>Maaş, vergi ve sertifikadan önce kalan</td><td></td><td>37.000 $</td></tr></tbody></table>
+<p>Fiyatlar, maliyet ve müşteri sayısı bizim varsayımımız; hiçbir müşteriye sorulmadı. Örnek yıl, 10 müşterinin iki kişilik bir ekibi rahat geçindirmeye yetmeyeceğini de gösteriyor. Büyümek için üretim hattında her cihazı test eden müşterilere ihtiyaç var.</p></div></article>
+<article id="simdi"><h3>Neden şimdi, neden biz?</h3><div><p>Yatırımcılar donanım testine para koyuyor: Nominal Kasım 2026’da <a href="https://runtimewire.com/article/nominal-raises-240m-3b-valuation-hardware-testing">3 milyar $ değerlemeyle 240 milyon $</a> topladı. Bu şirketler büyük üreticilere yazılım satıyor; biz küçük ekiplerin güç testinden başlıyoruz.</p>
+<p>İki kişiyiz, elektronik ve yazılımı birlikte yapabiliyoruz. Güç ölçümü ve titreşimden arıza bulma üzerine projelerimiz var. Eksiğimiz satış deneyimi ve ilk müşteri.</p></div></article>
+<article id="risk"><h3>Ne ters gidebilir?</h3><div><dl><div><dt>Kimse para vermez</dt><dd>Parça almadan önce 10 ekiple görüşeceğiz. En az 3’ü ücretli deneme istemezse fikri değiştireceğiz.</dd></div><div><dt>Kutu pili iyi taklit edemez</dt><dd>Aynı testi gerçek pille ve kutuyla yapıp sonuçları karşılaştıracağız.</dd></div><div><dt>Yüksek akım tehlikeli olur</dt><dd>Küçük drone ve küp uydulara yeten düşük güçlü bir sürümle başlayacağız. Büyük drone’ların onlarca amperlik akımı sonraki sürüme kalacak.</dd></div><div><dt>Büyük bir firma aynısını yapar</dt><dd>Dar bir alanda hızlı ilerleyip müşterinin arıza senaryolarını öğreneceğiz.</dd></div></dl></div></article>
+<article id="sonra"><h3>Sırada ne var?</h3><div><ol><li><b>10 görüşme.</b> Drone ve küp uydu ekiplerine son güç arızalarını ve test için ne harcadıklarını sormak.</li><li><b>İlk kutu.</b> Düşük güçlü, tek pil çıkışlı bir prototip.</li><li><b>Karşılaştırma.</b> Gerçek pil ile kutunun sonuçlarını yan yana koymak.</li><li><b>Ücretli deneme.</b> İlk müşterinin cihazını test edip rapor vermek.</li><li><b>Başvuru.</b> TÜBİTAK BiGG. 2026’nın ilk çağrısında <a href="https://kariyer.tusas.com/storage/1812-2026-1-cagri-duyurusu-260225.pdf">%3 pay karşılığı 1.350.000 TL</a> veriliyordu; 2027 koşulları açıklanınca kontrol edilecek.</li></ol></div></article>
+</section>
+</div>
+<script>
+{
+const DEV={
+ sat:{name:'Küp uydu',title:'Batarya gerilimi, iki yörünge',N:380,dt:.5,cut:6.5,lo:5.8,hi:8.8,cap:20,s0:.7,R:.08,v:s=>6.4+2*s,
+  load:m=>3.2+(m%95>70&&m%95<80?5:0),pan:m=>m%95<60?7:0,
+  f:{ok:'Arıza yok',pan:'Panelin yarısı ölü',bat:'Yaşlı pil',heat:'Isıtıcı açık kaldı'}},
+ drone:{name:'Drone',title:'Batarya gerilimi, 20 dakikalık uçuş',N:400,dt:.05,cut:19.8,lo:15,hi:26,cap:222,s0:1,R:.03,v:s=>6*(3.5+.65*s),
+  load:m=>m<1?900:m>19?600:420+(m%4<.4?130:0),pan:()=>0,
+  f:{ok:'Arıza yok',bat:'Yaşlı pil',cab:'Gevşek kablo',drag:'Zorlanan motor'}}};
+let d='sat',f='bat',run,k=0,raf=0;
+const $=i=>document.getElementById(i),tr=(x,n=1)=>x.toFixed(n).replace('.',',');
+function sim(d,f){
+ const D=DEV[d],out=[];let s=D.s0,off=0,seed=7;
+ const rnd=()=>(seed=seed*16807%2147483647)/2147483647-.5;
+ for(let i=0;i<D.N;i++){
+  const m=i*D.dt;let R=D.R,P=D.load(m),S=D.pan(m);
+  if(f==='pan')S*=.5;
+  if(f==='heat')P+=3;
+  if(f==='drag')P*=1.35;
+  if(f==='bat')R*=d==='sat'?22:4;
+  if(f==='cab'&&i%67>63)R+=.18;
+  if(off>0){off--;P=d==='sat'?.5:P}
+  const e=D.v(s);let I=(P-S)/e;I=(P-S)/(e-I*R);
+  if(d==='sat')I=Math.max(I,(e-8.4)/R); // şarj devresi 8,4 V'ta sınırlar
+  const V=e-I*R;
+  s=Math.min(1,Math.max(0,s-e*I*D.dt/60/D.cap));
+  const low=V<D.cut;if(low&&d==='sat')off=6;
+  out.push({m,V:V+rnd()*.02,I:I+rnd()*.02,S:S*(1+rnd()*.03),P:P*(1+rnd()*.02),s,low});
+ }
+ return out}
+function diagnose(d,r){
+ const D=DEV[d],a=(x,g)=>{const y=x.map(g);return y.reduce((p,c)=>p+c,0)/(y.length||1)};
+ const th=d==='sat'?.3:3,Rs=[];
+ for(let i=1;i<r.length;i++){const q=r[i].I-r[i-1].I;if(Math.abs(q)>th)Rs.push(Math.abs((r[i].V-r[i-1].V)/q))}
+ Rs.sort((x,y)=>x-y);const R=Rs[Rs.length>>1]||0;
+ let jumps=0;for(let i=1;i<r.length;i++)if(r[i-1].V-r[i].V>3&&Math.abs(r[i].P/r[i-1].P-1)<.1)jumps++;
+ const sun=r.filter(x=>D.pan(x.m)>0),pan=sun.length?a(sun,x=>x.S)/a(sun,x=>D.pan(x.m)):1;
+ const nr=r.filter(x=>x.P>D.load(x.m)*.6),ld=a(nr,x=>x.P)/a(nr,x=>D.load(x.m));
+ const low=r.filter((x,i)=>x.low&&!(r[i-1]||{}).low).length,end=r[r.length-1].s;
+ let v='Uçuşa hazır',w='Gerilim sınırın üstünde kaldı, tüketim ve pil beklenen aralıkta.';
+ if(jumps>2){v='Bağlantı gevşek';w='Yük değişmeden gerilim aniden düşüp geri geliyor. Pil böyle davranmaz: fişi ve lehimi kontrol et.'}
+ else if(R>D.R*2.5){v='Pil yaşlanmış';w='Yük artınca gerilim fazla çöküyor. Pilin iç direnci olması gerekenin yaklaşık '+tr(R/D.R,0)+' katı.'}
+ else if(pan<.8){v='Panel eksik üretiyor';w='Güneşteyken beklenen gücün yalnızca %'+tr(pan*100,0)+' kadarı geliyor. Panel dizisini ve bağlantısını kontrol et.'}
+ else if(ld>1.2){v='Bir şey fazla güç çekiyor';w='Ortalama tüketim beklenenden %'+tr((ld-1)*100,0)+' fazla. '+(d==='sat'?'Fark sürekli aynı; açık kalmış bir ısıtıcıya uyuyor.':'Fark yükle birlikte artıyor; motor, yatak veya pervaneye uyuyor.')}
+ const n=[['En düşük gerilim',tr(Math.min(...r.map(x=>x.V)))+' V'],['Güvenli alt sınır',tr(D.cut)+' V'],['Sınırın altına düşme',low+' kez'],['Kalan enerji','%'+tr(end*100,0)]];
+ if(d==='sat'&&!low&&end<D.s0-.02){const o=(end-.1)/((D.s0-end)/2);n.push(['Tahmin','yaklaşık '+Math.max(1,Math.floor(o))+' yörünge sonra biter'])}
+ return{v,w,n}}
+
+// Ekranın fotoğraftaki dört köşesi (kaynak/sahne.py yazdırır)
+const Q=[[.04562,.38646],[.24141,.39171],[.24692,.62943],[.05525,.62259]];
+function fit(){
+ const b=$('photo').getBoundingClientRect(),[A,B,C,E]=Q.map(p=>[p[0]*b.width,p[1]*b.height]),w=620,h=350;
+ const dx1=B[0]-C[0],dx2=E[0]-C[0],sx=A[0]-B[0]+C[0]-E[0],dy1=B[1]-C[1],dy2=E[1]-C[1],sy=A[1]-B[1]+C[1]-E[1],q=dx1*dy2-dx2*dy1;
+ const g=(sx*dy2-dx2*sy)/q,k2=(dx1*sy-sx*dy1)/q;
+ const m=[(B[0]-A[0]+g*B[0])/w,(B[1]-A[1]+g*B[1])/w,0,g/w,(E[0]-A[0]+k2*E[0])/h,(E[1]-A[1]+k2*E[1])/h,0,k2/h,0,0,1,0,A[0],A[1],0,1];
+ $('lcd').style.transform='matrix3d('+m.join(',')+')'}
+const F='"Helvetica Neue",Helvetica,Arial,sans-serif',Y1='#ffe04a',C2='#45d6ff';
+const status=x=>x.low?'GERİLİM DÜŞÜK':d==='drone'?'UÇUŞ':x.S>.5?'GÜNEŞTE':'GÖLGEDE';
+function trace(c,x0,y0,w,h,key,lo,hi,col,lw){
+ c.beginPath();c.strokeStyle=col;c.lineWidth=lw;c.lineJoin='round';
+ for(let i=0;i<=k;i++){const X=x0+w*i/(run.length-1),Y=y0+h*(1-(Math.min(hi,Math.max(lo,run[i][key]))-lo)/(hi-lo));i?c.lineTo(X,Y):c.moveTo(X,Y)}
+ c.stroke()}
+function lcd(){
+ const c=$('lcd').getContext('2d'),x=run[k],D=DEV[d];c.clearRect(0,0,620,350);c.textBaseline='alphabetic';
+ c.fillStyle='#c9d2d6';c.font='500 25px '+F;c.fillText('BATARYA',28,46);c.textAlign='right';c.fillStyle=x.low?'#ff5b4d':'#c9d2d6';c.fillText(status(x),592,46);c.textAlign='left';
+ c.fillStyle=Y1;c.font='500 78px '+F;c.fillText(tr(x.V,2),24,132);c.font='500 34px '+F;c.fillText('V',d==='sat'?186:230,132);
+ c.fillStyle=C2;c.font='500 78px '+F;c.textAlign='right';c.fillText(tr(x.I,2),555,132);c.font='500 34px '+F;c.fillText('A',592,132);c.textAlign='left';
+ c.strokeStyle='#3a4145';c.lineWidth=1;for(let i=0;i<=8;i++){c.beginPath();c.moveTo(28+i*70.5,165);c.lineTo(28+i*70.5,325);c.stroke()}for(let i=0;i<=4;i++){c.beginPath();c.moveTo(28,165+i*40);c.lineTo(592,165+i*40);c.stroke()}
+ trace(c,28,165,564,160,'V',D.lo,D.hi,Y1,3)}
+function scope(){
+ const el=$('scope'),W=el.clientWidth,H=el.clientHeight,r=devicePixelRatio||1;if(!W)return;
+ if(el.width!==Math.round(W*r)||el.height!==Math.round(H*r)){el.width=Math.round(W*r);el.height=Math.round(H*r)}
+ const c=el.getContext('2d'),D=DEV[d],x=run[k],T=D.N*D.dt,x0=46,y0=44,w=W-x0-14,h=H-y0-34,[il,ih]=d==='sat'?[-1.5,3]:[-30,60];
+ c.setTransform(r,0,0,r,0,0);c.fillStyle='#050606';c.fillRect(0,0,W,H);
+ if(d==='sat'){c.fillStyle='#15191b';for(const q of[60,155]){c.fillRect(x0+w*q/T,y0,w*35/T,h)}}
+ c.lineWidth=1;for(let i=0;i<=10;i++){c.strokeStyle=i===5?'#5a6164':'#2a2f31';const X=Math.round(x0+w*i/10)+.5;c.beginPath();c.moveTo(X,y0);c.lineTo(X,y0+h);c.stroke()}
+ for(let i=0;i<=8;i++){c.strokeStyle=i===4?'#5a6164':'#2a2f31';const Y=Math.round(y0+h*i/8)+.5;c.beginPath();c.moveTo(x0,Y);c.lineTo(x0+w,Y);c.stroke()}
+ c.font='13px '+F;c.fillStyle='#b9c0c3';if(d==='sat')for(const q of[60,155])c.fillText('Gölge',x0+w*q/T+6,y0+17);
+ for(let i=0;i<=4;i++){const X=x0+w*i/4;c.textAlign=i===4?'right':i?'center':'left';c.fillText(tr(T*i/4,0)+' dk',X,H-12)}
+ c.textAlign='right';c.fillStyle=Y1;for(let i=0;i<=4;i++)c.fillText(tr(D.hi-(D.hi-D.lo)*i/4),x0-7,y0+h*i/4+4);
+ const cy=y0+h*(1-(D.cut-D.lo)/(D.hi-D.lo));c.setLineDash([7,5]);c.strokeStyle='#ff5b4d';c.beginPath();c.moveTo(x0,cy);c.lineTo(x0+w,cy);c.stroke();c.setLineDash([]);
+ trace(c,x0,y0,w,h,'I',il,ih,C2,1.3);trace(c,x0,y0,w,h,'V',D.lo,D.hi,Y1,2);
+ c.textAlign='left';c.fillStyle='#ff8074';c.fillText('Güvenli alt sınır '+tr(D.cut)+' V',x0+6,cy+18);
+ c.textAlign='left';c.font='500 16px '+F;c.fillStyle=Y1;c.fillText('Gerilim '+tr(x.V,2)+' V',x0,28);c.fillStyle=C2;c.fillText('Akım '+tr(x.I,2)+' A',x0+140,28);
+ if(W>480){c.textAlign='right';c.fillStyle='#d5dadc';c.fillText(tr(x.m,0)+'. dakika',x0+w,28)}c.textAlign='left'}
+let shown='';
+function report(done){
+ const key=done?d+f:'run';if(shown===key)return;shown=key;
+ const q=done?diagnose(d,run):{v:'Test sürüyor',w:'Ölçüm alınıyor.',n:[]},ok=q.v==='Uçuşa hazır',s=$('stamp');
+ $('verdict').textContent=q.v;$('why').textContent=q.w;s.hidden=!done;s.textContent=ok?'GEÇTİ':'KALDI';s.style.color=ok?'#17652f':'#b3180f';
+ $('nums').innerHTML=q.n.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}
+function paint(){lcd();scope();report(k>=run.length-1)}
+function menu(){
+ $('dev').innerHTML=Object.keys(DEV).map(x=>`<button data-d="${x}" aria-pressed="${x===d}">${DEV[x].name}</button>`).join('');
+ $('flt').innerHTML=Object.entries(DEV[d].f).map(([x,n])=>`<button data-f="${x}" aria-pressed="${x===f}">${n}</button>`).join('');
+ $('p-sat').hidden=d!=='sat';$('p-drone').hidden=d!=='drone'}
+function finish(){cancelAnimationFrame(raf);run=sim(d,f);k=run.length-1;menu();paint()}
+function play(){
+ cancelAnimationFrame(raf);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return finish();
+ run=sim(d,f);k=0;let t0;
+ const step=t=>{t0??=t;k=Math.min(run.length-1,Math.floor((t-t0)/9000*run.length));if(k<run.length-1)raf=requestAnimationFrame(step);paint()};
+ raf=requestAnimationFrame(step)}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='go')return play();
+ if(t.dataset.d){d=t.dataset.d;if(!DEV[d].f[f])f='bat';finish();$('dev').querySelector(`[data-d=${d}]`).focus()}
+ if(t.dataset.f){f=t.dataset.f;finish();$('flt').querySelector(`[data-f=${f}]`).focus()}});
+finish();fit();
+const ro=new ResizeObserver(()=>{fit();scope()});ro.observe($('photo'));ro.observe($('scope'));
+}
+</script></body></html>
