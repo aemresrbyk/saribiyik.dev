@@ -79,6 +79,7 @@ for page in PAGES:
 # Old addresses: the Turkish site, and the page of the facial expression project
 forward = {"tr/" + page: SITE + page for page in PAGES}
 forward |= dict.fromkeys(["emotion", "tr/emotion"], "https://github.com/aemresrbyk/image-process-cnn")
+forward["cv/Ali-Emre-Saribiyik-CV.pdf"] = SITE + "cv/Ali_Emre_Saribiyik_CV.pdf"  # the old file name, now a folder that forwards
 for old, url in forward.items():
     target = ROOT / old / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -94,5 +95,5 @@ if "--pdf" in sys.argv:
     for folder in (ROOT / "cv",):
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
             subprocess.run([chrome, "--headless=new", f"--user-data-dir={profile}", "--no-pdf-header-footer", "--virtual-time-budget=8000",
-                            f"--print-to-pdf={folder / 'Ali-Emre-Saribiyik-CV.pdf'}", (folder / "index.html").as_uri()],
+                            f"--print-to-pdf={folder / 'Ali_Emre_Saribiyik_CV.pdf'}", (folder / "index.html").as_uri()],
                            check=True, timeout=60, stderr=subprocess.DEVNULL)
