@@ -92,8 +92,14 @@ urls = "".join(f"<url><loc>{SITE}{page}</loc></url>\n" for page in PAGES + OTHER
 
 if "--pdf" in sys.argv:
     chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-    for folder in (ROOT / "cv",):
+    name = "Ali_Emre_Saribiyik_CV"
+    source = ROOT / "cv" / "index.html"
+    print_copy = ROOT / "cv" / "print.html"  # same page, titled like the file: PDF viewers show this title
+    print_copy.write_text(re.sub(r"<title>.*?</title>", f"<title>{name}</title>", source.read_text(), count=1))
+    try:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
             subprocess.run([chrome, "--headless=new", f"--user-data-dir={profile}", "--no-pdf-header-footer", "--virtual-time-budget=8000",
-                            f"--print-to-pdf={folder / 'Ali_Emre_Saribiyik_CV.pdf'}", (folder / "index.html").as_uri()],
+                            f"--print-to-pdf={ROOT / 'cv' / (name + '.pdf')}", print_copy.as_uri()],
                            check=True, timeout=60, stderr=subprocess.DEVNULL)
+    finally:
+        print_copy.unlink()
