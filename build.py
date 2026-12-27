@@ -14,7 +14,7 @@ from pathlib import Path
 
 SITE = "https://saribiyik.dev/"
 ROOT = Path(__file__).parent
-PAGES = ["", "cv/", "bearing-pulse/", "wildfire/", "watt-bench/", "teraryum/"]
+PAGES = ["", "projects/", "cv/", "bearing-pulse/", "wildfire/", "watt-bench/", "teraryum/"]
 OTHER = ["selfward/", "selfward/privacy/", "selfward/terms/"]  # complete pages of their own, only listed in the sitemap
 # The spellings people search for; the pages themselves use the English letters
 PERSON = {
@@ -77,7 +77,7 @@ for page in PAGES:
     source.write_text(finish(version(source.read_text(), page), page))
 
 # Old addresses: the Turkish site, and the page of the facial expression project
-forward = {"tr/" + page: SITE + page for page in PAGES}
+forward = {"tr/" + page: SITE + page for page in PAGES if page != "projects/"}
 forward |= dict.fromkeys(["emotion", "tr/emotion"], "https://github.com/aemresrbyk/image-process-cnn")
 forward["cv/Ali-Emre-Saribiyik-CV.pdf"] = SITE + "cv/Ali_Emre_Saribiyik_CV.pdf"  # the old file name, now a folder that forwards
 for old, url in forward.items():

@@ -5,6 +5,7 @@ My personal site, live at [saribiyik.dev](https://saribiyik.dev): my projects, s
 | File | What it is |
 |---|---|
 | `index.html` | Home |
+| `projects/` | List of my projects |
 | `cv/` | CV, also as PDF (`python3 build.py --pdf` prints it again) |
 | `bearing-pulse/` | Try the diagnosis rule of [bearing-pulse](https://github.com/aemresrbyk/bearing-pulse) |
 | `wildfire/` | Map of past fires from [wildfire-spread](https://github.com/aemresrbyk/wildfire-spread) |
