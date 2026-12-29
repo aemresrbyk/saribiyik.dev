@@ -55,10 +55,10 @@
 <p>In the full project an ESP32 reads a vibration sensor, decides on the chip with a small Random Forest, and sends the result over encrypted MQTT to a dashboard that raises the alarm.</p>
 <figure><img src="board.png?v=5aebfca5" width="1000" height="936" loading="lazy" alt="The circuit board, with places for the ESP32 and the ADXL345 sensor"><figcaption>The circuit board, designed in KiCad.</figcaption></figure>
 <h2>Where it stands</h2>
-<p>The whole chain works in simulation with public recordings; it has not run on a real board yet. On two test rigs it had never seen, the rule never named the wrong part, but on the second one it missed most of the damage.</p>
+<p>The whole chain works in simulation with public recordings; it has not run on a real board yet. On recordings of a bearing and two test rigs it had not been set up with, the rule named the wrong part in 10 of 912 one-second blocks. It misses almost all ball damage, and on one rig a third of the race damage.</p>
 <p class="code"><a href="https://github.com/aemresrbyk/bearing-pulse">Code and details on GitHub</a></p></main></div>
 <script src="../shared/demo.js?v=91875cb1"></script>
-<script src="signal.js?v=38139a1a"></script>
+<script src="signal.js?v=0eb5085c"></script>
 <script>
 const $ = id => document.getElementById(id), COLOR = { outer:"#c2501f", inner:"#2f5fb3", ball:"#2c7a4b" };
 let fault = "outer", x;

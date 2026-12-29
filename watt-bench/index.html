@@ -54,14 +54,15 @@
 <script src="../shared/demo.js?v=91875cb1"></script>
 <script>
 // The loss model of src/models.py and the constants of src/design.py, for an output of 5 V
-const VOUT = 5, VREF = 1.25, VSAT = 1.0, VF = 0.4, IQ = 0.004, IADJ = 50e-6, $ = id => document.getElementById(id);
+const VOUT = 5, VREF = 1.25, VSAT = 1.0, VF = 0.4, IQ = 0.004, IADJ = 50e-6, L = 100e-6, FSW = 50e3, $ = id => document.getElementById(id);
 function linear(vin, i) {
-  const r2 = (VOUT - VREF) / (VREF / 330 + IADJ), own = VOUT / (330 + r2) + IADJ;
+  const own = VREF / 330 + IADJ;     // through the resistors to ground
   return { out: VOUT * i, drop: (vin - VOUT) * i, chip: vin * own };
 }
 function buck(vin, i) {
-  const d = (VOUT + VF) / (vin - VSAT + VF);
-  return { out: VOUT * i, switch: i * VSAT * d + 0.5 * vin * i * 0.5e-6 * 50e3, diode: i * VF * (1 - d), copper: i * i * (0.15 + 0.33 * d), chip: vin * IQ };
+  const d = (VOUT + VF) / (vin - VSAT + VF), ripple = (vin - VSAT - VOUT) * d / (L * FSW);
+  const rms2 = i >= ripple / 2 ? i * i + ripple * ripple / 12 : 2 / 3 * ripple * i;     // the coil current is a triangle
+  return { out: VOUT * i, switch: i * VSAT * d + 0.5 * vin * i * 0.5e-6 * FSW, diode: i * VF * (1 - d), copper: rms2 * (0.15 + 0.33 * d), chip: vin * IQ };
 }
 const total = p => Object.values(p).reduce((a, b) => a + b), eff = p => p.out / total(p);
 const COLOR = { out:"#0f6148", drop:"#c8440f", switch:"#c8440f", diode:"#f0a070", copper:"#bdbdbd", chip:"#8a8a8a" };

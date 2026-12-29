@@ -17,4 +17,6 @@ My personal site, live at [saribiyik.dev](https://saribiyik.dev): my projects, s
 
 Run it locally: `python3 -m http.server 8000`, then open http://localhost:8000.
 
-After a change run `python3 build.py`.
+After a change run `python3 build.py` and `node tests/test.mjs` (calculations on the pages, links inside the site). GitHub checks both on every push.
+
+The demos copy formulas from their repositories: when `src/models.py` of watt-bench or `src/diagnose.py` of bearing-pulse changes, change the page too.
