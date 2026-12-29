@@ -1,7 +1,7 @@
 // A synthetic bearing signal and the rule of src/diagnose.py that looks for damage in it.
 // Bearing: SKF 6205, the one in the CWRU recordings (9 balls, ball 0.3126 in, pitch circle 1.537 in).
 const FS = 16384, N = 16384;                  // one second, so the bins of the spectrum are 1 Hz apart
-const BAND = [2000, 5000], STRONG = 150, P_LIMIT = 1e-4, TOLERANCE = 0.015;
+const BAND = [2000, 5000], STRONG = 25, P_LIMIT = 1e-4, TOLERANCE = 0.015;
 
 function faultFreqs(rpm) {
   const fr = rpm / 60, r = 0.3126 / 1.537;
@@ -34,13 +34,15 @@ function fft(re, im) {
   }
 }
 
+// Give every frequency the same strength, so that steady tones of shaft and gears cannot hide the clicks.
 // Keep 2-5 kHz, where the housing rings, take the envelope, and return its power spectrum
 function envelopePower(x) {
   const re = Float64Array.from(x), im = new Float64Array(N);
   fft(re, im);
   for (let k = 0; k < N; k++) {
     const f = k * FS / N, edge = Math.min((f - BAND[0]) / 200, (BAND[1] - f) / 200) + 0.5, g = k < N / 2 ? 2 * Math.max(0, Math.min(1, edge)) : 0;
-    re[k] *= g; im[k] *= -g;                                                          // conjugate: the next FFT acts as the inverse
+    const size = Math.hypot(re[k], im[k]) || 1;
+    re[k] *= g / size; im[k] *= -g / size;                                                          // conjugate: the next FFT acts as the inverse
   }
   fft(re, im);
   const env = re.map((v, i) => Math.hypot(v, im[i]) / N), mean = env.reduce((a, b) => a + b) / N;
